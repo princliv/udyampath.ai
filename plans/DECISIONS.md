@@ -36,10 +36,13 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm test`: 91 unit tests. The affordability engine has 100% statement, branch, function and line coverage.
-- `npm run test:rules`: every new collection's allow/deny matrix
+- `npm run test:rules`: 47 allow/deny checks, covering every collection added this session
 - `npm run test:pathway`: 24 emulator checks (test pass, test fail and cooldown, credential approve and reject, certificate gating, recruiter approval)
 - `npm run test:simulator`: 16 emulator checks (locked, rework on a new variant, all tasks, badge, missed deadline)
-- Screenshots of the signed-in app against the emulators at 1280 px and 390 px. These caught three real bugs that tests had missed (D31, D39, and the 390 px layout fix in the dashboard).
+- Every route checked at a true 390 px viewport for layout width and console errors.
+- The signed-in app driven through its real UI against the emulators (D51): wizard, pre-assessment, credential upload → admin approval, job apply with the low-affordability warning, the full simulator run to the badge, and the recruiter dashboard.
+- Screenshot reviews and UI runs caught real bugs the tests had missed: D31, D39, D48, D50, D52, the dashboard's 390 px fix and the notes page width.
+- Final state at 4:17 PM: lint, typecheck, build, unit, rules and both e2e suites all pass. 36 commits, 93 files changed.
 
 **Needs a human before launch**
 
