@@ -6,6 +6,7 @@ import dsImage from '../assets/ds-image.jpeg';
 import javaImage from '../assets/java-image.jpg';
 import bgImage from "../assets/notesheaderbg.png"; // adjust path as needed
 import { NotesDesignBand } from "../components/shared/DesignBands";
+import "./notespage-layout.css";
 import oopsImage from '../assets/oops-image.jpeg';
 import osImage from '../assets/os-image.png';
 import PlusWaitlistDialog from "../components/shared/PlusWaitlistDialog";
@@ -142,7 +143,7 @@ const NotesPage = () => {
   }, [filteredPyqs]);
 
   return (
-    <div style={styles.container}>
+    <div style={styles.container} className="notes-layout">
       <NotesDesignBand />
       <div style={styles.sidebar}>
         {/* Flash Notes Card */}
