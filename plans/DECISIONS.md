@@ -235,3 +235,8 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Edit `public/cities.json` and redeploy
 - B. **Admins edit cities at `/admin/cities`, which writes Firestore `cities/{id}`. The app merges those records over the generated JSON city by city, and falls back to the file if Firestore is empty or unreachable**
 - ✅ **B.** PLAN §3.4: "Admins can edit city data", and D23 left the team a verification job. Now an admin can correct an estimate, record the source and tick "verified" without a code change, and learners see it straight away. Validation (`validateCosts`) rejects blanks, negatives, absurd amounts and low > medium > high mistakes; the first test run caught a blank cell saving as ₹0. `npm run seed` now writes cities in the same shape the app reads.
+
+### D46 · First-route bundle over budget (measured, not fixed today)
+- A. Refactor Firebase initialisation now
+- B. **Measure, record and leave the refactor to Phase 9**
+- ✅ **B.** Measured with gzip on `vite build` output: the first route ships **273 KB on `main` and 289 KB on this branch**, against the 200 KB budget (PLAN §9). The cause is structural: `src/firebase/firebase.js` initialises Auth, Firestore, Realtime Database, Storage and Functions at startup and `App.jsx` reads Firestore during boot, so the Firestore module sits in the entry chunk and collects every Firestore function used by any lazy page. That's why new features that only use Firestore inside lazy routes still grew the entry by about 16 KB. Lazy-loading the notification bell was tried and made no difference, so it was reverted. **Phase 9 fix:** initialise Storage, Functions and the Realtime Database on first use, and move the boot-time onboarding check behind a dynamic import.
