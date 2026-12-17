@@ -66,6 +66,8 @@ const CredentialQueue = lazy(() => import("./features/admin/CredentialQueue"));
 const JobsPage = lazy(() => import("./features/jobs/JobsPage"));
 const JobDetailPage = lazy(() => import("./features/jobs/JobDetailPage"));
 const CostOfLivingPage = lazy(() => import("./features/cost-of-living/CostOfLivingPage"));
+const SimulatorHub = lazy(() => import("./features/simulator/HubPage"));
+const SimulatorWorkspace = lazy(() => import("./features/simulator/WorkspacePage"));
 
 function ProtectedRoute({ user, loading, children }) {
   if (loading) return null;
@@ -80,7 +82,7 @@ function RecruiterRoute({ user, loading, userType, children }) {
 
 function sectionForPath(pathname) {
   if (pathname.startsWith("/course") || pathname.startsWith("/explore") || pathname.startsWith("/learn") || pathname.startsWith("/module") || pathname.startsWith("/specialization") || pathname.startsWith("/verify/certificate") || pathname === "/test") return "learn";
-  if (pathname.startsWith("/job-simulator")) return "simulator";
+  if (pathname.startsWith("/job-simulator") || pathname.startsWith("/simulator") || pathname.startsWith("/verify/badge")) return "simulator";
   if (
     pathname.startsWith("/job") ||
     pathname.startsWith("/base") ||
@@ -254,6 +256,8 @@ function AppContent() {
                 <Route path="/intern-apply" element={<InternApply />} />
                 <Route path="/jobDetails" element={<JobDetail />} />
                 <Route path="/job-simulator" element={<JobSimulator />} />
+                <Route path="/simulator" element={<SimulatorHub />} />
+                <Route path="/simulator/:trackId" element={<SimulatorWorkspace />} />
                 <Route path="/verify/badge/:id" element={<BadgeVerify />} />
                 <Route path="/specializations" element={<SpecializationPage />} />
                 <Route path="/specializations/:slug" element={<SpecializationDetail />} />

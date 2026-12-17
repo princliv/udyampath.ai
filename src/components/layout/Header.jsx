@@ -7,7 +7,7 @@ const links = [
   { to: "/jobs", label: "Opportunity" },
   { to: "/toolspage", label: "Tools" },
   { to: "/notespage", label: "Notes" },
-  { to: "/job-simulator", label: "Simulator" },
+  { to: "/simulator", label: "Simulator" },
 ];
 
 export default function Header({ user, onLogin, onLogout }) {
