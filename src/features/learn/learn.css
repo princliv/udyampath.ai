@@ -324,3 +324,105 @@
 .learn-hybrid-icon {
   color: var(--accent-700);
 }
+
+/* V3: lavender hero band (accent gradient from data-section="learn") — the body stays neutral. */
+.learn-hero {
+  background: var(--accent-gradient);
+  color: var(--n-0);
+}
+
+.learn-hero .studio-kicker,
+.learn-hero .learn-muted,
+.learn-hero a {
+  color: var(--n-0);
+}
+
+.learn-hero a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.learn-hero--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.learn-hero--row h1 {
+  margin: 0;
+}
+
+.learn-search-pill {
+  min-height: 44px;
+  width: min(320px, 100%);
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  background: var(--n-0);
+  color: var(--n-900);
+  font: inherit;
+}
+
+.learn-search-pill:focus-visible {
+  outline: 2px solid var(--n-0);
+  outline-offset: 2px;
+}
+
+/* Tab bar: soft lavender track, active tab filled with the accent ink. */
+.learn-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 16px;
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--accent-500) 12%, var(--n-0));
+}
+
+.learn-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 16px;
+  color: var(--accent-700);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 200ms cubic-bezier(0.2, 0, 0, 1), color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.learn-tab:hover {
+  background: color-mix(in srgb, var(--accent-500) 18%, var(--n-0));
+}
+
+.learn-tab.is-active {
+  background: var(--accent-700);
+  color: var(--n-0);
+}
+
+.learn-tab:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+/* Lavender-tinted skeleton cards while the catalog loads (base #ede9fe → highlight #c8bbff in PLAN V3). */
+.learn-skeleton-card {
+  flex: 0 0 260px;
+  height: 280px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-500) 14%, var(--n-0)), color-mix(in srgb, var(--accent-500) 34%, var(--n-0)), color-mix(in srgb, var(--accent-500) 14%, var(--n-0)));
+  background-size: 200% 100%;
+  animation: learn-shimmer 1.4s linear infinite;
+}
+
+@keyframes learn-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-skeleton-card { animation: none; }
+  .learn-tab { transition: none; }
+}

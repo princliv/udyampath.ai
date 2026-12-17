@@ -214,3 +214,8 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Leave it for the Phase 8 RecruiterShell rebuild
 - B. **Add an applicant pipeline under the existing recruiter dashboard now: applications to their `/jobs` postings, badge chips (linked to the public verify page), pay fit at apply time, a "badge holders only" filter and the status pipeline (submitted → viewed → shortlisted → rejected/hired)**
 - ✅ **B.** Phase 6's exit criterion is "a pass → badge visible to a recruiter", and without this the badge loop stops at the learner. It's a self-contained component, so the Phase 8 dark-shell redesign can move it as-is. Résumé viewing still needs a signed-URL function (PLAN §6 storage note), so the table says "Resume attached" for now.
+
+### D42 · Learn tab bar: `?tab=` or routes
+- A. One page with `?tab=courses|specializations|learning`
+- B. **A shared `CatalogTabs` nav linking the three existing routes (`/explore`, `/specializations`, `/learn`)**
+- ✅ **B.** The three pages already exist, have their own data loading and are linked from elsewhere. Routes give the same deep-link and refresh behaviour PLAN §7 wants, without merging three pages into one component. The specialization header also became a proper `h1` (one per page, §10).

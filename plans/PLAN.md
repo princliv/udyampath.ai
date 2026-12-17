@@ -758,9 +758,9 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - [x] Keep **60-Second Learning** and **Daily Challenge**: content moves to data and the leaks are fixed. *(Real code execution arrives in Phase 6.)* **19 Nov 2026.** Topics and challenges live in `practiceContent.js`. Closing the timer clears the interval. The editor closes in place and no longer grades with a random pass.
 
 🎨 **UI design — V3 Courses** (`coursepage.jsx`, `components/coursepage/`, section accent: lavender `#7c6bff`):
-- [ ] Lavender hero band on `/explore`; the rest of the page is neutral.
-- [ ] Tab bar (Courses / Specializations / My Learning): soft lavender track, `--radius-xl`; the active tab is filled with the accent ink and white text, with a 0.3s transition. Tabs sync to `?tab=`.
-- [ ] Course rows (`recommendedCourse`, `recentView`, `mostPopular`, `newOnUdyamPath`) → one `CourseCard`: lavender-tinted skeleton while loading (base `#ede9fe`, highlight `#c8bbff`), then cards appear. No glass on course cards.
+- [x] Lavender hero band on `/explore`; the rest of the page is neutral. **17 Dec 2026.** Also on `/learn` and `/specializations`.
+- [x] Tab bar (Courses / Specializations / My Learning): soft lavender track, `--radius-xl`; the active tab is filled with the accent ink and white text, with a 0.3s transition. Tabs sync to `?tab=`. **17 Dec 2026.** `CatalogTabs`: each tab is its own route instead of `?tab=` (DECISIONS D42); 200ms `base` motion token instead of 0.3s.
+- [x] Course rows (`recommendedCourse`, `recentView`, `mostPopular`, `newOnUdyamPath`) → one `CourseCard`: lavender-tinted skeleton while loading (base `#ede9fe`, highlight `#c8bbff`), then cards appear. No glass on course cards. **17 Dec 2026.** Skeleton tints are mixed from `--accent-500`.
 - [ ] `SpecializationPage.jsx`: card grid with a lavender accent per card, short stagger on first load only.
 - [x] `MyLearningsPage.jsx`: progress bars fill on mount (`width: 0 → n%`), always with the text percentage. **19 Nov 2026.** `/learn` fills the bar and shows the percentage. Reduced motion skips the fill.
 - [ ] `modulePage.jsx` / lesson player: section headers get a left border in the accent colour; focus layout from DESIGN_PRINCIPLES §8.

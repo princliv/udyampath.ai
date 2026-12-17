@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { courseRows, filterCourses, loadCourses, readRecentSlugs } from "./catalog";
 import { CourseRow } from "./CourseCard";
+import CatalogTabs from "./CatalogTabs";
 import { Route as RouteIcon } from "lucide-react";
 import "./learn.css";
 
@@ -26,6 +27,7 @@ export default function ExplorePage() {
   return (
     <div className="learn-page">
       <div className="learn-wrap">
+        <CatalogTabs />
         <header className="learn-hero">
           <p className="studio-kicker">Catalog</p>
           <h1>Find a course, then prove it.</h1>
@@ -48,7 +50,14 @@ export default function ExplorePage() {
           <label>Provider<select value={filters.provider} onChange={set("provider")}><option value="all">All providers</option>{providers.map((provider) => <option key={provider}>{provider}</option>)}</select></label>
         </div>
         {error ? <p>{error}</p> : null}
-        {!courses.length && !error ? <p>Loading courses…</p> : null}
+        {!courses.length && !error ? (
+          <section className="learn-row" aria-busy="true" aria-label="Loading courses">
+            <h2>Popular</h2>
+            <div className="learn-scroller">
+              {[0, 1, 2, 3].map((key) => <div key={key} className="learn-skeleton-card" />)}
+            </div>
+          </section>
+        ) : null}
         <CourseRow title="Popular" courses={rows.popular} />
         <CourseRow title="New" courses={rows.newest} />
         <CourseRow title="Recommended" courses={rows.recommended} />
