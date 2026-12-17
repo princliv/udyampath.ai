@@ -426,3 +426,223 @@
   .learn-skeleton-card { animation: none; }
   .learn-tab { transition: none; }
 }
+
+/* ---------- Lesson player focus layout (DESIGN_PRINCIPLES §8) ---------- */
+.learn-focus {
+  padding-top: 0;
+  padding-bottom: 96px;
+}
+
+.learn-focusbar {
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.learn-focusbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.learn-exit {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-full);
+  color: var(--n-800);
+}
+
+.learn-exit:hover {
+  background: var(--n-100);
+}
+
+.learn-focus-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  color: var(--n-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.learn-focus-progress {
+  flex: 0 1 200px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--n-100);
+  overflow: hidden;
+}
+
+.learn-focus-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-700);
+  transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.learn-focus-pct {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--n-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-outline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.learn-outline-list a {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--n-800);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.learn-outline-list a svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--n-500);
+}
+
+.learn-outline-list a.is-done svg {
+  color: var(--success);
+}
+
+.learn-outline-list a.is-current {
+  border-left-color: var(--accent-500);
+  background: color-mix(in srgb, var(--accent-500) 10%, var(--n-0));
+  color: var(--accent-700);
+  font-weight: 600;
+}
+
+.learn-outline-list a.is-current svg {
+  color: var(--accent-700);
+}
+
+.learn-outline-list a:focus-visible,
+.learn-exit:focus-visible,
+.learn-outline-drawer summary:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+/* Drawer on mobile and tablet, sidebar on desktop */
+.learn-outline-drawer {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 4px 12px;
+}
+
+.learn-outline-drawer summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--n-800);
+}
+
+@media (max-width: 1023px) {
+  .learn-focus .learn-outline { display: none; }
+  .learn-outline-drawer { display: block; }
+}
+
+/* Reading width and accent-bordered section headers */
+.learn-focus .learn-prose {
+  max-width: 70ch;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.learn-focus .learn-prose h2,
+.learn-focus .learn-prose h3 {
+  border-left: 4px solid var(--accent-500);
+  padding-left: 10px;
+}
+
+.learn-lesson-img {
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.learn-error {
+  color: var(--danger);
+}
+
+.learn-bottombar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgb(15 23 42 / 0.06);
+}
+
+.learn-bottombar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+}
+
+.learn-bottombar .studio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sit above the mobile dock */
+@media (max-width: 1023px) {
+  .learn-bottombar { bottom: 76px; }
+  .learn-focus { padding-bottom: 170px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-focus-progress > span { transition: none; }
+}
+
+/* Video and PDF frames keep 16:9 and never push the column wider than the screen. */
+.learn-focus .learn-frame {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+  display: block;
+}
+
+.learn-focus .learn-frame--pdf {
+  aspect-ratio: auto;
+  min-height: 70vh;
+}
+
+@media (max-width: 1023px) {
+  .learn-focus .learn-player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

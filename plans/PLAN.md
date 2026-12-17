@@ -763,7 +763,7 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - [x] Course rows (`recommendedCourse`, `recentView`, `mostPopular`, `newOnUdyamPath`) → one `CourseCard`: lavender-tinted skeleton while loading (base `#ede9fe`, highlight `#c8bbff`), then cards appear. No glass on course cards. **17 Dec 2026.** Skeleton tints are mixed from `--accent-500`.
 - [ ] `SpecializationPage.jsx`: card grid with a lavender accent per card, short stagger on first load only.
 - [x] `MyLearningsPage.jsx`: progress bars fill on mount (`width: 0 → n%`), always with the text percentage. **19 Nov 2026.** `/learn` fills the bar and shows the percentage. Reduced motion skips the fill.
-- [ ] `modulePage.jsx` / lesson player: section headers get a left border in the accent colour; focus layout from DESIGN_PRINCIPLES §8.
+- [x] `modulePage.jsx` / lesson player: section headers get a left border in the accent colour; focus layout from DESIGN_PRINCIPLES §8. **17 Dec 2026.** `/courses/:slug/learn/:lessonId`: focus bar (title, progress, exit), outline sidebar on desktop / drawer on mobile, 70ch reading width, sticky Previous / Next bar. The legacy `modulePage.jsx` is unchanged.
 - [x] Certificate moment: glass celebration overlay + confetti (reduced-motion safe). **19 Nov 2026.** The overlay uses a blurred backdrop. Confetti is skipped when reduced motion is on.
 
 **Exit:**

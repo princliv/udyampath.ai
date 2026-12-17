@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import DOMPurify from "dompurify";
+import { ArrowLeft, ArrowRight, CheckCircle2, Circle, CircleDot, ListOrdered, X } from "lucide-react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../firebase/firebase";
 import { findCourse, flattenLessons, loadCourses } from "./catalog";
@@ -13,10 +14,10 @@ function LessonBody({ lesson }) {
     return <iframe className="learn-frame" title={lesson.title} src={lesson.content} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />;
   }
   if (lesson.type === "pdf") {
-    return <iframe className="learn-frame" title={lesson.title} src={lesson.content} />;
+    return <iframe className="learn-frame learn-frame--pdf" title={lesson.title} src={lesson.content} />;
   }
   if (lesson.type === "image") {
-    return <img alt={lesson.title} src={lesson.content} style={{ maxWidth: "100%", borderRadius: 12 }} />;
+    return <img className="learn-lesson-img" alt={lesson.title} src={lesson.content} loading="lazy" />;
   }
   if (lesson.type === "code") {
     return <pre className="learn-prose"><code>{lesson.content}</code></pre>;
@@ -62,33 +63,84 @@ export default function LessonPlayer() {
     return <div className="learn-page"><div className="learn-wrap"><p>This course has no lessons yet.</p></div></div>;
   }
 
-  return (
-    <div className="learn-page">
-      <div className="learn-wrap learn-player">
-        <aside className="learn-panel learn-outline">
-          <p className="studio-kicker">Outline</p>
-          <h2 style={{ marginTop: 0 }}>{course.title}</h2>
-          {lessons.map((item) => (
-            <Link key={item.id} className={item.id === lesson.id ? "is-current" : undefined} to={`/courses/${course.slug}/learn/${item.id}`}>
-              {enrollment?.lessonsDone?.[item.id] ? "Done · " : ""}{item.title}
+  const progress = enrollment?.progressPct || 0;
+  const outline = (
+    <ol className="learn-outline-list">
+      {lessons.map((item, itemIndex) => {
+        const done = Boolean(enrollment?.lessonsDone?.[item.id]);
+        const current = item.id === lesson.id;
+        const Icon = current ? CircleDot : done ? CheckCircle2 : Circle;
+        return (
+          <li key={item.id}>
+            <Link
+              className={current ? "is-current" : done ? "is-done" : undefined}
+              aria-current={current ? "page" : undefined}
+              to={`/courses/${course.slug}/learn/${item.id}`}
+            >
+              <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+              <span>{itemIndex + 1}. {item.title}</span>
+              {done && !current ? <span className="sr-only"> (done)</span> : null}
             </Link>
-          ))}
-        </aside>
-        <article className="learn-lesson">
-          <p className="studio-kicker">{lesson.type} · {lesson.durationMin} min</p>
-          <h1 className="learn-title">{lesson.title}</h1>
-          {lesson.summary ? <p className="learn-muted">{lesson.summary}</p> : null}
-          <LessonBody lesson={lesson} />
-          <div className="learn-actions">
-            {prev ? <Link className="studio-btn studio-btn--line" to={`/courses/${course.slug}/learn/${prev.id}`}>Previous</Link> : null}
-            {next ? <Link className="studio-btn studio-btn--dark" to={`/courses/${course.slug}/learn/${next.id}`}>Next</Link> : (
-              <Link className="studio-btn studio-btn--dark" to={`/courses/${course.slug}/assess/final`}>Take the final test</Link>
-            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+
+  return (
+    <div className="learn-page learn-focus">
+      {/* Focus bar: course title + progress + exit (DESIGN_PRINCIPLES §8 lesson player) */}
+      <div className="learn-focusbar">
+        <div className="learn-wrap learn-focusbar-inner">
+          <Link className="learn-exit" to={`/courses/${course.slug}`} aria-label={`Exit to ${course.title}`}>
+            <X size={18} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+          <p className="learn-focus-title">{course.title}</p>
+          <div className="learn-focus-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress">
+            <span style={{ width: `${progress}%` }} />
           </div>
-          <p className="learn-muted">{user ? `${enrollment?.progressPct || 0}% saved to your enrollment.` : "Sign in to save progress and resume later."}</p>
-          {message ? <p>{message}</p> : null}
+          <span className="learn-focus-pct">{progress}%</span>
+        </div>
+      </div>
+
+      <div className="learn-wrap learn-player">
+        <aside className="learn-panel learn-outline" aria-label="Course outline">
+          <p className="studio-kicker">Outline</p>
+          {outline}
+        </aside>
+        <details className="learn-outline-drawer">
+          <summary>
+            <ListOrdered size={16} strokeWidth={1.75} aria-hidden="true" /> Lesson {index + 1} of {lessons.length} · outline
+          </summary>
+          {outline}
+        </details>
+
+        <article className="learn-lesson">
+          <p className="studio-kicker">{lesson.moduleTitle} · {lesson.type} · {lesson.durationMin} min</p>
+          <h1 className="learn-title">{lesson.title}</h1>
+          {lesson.summary && lesson.type !== "text" ? <p className="learn-muted">{lesson.summary}</p> : null}
+          <LessonBody lesson={lesson} />
+          <p className="learn-muted">{user ? `Progress saves automatically · ${progress}% of this course done.` : "Sign in to save progress and resume later."}</p>
+          {message ? <p className="learn-error">{message}</p> : null}
         </article>
       </div>
+
+      <nav className="learn-bottombar" aria-label="Lesson navigation">
+        <div className="learn-wrap learn-bottombar-inner">
+          {prev ? (
+            <Link className="studio-btn studio-btn--line" to={`/courses/${course.slug}/learn/${prev.id}`}>
+              <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" /> Previous
+            </Link>
+          ) : <span />}
+          {next ? (
+            <Link className="studio-btn studio-btn--dark" to={`/courses/${course.slug}/learn/${next.id}`}>
+              Next lesson <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link className="studio-btn studio-btn--dark" to={`/courses/${course.slug}/assess/final`}>Take the final test</Link>
+          )}
+        </div>
+      </nav>
     </div>
   );
 }
