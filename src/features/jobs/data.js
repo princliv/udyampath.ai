@@ -32,7 +32,10 @@ export function fromRecruiterPosting(item, cities = []) {
   const text = `${item.mode || ""} ${item.type || ""}`;
   const mode = MODE_WORDS.find(([, pattern]) => pattern.test(text))?.[0] || "onsite";
   const place = String(item.location || item.city || "").toLowerCase();
-  const cityIds = cities.filter((city) => place && (place.includes(city.name.toLowerCase()) || (city.aliases || []).some((alias) => place.includes(alias)))).map((city) => city.id);
+  const known = new Set(cities.map((city) => city.id));
+  const cityIds = Array.isArray(item.cityIds) && item.cityIds.length
+    ? item.cityIds.filter((id) => known.has(id))
+    : cities.filter((city) => place && (place.includes(city.name.toLowerCase()) || (city.aliases || []).some((alias) => place.includes(alias)))).map((city) => city.id);
   const company = item.company || item.recruiterEmail || "Recruiter";
   const salary = Number(item.salary) || null;
   return {
@@ -44,8 +47,10 @@ export function fromRecruiterPosting(item, cities = []) {
     title: item.title || item.position || "Untitled role",
     mode,
     cityIds,
-    // Recruiter postings don't record a pay period yet, so the engine applies the ₹1 lakh rule and flags it.
-    salary,
+    // New postings carry a period. Older ones are a bare number: the engine applies the ₹1 lakh rule and flags it.
+    salary: salary && ["month", "year"].includes(item.salaryPeriod)
+      ? { min: salary, max: Number(item.salaryMax) || salary, period: item.salaryPeriod }
+      : salary,
     level: item.level || "",
     experience: item.experience || "",
     skills: Array.isArray(item.skills) ? item.skills : [],

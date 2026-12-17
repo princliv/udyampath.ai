@@ -793,26 +793,26 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 **Exit:** all three branches of `specialfeature1.png` work end-to-end (no knowledge / platform test pass+fail / credential approve+reject), and the result counts toward the specialization certificate.
 
 ### Phase 5 — Special Feature 3: Financial Job Recommendation + Expense Dashboard *(M)*
-- [ ] Expand city data to about 25 cities with low/med/high costs, sources, `updatedAt` and one history snapshot. Add an admin editor `/admin/cities`.
-- [ ] Build `affordability.ts`: expense by tier and arrangement, salary normalization (period → monthly → estimated in-hand), buffer, classification (remote / same city / recommended / not recommended). Cover it with **100% unit-test coverage of branches**.
-- [ ] **Jobs `/jobs`:**
+- [~] Expand city data to about 25 cities with low/med/high costs, sources, `updatedAt` and one history snapshot. Add an admin editor `/admin/cities`. **17 Dec 2026, partial.** 21 cities in `public/cities.json` (built by `scripts/build-cities.mjs`); 12 Tier-2/3 cities are flagged unverified estimates (DECISIONS D23, D31). No history snapshot and no admin editor yet.
+- [x] Build `affordability.ts`: expense by tier and arrangement, salary normalization (period → monthly → estimated in-hand), buffer, classification (remote / same city / recommended / not recommended). Cover it with **100% unit-test coverage of branches**. **17 Dec 2026.** `src/features/cost-of-living/lib/affordability.js` (JS per D3): 100% statements, branches, functions and lines (measured with `@vitest/coverage-v8`). Tax model in D20.
+- [x] **Jobs `/jobs`:** **17 Dec 2026.** Header, dock and footer point here; `/jobpage` stays reachable (D25). Salary filter and badge-match filter are not built yet (badges arrive in Phase 6).
   - Real job/internship tabs.
   - Filters: mode, city, salary, level, recommended-only, badge-match.
   - Chips: *Remote*, *Your city*, *Recommended +₹X/mo*, *Not recommended −₹X/mo*.
   - "Why?" popover with the breakdown.
-- [ ] **Job detail + apply:** affordability panel and a **low-affordability alert** before applying. Keep the captcha. Resume and cover letter upload to Storage. Applications include badges.
-- [ ] **Expense Dashboard `/cost-of-living`:**
+- [~] **Job detail + apply:** affordability panel and a **low-affordability alert** before applying. Keep the captcha. Resume and cover letter upload to Storage. Applications include badges. **17 Dec 2026, partial.** `/jobs/:id` has the panel, the alert (D27) and resume upload to `applications/{uid_jobId}` (D26). The math captcha is still only on the legacy `/jobDetails` flow; `badgeIds` is stored empty until Phase 6.
+- [x] **Expense Dashboard `/cost-of-living`:** **17 Dec 2026.** Tiles, donut, compare (up to 3, table view), salary-needed calculator, URL state. The trend chart waits for real snapshots (D30). `/base` is still reachable.
   - Keep the six tiles and the pie chart, and add the lifestyle toggle.
   - Add the compare view, the "salary needed" calculator and the real trend chart.
   - The `CityDetailsModal` is reused from job cards.
-- [ ] Recruiter job form: Indian city picker (multi), mode, and salary with a period.
-- [ ] Re-seed jobs with Indian locations.
+- [x] Recruiter job form: Indian city picker (multi), mode, and salary with a period. **17 Dec 2026.** Added to `JobInternshipModal`; `/jobs` reads `cityIds` and `salaryPeriod`, and older postings fall back to text matching.
+- [x] Re-seed jobs with Indian locations. **17 Dec 2026.** `public/jobs.json`: 16 listings, fictional companies (D24).
 
 🎨 **UI design — V4 Jobs** (`jobpage.jsx`, `components/jobpage/`, section accent: sky `#0ea5e9`):
-- [ ] Sky hero band with the user's city + lifestyle and an "Edit" control; the page body is neutral.
-- [ ] Filter/search panel: a neutral card (bottom sheet on mobile) with solid inputs. No glass inputs.
-- [ ] `JobCard`: neutral card with a `4px` left accent border, company logo in a round neutral badge, affordability chip; shadow deepens on hover. Cards appear together after the skeleton (no scroll stagger on lists).
-- [ ] Sky-tinted job card skeletons (base `#e0f2fe`).
+- [x] Sky hero band with the user's city + lifestyle and an "Edit" control; the page body is neutral. **17 Dec 2026.**
+- [~] Filter/search panel: a neutral card (bottom sheet on mobile) with solid inputs. No glass inputs. **17 Dec 2026.** Neutral card with solid inputs; it wraps on mobile instead of opening a bottom sheet.
+- [x] `JobCard`: neutral card with a `4px` left accent border, company logo in a round neutral badge, affordability chip; shadow deepens on hover. Cards appear together after the skeleton (no scroll stagger on lists). **17 Dec 2026.** The left border also follows the verdict (green for recommended, soft red for not recommended).
+- [x] Sky-tinted job card skeletons (base `#e0f2fe`). **17 Dec 2026.** Tint is mixed from `--accent-500`; shimmer is off under reduced motion.
 - [ ] `basePage.jsx` / `baseDetails.jsx` → Expense dashboard: panels slide in when opened; expense category colours from DESIGN_PRINCIPLES §2.6.
 - [ ] `CityDetailsModal.jsx`: blurred backdrop (`blur(8px)`) with a solid modal surface.
 - [ ] `internApply.jsx` and job apply: solid form panels; the submit button shows a loading state and keeps its width.
