@@ -242,6 +242,10 @@ await check(
   assertFails(setDoc(doc(bob.firestore(), "applications", "alice_other"), { ...application, jobId: "other" })),
 );
 await check(
+  "a learner cannot name themselves as the recruiter (and then hire themselves)",
+  assertFails(setDoc(doc(alice.firestore(), "applications", "alice_self"), { ...application, jobId: "self", recruiterId: "alice" })),
+);
+await check(
   "a learner cannot shortlist themselves",
   assertFails(setDoc(doc(alice.firestore(), "applications", "alice_x"), { ...application, jobId: "x", status: "shortlisted" })),
 );

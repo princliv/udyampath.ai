@@ -192,6 +192,8 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && id == request.auth.uid + '_' + request.resource.data.jobId
         && request.resource.data.status == 'submitted'
+        // An applicant can't name themselves as the recruiter, or they could move their own status.
+        && request.resource.data.recruiterId != request.auth.uid
         && request.resource.data.keys().hasOnly([
           'jobId', 'jobTitle', 'company', 'uid', 'applicantName', 'applicantEmail', 'recruiterId',
           'resumePath', 'note', 'badgeIds', 'fitAtApply', 'status', 'createdAt'

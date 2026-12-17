@@ -289,3 +289,7 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 - A. Leave the old layout around the new panel
 - B. **Rewrite the page on the design system once the pathway work was done, keeping every section**
 - ✅ **B.** There was time left, and the old page (Arial, hard-coded blues, clickable divs) clashed with the panel inside it. Every section stays (courses, learning-pathway phases, careers, employers, certificate button). Phase rows are now real links (keyboard and screen-reader friendly), the debug `console.log`s are gone, and two new connections were added: "Skip what you know" opens the wizard, and the certificate card names the simulator it unlocks. Both URLs (`/specializations/:slug`, `/specialization/:id`) still work.
+
+### D48 · Security fix found in self-review: applicants naming themselves as recruiter
+- Found while re-reading every rule this session added: the applicant writes `recruiterId` on their application, and whoever is the `recruiterId` may change the status. A learner could set it to their own uid and mark themselves "hired".
+- ✅ **Fix:** the create rule now requires `recruiterId != request.auth.uid`, with a rules test for the exploit. Fuller fix for Phase 8: have a Cloud Function look up the job's real recruiter when the application is created, instead of trusting the client. Until then a stranger could be named as "recruiter" and see that one application, which is limited to what the applicant chose to send.
