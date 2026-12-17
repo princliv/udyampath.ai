@@ -283,7 +283,7 @@ const publicTracks = tracks.map((track, trackIndex) => {
     field: track.field,
     title: track.title,
     company: track.company,
-    order: track.tasks.map((task) => ({ id: task.id, deadlineHours: task.deadlineHours })),
+    order: track.tasks.map((task) => ({ id: task.id, title: task.title, deadlineHours: task.deadlineHours })),
     tasks: {},
   };
   const tasks = track.tasks.map((task, taskIndex) => {

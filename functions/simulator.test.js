@@ -79,6 +79,8 @@ describe("state machine", () => {
     }
     expect(run.state).toBe("completed");
     expect(badgeEvidence(run)).toEqual(track.tasks.map((task) => ({ taskId: task.id, score: 100 })));
+    const titles = Object.fromEntries(keys["data-analyst"].order.map((task) => [task.id, task.title]));
+    expect(badgeEvidence(run, titles)[0]).toEqual({ taskId: "clean-sales", title: "Clean last quarter's sales sheet", score: 100 });
   });
 
   test("guards: no submit after the deadline, no submit when nothing is assigned, no assign when one is open", () => {

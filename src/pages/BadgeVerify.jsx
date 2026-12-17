@@ -53,7 +53,7 @@ export default function BadgeVerify() {
             <thead><tr><th scope="col">Task</th><th scope="col">Score</th></tr></thead>
             <tbody>
               {b.evidence.map((item) => (
-                <tr key={item.taskId}><td>{item.taskId.replace(/-/g, " ")}</td><td>{item.score}%</td></tr>
+                <tr key={item.taskId}><td>{item.title || item.taskId.replace(/-/g, " ")}</td><td>{item.score}%</td></tr>
               ))}
             </tbody>
           </table>

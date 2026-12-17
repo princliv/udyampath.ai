@@ -111,13 +111,13 @@ export function trackFromKeys(trackKey, trackId) {
   };
 }
 
-/** Evidence for the badge: the best passing score per task. */
-export function badgeEvidence(run) {
+/** Evidence for the badge: the best passing score per task, with the task title when the key file has it. */
+export function badgeEvidence(run, titles = {}) {
   const best = {};
   for (const item of run.history) {
     if (item.event === "passed") best[item.taskId] = Math.max(best[item.taskId] || 0, item.score);
   }
-  return Object.entries(best).map(([taskId, score]) => ({ taskId, score }));
+  return Object.entries(best).map(([taskId, score]) => (titles[taskId] ? { taskId, title: titles[taskId], score } : { taskId, score }));
 }
 
 /**

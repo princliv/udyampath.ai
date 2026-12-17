@@ -77,6 +77,7 @@ check("all tasks done → completed with a badge", run.state === "completed" && 
 const anon = client("sim-anon");
 const badge = await getDoc(doc(anon.db, "badges", run.badgeId));
 check("anyone can verify the badge", badge.exists() && badge.data().field === "Data Science" && badge.data().evidence.length === order.length);
+check("badge evidence names each task", badge.data().evidence.every((item) => typeof item.title === "string" && item.title.length > 3), badge.data().evidence.map((item) => item.title).join(" | "));
 const stored = await getDoc(doc(learner.db, "simulatorRuns", `${uid}_data-analyst`));
 check("the learner can read their run", stored.exists() && stored.data().state === "completed");
 

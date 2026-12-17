@@ -342,7 +342,7 @@ export const simulatorSubmit = onCall(async (request) => {
       level: "Junior",
       recipientName: recipientName(userSnap.data() || {}, request.auth.token || {}),
       issuedAt: now,
-      evidence: badgeEvidence(next),
+      evidence: badgeEvidence(next, Object.fromEntries(key.order.map((task) => [task.id, task.title]))),
     });
     next = { ...next, badgeId: badgeRef.id };
   }

@@ -7,14 +7,17 @@
     "order": [
       {
         "id": "clean-sales",
+        "title": "Clean last quarter's sales sheet",
         "deadlineHours": 48
       },
       {
         "id": "manager-chat",
+        "title": "A store manager says sales crashed",
         "deadlineHours": 24
       },
       {
         "id": "weekly-kpis",
+        "title": "Build Monday's KPI summary",
         "deadlineHours": 48
       }
     ],
@@ -183,14 +186,17 @@
     "order": [
       {
         "id": "evaluate-classifier",
+        "title": "Evaluate the X-ray classifier",
         "deadlineHours": 48
       },
       {
         "id": "drift-incident",
+        "title": "Recall dropped at a new hospital",
         "deadlineHours": 24
       },
       {
         "id": "split-dataset",
+        "title": "Prepare the training split",
         "deadlineHours": 48
       }
     ],
