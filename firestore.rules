@@ -133,5 +133,61 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+
+    // Hybrid Pathway (PLAN §3.1).
+    // A plan only records what the learner says they know. It can never mark a course credited:
+    // credits live in pathwayCredits, written by submitAssessment (test) or an admin (credential).
+    match /pathwayPlans/{id} {
+      allow read: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
+      allow create, update: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.specId
+        && (resource == null || resource.data.uid == request.auth.uid)
+        && request.resource.data.keys().hasOnly(['uid', 'specId', 'specName', 'hasPriorKnowledge', 'known', 'createdAt', 'updatedAt'])
+        && request.resource.data.known is map;
+      allow delete: if false;
+    }
+
+    match /pathwayCredits/{id} {
+      allow read: if isAdmin() || (signedIn() && (resource == null || resource.data.uid == request.auth.uid));
+      allow create: if isAdmin()
+        && request.resource.data.method == 'credential'
+        && id == request.resource.data.uid + '_' + request.resource.data.courseKey;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /credentialClaims/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly([
+          'uid', 'learnerName', 'learnerEmail', 'specId', 'specName', 'courseKey', 'courseName',
+          'institution', 'credentialId', 'url', 'proofPath', 'proofName', 'status', 'createdAt'
+        ])
+        && request.resource.data.courseKey is string
+        && request.resource.data.institution is string
+        && request.resource.data.institution.size() >= 2
+        && request.resource.data.institution.size() <= 120
+        && request.resource.data.credentialId is string
+        && request.resource.data.credentialId.size() >= 2
+        && request.resource.data.credentialId.size() <= 100
+        && (request.resource.data.proofPath == ''
+          || request.resource.data.proofPath.matches('users/' + request.auth.uid + '/credentials/.*'));
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reason', 'reviewerUid', 'reviewedAt']);
+      allow delete: if false;
+    }
+
+    match /notifications/{uid}/items/{id} {
+      allow read: if isOwner(uid);
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow create: if isAdmin();
+      allow delete: if isOwner(uid);
+    }
   }
 }

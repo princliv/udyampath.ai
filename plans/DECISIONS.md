@@ -38,3 +38,33 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Lock each course until the previous one is done (the `locked` status in PLAN §3.1)
 - B. **No locking in the hybrid pathway**
 - ✅ **B.** The point of the hybrid pathway is to skip what you know, often out of order (e.g. credit course 3, learn course 1). The specialization JSON has no prerequisite data, so locking would be invented. The status stays defined in the design system for when prerequisites exist.
+
+### D7 · Which questions a pre-assessment may use
+- A. Fall back to the generic `"pre:*"` pool (3 questions) when a course has no bank, as quiz and final tests do
+- B. **Only a course-specific bank of at least 6 questions; otherwise the test is not offered and the learner uses the credential route**
+- ✅ **B.** A pass credits a whole course. Three generic questions can't justify that, and anyone could memorise them. When a course has no bank, its page says so honestly and the credential route still works.
+
+### D8 · How much question content to write now
+- A. A thin bank for all 64 specialization courses
+- B. **Full banks for 2 specializations (Artificial Intelligence, Data Science): 8 courses × 8 questions, each tagged with module + skill**
+- ✅ **B.** PLAN §10 risk 6 says "launch with 2–3 complete specializations rather than 16 shallow ones". AI is the specialization already used in earlier checks; Data Science is the most common student goal. Banks live in `functions/data/preAssessments.json`, separate from the generic bank, so content can grow without touching code. The plan asks for 15 per course; 8 is a first pass that still allows a random draw of 8 from a bigger pool later.
+
+### D9 · Stopping learners from gaming the pre-assessment
+- A. Rely on the answer key staying on the server
+- B. **Server key + a random draw of questions + options shuffled per attempt (answer index remapped in the stored attempt) + 1 attempt per 7 days + no retest once credited**
+- ✅ **B.** Writing the bank exposed a real weakness: the authored correct answer is always option 0, so without shuffling, "always pick A" would pass. Shuffling server-side fixes that and also stops answer-sharing by position. The cooldown is PLAN §3.1's rule.
+
+### D10 · Who writes credits
+- A. The learner's client writes `credited_*` into their pathway plan
+- B. **Credits go in a separate `pathwayCredits` collection. Only `submitAssessment` (test) or an admin (credential) can write it; the plan only records what the learner claims**
+- ✅ **B.** Keeps the "nothing trusted on the client" rule from PLAN §6. Rules tests prove a learner can't credit themselves, can't pre-approve a claim, and can't review their own claim.
+
+### D11 · Admin credential review: Cloud Function or rules?
+- A. A `reviewCredential` callable function
+- B. **Admin writes directly from the review page, guarded by rules (`token.admin == true`)**
+- ✅ **B.** Functions are still not deployed (Blaze plan is open in PLAN §10). Rule-guarded admin writes work today on the emulator and in production, and the rules allow only `pending → approved|rejected`, once. The approval batch writes the claim, the credit and a learner notification together.
+
+### D12 · Which questions the pre-assessment status call answers
+- A. Ship the list of courses with banks to the client as a static file
+- B. **A `preAssessmentStatus` callable returns availability, days until retake and last score per course**
+- ✅ **B.** One source of truth (the bank on the server); the client can't read attempts, so the cooldown has to come from the server anyway. The page degrades to "test unavailable right now" when functions are unreachable.

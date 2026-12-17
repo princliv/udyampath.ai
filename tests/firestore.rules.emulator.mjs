@@ -136,5 +136,100 @@ await check(
   assertFails(setDoc(doc(alice.firestore(), "certificates", "fake"), { uid: "alice", title: "Fake" })),
 );
 
+// Hybrid Pathway
+const plan = { uid: "alice", specId: "artificial-intelligence", hasPriorKnowledge: true, known: { "computer-vision": { source: "coursera" } } };
+await check(
+  "a learner saves their own pathway plan",
+  assertSucceeds(setDoc(doc(alice.firestore(), "pathwayPlans", "alice_artificial-intelligence"), plan)),
+);
+await check(
+  "a plan cannot carry a credit field",
+  assertFails(setDoc(doc(alice.firestore(), "pathwayPlans", "alice_artificial-intelligence"), { ...plan, credited: ["computer-vision"] })),
+);
+await check(
+  "a learner cannot write someone else's plan",
+  assertFails(setDoc(doc(bob.firestore(), "pathwayPlans", "alice_artificial-intelligence"), { ...plan, uid: "bob" })),
+);
+await check(
+  "a learner cannot credit themselves",
+  assertFails(
+    setDoc(doc(alice.firestore(), "pathwayCredits", "alice_computer-vision"), {
+      uid: "alice",
+      courseKey: "computer-vision",
+      method: "test",
+    }),
+  ),
+);
+
+const claim = {
+  uid: "alice",
+  courseKey: "computer-vision",
+  courseName: "Computer Vision",
+  specId: "artificial-intelligence",
+  institution: "IIIT Pune",
+  credentialId: "CV-2025-118",
+  proofPath: "",
+  status: "pending",
+};
+await check(
+  "a learner submits a pending credential claim",
+  assertSucceeds(setDoc(doc(alice.firestore(), "credentialClaims", "claim-1"), claim)),
+);
+await check(
+  "a learner cannot submit a pre-approved claim",
+  assertFails(setDoc(doc(alice.firestore(), "credentialClaims", "claim-2"), { ...claim, status: "approved" })),
+);
+await check(
+  "a learner cannot approve their own claim",
+  assertFails(setDoc(doc(alice.firestore(), "credentialClaims", "claim-1"), { ...claim, status: "approved" })),
+);
+await check(
+  "another learner cannot read the claim",
+  assertFails(getDoc(doc(bob.firestore(), "credentialClaims", "claim-1"))),
+);
+
+const admin = testEnv.authenticatedContext("root", { admin: true });
+await check(
+  "an admin approves a claim",
+  assertSucceeds(
+    setDoc(
+      doc(admin.firestore(), "credentialClaims", "claim-1"),
+      { status: "approved", reviewerUid: "root", reviewedAt: 1 },
+      { merge: true },
+    ),
+  ),
+);
+await check(
+  "an admin writes the credential credit",
+  assertSucceeds(
+    setDoc(doc(admin.firestore(), "pathwayCredits", "alice_computer-vision"), {
+      uid: "alice",
+      courseKey: "computer-vision",
+      method: "credential",
+      claimId: "claim-1",
+    }),
+  ),
+);
+await check(
+  "the learner reads their credit",
+  assertSucceeds(getDoc(doc(alice.firestore(), "pathwayCredits", "alice_computer-vision"))),
+);
+await check(
+  "a reviewed claim cannot be reviewed again",
+  assertFails(
+    setDoc(doc(admin.firestore(), "credentialClaims", "claim-1"), { status: "rejected", reason: "late" }, { merge: true }),
+  ),
+);
+await check(
+  "an admin notifies the learner",
+  assertSucceeds(
+    setDoc(doc(admin.firestore(), "notifications", "alice", "items", "n1"), { title: "Approved", read: false }),
+  ),
+);
+await check(
+  "the learner marks it read",
+  assertSucceeds(setDoc(doc(alice.firestore(), "notifications", "alice", "items", "n1"), { read: true }, { merge: true })),
+);
+
 await testEnv.cleanup();
 console.log("rules ok");
