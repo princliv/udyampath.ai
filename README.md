@@ -38,6 +38,29 @@ Useful helpers:
 - `npm run seed`: loads courses, specializations, cities and jobs into the emulator
 - `node scripts/admin.mjs bootstrap-admin --uid=<uid>`: gives an emulator account the `admin` claim (needed for `/admin/credentials`)
 
+### Demo walkthrough (for reviews and presentations)
+
+With the emulators and `npm run dev` running (and `VITE_USE_EMULATORS=true`):
+
+```bash
+npm run seed:demo
+```
+
+All accounts use the password `demo1234`.
+
+1. **learner@demo.dev** (Asha, lives in Indore)
+   - `/learn`: her Data Science hybrid pathway with weeks saved
+   - `/specializations/data-science`: one course credited by test, one credential waiting for review; "Skip what you know" opens the wizard
+   - `/specializations/artificial-intelligence/assess/computer-vision`: a real server-graded pre-assessment
+   - `/jobs`: affordability chips for Indore, medium lifestyle, shared flat. Open a "Not recommended" job and press Apply to see the warning.
+   - `/cost-of-living/indore?compare=pune,mumbai`: the expense dashboard
+   - `/simulator/data-analyst`: unlocked by her Data Science certificate. Finish all three tasks to earn the Job-Ready Badge, then watch it boost matching jobs on `/jobs`.
+2. **admin@demo.dev**
+   - `/admin/credentials`: approve Asha's Data Visualization credential (she gets a notification in the header bell)
+   - `/admin/recruiters`: approve Ravi
+   - `/admin/cities`: correct and verify a city's costs
+3. **recruiter@demo.dev**: after approval and signing in again, `/recruiter` shows the applicant pipeline with badges.
+
 ## Scripts
 
 | Command | What it does |
@@ -48,6 +71,7 @@ Useful helpers:
 | `npm test` | All unit tests (Vitest), including `functions/*.test.js` |
 | `npm run test:rules` | Firestore security rules tests on the emulator |
 | `npm run test:pathway` | End-to-end Hybrid Pathway check: test pass, test fail and cooldown, credential approve and reject |
+| `npm run seed:demo` | Demo accounts and data on the emulators (see the walkthrough above) |
 | `npm run test:simulator` | End-to-end Job Simulator check: locked, rework, pass every task, badge, missed deadline |
 
 CI (`.github/workflows/ci.yml`) runs all of the above on every pull request.
