@@ -231,5 +231,33 @@ await check(
   assertSucceeds(setDoc(doc(alice.firestore(), "notifications", "alice", "items", "n1"), { read: true }, { merge: true })),
 );
 
+// Applications
+const application = { jobId: "nimbus-junior-data-analyst", jobTitle: "Junior Data Analyst", company: "Nimbus Retail", uid: "alice", recruiterId: "rec1", resumePath: "", note: "", badgeIds: [], status: "submitted", createdAt: 1 };
+await check(
+  "a learner applies on their own id",
+  assertSucceeds(setDoc(doc(alice.firestore(), "applications", "alice_nimbus-junior-data-analyst"), application)),
+);
+await check(
+  "a learner cannot apply as someone else",
+  assertFails(setDoc(doc(bob.firestore(), "applications", "alice_other"), { ...application, jobId: "other" })),
+);
+await check(
+  "a learner cannot shortlist themselves",
+  assertFails(setDoc(doc(alice.firestore(), "applications", "alice_x"), { ...application, jobId: "x", status: "shortlisted" })),
+);
+const rec1 = testEnv.authenticatedContext("rec1");
+await check(
+  "the posting recruiter reads the application",
+  assertSucceeds(getDoc(doc(rec1.firestore(), "applications", "alice_nimbus-junior-data-analyst"))),
+);
+await check(
+  "the posting recruiter moves it to shortlisted",
+  assertSucceeds(setDoc(doc(rec1.firestore(), "applications", "alice_nimbus-junior-data-analyst"), { status: "shortlisted", updatedAt: 2 }, { merge: true })),
+);
+await check(
+  "another learner cannot read the application",
+  assertFails(getDoc(doc(bob.firestore(), "applications", "alice_nimbus-junior-data-analyst"))),
+);
+
 await testEnv.cleanup();
 console.log("rules ok");

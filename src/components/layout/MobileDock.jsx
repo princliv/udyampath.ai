@@ -38,7 +38,7 @@ export default function MobileDock({ user, onLogin, onLogout }) {
           <BookOpen size={20} aria-hidden="true" />
           <span>Courses</span>
         </NavLink>
-        <NavLink to="/jobpage" aria-label="Jobs">
+        <NavLink to="/jobs" aria-label="Jobs">
           <Briefcase size={20} aria-hidden="true" />
           <span>Jobs</span>
         </NavLink>

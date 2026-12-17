@@ -182,6 +182,29 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Applications to /jobs listings (PLAN §6). The applicant creates; the posting recruiter moves the status.
+    match /applications/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && resource == null && id.matches(request.auth.uid + '_.*'))
+        || (signedIn() && resource != null && (resource.data.uid == request.auth.uid || resource.data.recruiterId == request.auth.uid));
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.jobId
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.keys().hasOnly([
+          'jobId', 'jobTitle', 'company', 'uid', 'applicantName', 'applicantEmail', 'recruiterId',
+          'resumePath', 'note', 'badgeIds', 'fitAtApply', 'status', 'createdAt'
+        ])
+        && (request.resource.data.resumePath == ''
+          || request.resource.data.resumePath.matches('users/' + request.auth.uid + '/resumes/.*'));
+      allow update: if signedIn()
+        && resource.data.recruiterId != ''
+        && resource.data.recruiterId == request.auth.uid
+        && request.resource.data.status in ['viewed', 'shortlisted', 'rejected', 'hired']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+    }
+
     match /notifications/{uid}/items/{id} {
       allow read: if isOwner(uid);
       allow update: if isOwner(uid)

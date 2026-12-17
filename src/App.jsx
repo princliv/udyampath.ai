@@ -63,6 +63,8 @@ const PlanWizard = lazy(() => import("./features/pathway/PlanWizard"));
 const PreAssessmentPage = lazy(() => import("./features/pathway/PreAssessmentPage"));
 const CredentialPage = lazy(() => import("./features/pathway/CredentialPage"));
 const CredentialQueue = lazy(() => import("./features/admin/CredentialQueue"));
+const JobsPage = lazy(() => import("./features/jobs/JobsPage"));
+const JobDetailPage = lazy(() => import("./features/jobs/JobDetailPage"));
 
 function ProtectedRoute({ user, loading, children }) {
   if (loading) return null;
@@ -216,6 +218,8 @@ function AppContent() {
                 <Route path="/learn" element={<LearnPage />} />
                 <Route path="/verify/certificate/:id" element={<CertificateVerify />} />
                 <Route path="/jobpage" element={<JobPage />} />
+                <Route path="/jobs" element={<JobsPage />} />
+                <Route path="/jobs/:id" element={<JobDetailPage />} />
                 <Route path="/toolspage" element={<ToolsPage />} />
                 <Route path="/profile" element={<ProtectedRoute user={user} loading={isAuthLoading}><Profile /></ProtectedRoute>} />
                 <Route path="/notespage" element={<NotesPage />} />

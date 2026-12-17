@@ -1,0 +1,166 @@
+// Data access for jobs and cities, plus the learner's affordability preferences.
+
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { doc, getDoc } from "firebase/firestore";
+import { firestore } from "../../firebase/firebase";
+import { CONTENT_TYPES, fetchRecruiterContent } from "../../firebase/recruiterContent";
+import { useAuthUser } from "../pathway/api";
+import { classifyJob, DEFAULT_BUFFER_PCT, findCity } from "../cost-of-living/lib/affordability";
+
+async function getJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Couldn't load ${path}.`);
+  return response.json();
+}
+
+export function useCities() {
+  return useQuery({
+    queryKey: ["cities"],
+    queryFn: async () => (await getJson("/cities.json")).cities,
+    staleTime: Infinity,
+  });
+}
+
+const MODE_WORDS = [
+  ["remote", /remote|virtual|work from home|wfh/i],
+  ["hybrid", /hybrid/i],
+];
+
+/** Map a legacy Recruiters/{uid}/jobs posting to the PLAN §6 job shape. */
+export function fromRecruiterPosting(item, cities = []) {
+  const text = `${item.mode || ""} ${item.type || ""}`;
+  const mode = MODE_WORDS.find(([, pattern]) => pattern.test(text))?.[0] || "onsite";
+  const place = String(item.location || item.city || "").toLowerCase();
+  const cityIds = cities.filter((city) => place && (place.includes(city.name.toLowerCase()) || (city.aliases || []).some((alias) => place.includes(alias)))).map((city) => city.id);
+  const company = item.company || item.recruiterEmail || "Recruiter";
+  const salary = Number(item.salary) || null;
+  return {
+    id: `r-${item.id}`,
+    source: "recruiter",
+    recruiterId: item.recruiterId || "",
+    kind: item.roleType === "Internship" ? "internship" : "job",
+    company: { name: company, monogram: company.slice(0, 2).toUpperCase() },
+    title: item.title || item.position || "Untitled role",
+    mode,
+    cityIds,
+    // Recruiter postings don't record a pay period yet, so the engine applies the ₹1 lakh rule and flags it.
+    salary,
+    level: item.level || "",
+    experience: item.experience || "",
+    skills: Array.isArray(item.skills) ? item.skills : [],
+    responsibilities: item.description ? [item.description] : [],
+    preferredBadgeFields: [],
+    applyBy: item.applyBefore || new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10),
+    postedAt: "",
+    status: "open",
+  };
+}
+
+export function useJobs() {
+  const cities = useCities();
+  return useQuery({
+    queryKey: ["jobs", Boolean(cities.data)],
+    queryFn: async () => {
+      const seed = (await getJson("/jobs.json")).jobs;
+      let posted = [];
+      try {
+        const items = await fetchRecruiterContent(CONTENT_TYPES.JOBS, { onlyPublished: true, includeExpired: false });
+        posted = items.map((item) => fromRecruiterPosting(item, cities.data || []));
+      } catch {
+        // Recruiter postings are optional: the seed list still renders offline or without Firestore.
+      }
+      return [...posted, ...seed];
+    },
+    enabled: Boolean(cities.data),
+    staleTime: 5 * 60_000,
+  });
+}
+
+const PREFS_KEY = "jobs.prefs";
+const DEFAULT_PREFS = { city: "", lifestyle: "medium", arrangement: "shared", savingsBufferPct: DEFAULT_BUFFER_PCT };
+
+function readLocalPrefs() {
+  try {
+    return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}") };
+  } catch {
+    return DEFAULT_PREFS;
+  }
+}
+
+/**
+ * The city + lifestyle that "Recommended" is based on.
+ * Starts from the signed-in profile (onboarding answers), falls back to what a guest typed last time.
+ * Edits on the jobs page apply straight away and are remembered on this device.
+ */
+export function usePreferences() {
+  const { user } = useAuthUser();
+  const [prefs, setPrefs] = useState(readLocalPrefs);
+  const [touched, setTouched] = useState(() => {
+    try {
+      return Boolean(localStorage.getItem(PREFS_KEY));
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (!user || touched) return undefined;
+    let cancelled = false;
+    getDoc(doc(firestore, "users", user.uid))
+      .then((snap) => {
+        if (cancelled || !snap.exists()) return;
+        const data = snap.data();
+        setPrefs((current) => ({
+          ...current,
+          city: data.location?.label || data.location?.cityId || current.city,
+          lifestyle: data.preferences?.lifestyle || current.lifestyle,
+          arrangement: data.preferences?.arrangement || current.arrangement,
+          savingsBufferPct: data.preferences?.savingsBufferPct ?? current.savingsBufferPct,
+        }));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user, touched]);
+
+  const update = (patch) => {
+    setTouched(true);
+    setPrefs((current) => {
+      const next = { ...current, ...patch };
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+      } catch {
+        /* private mode: keep it in memory */
+      }
+      return next;
+    });
+  };
+
+  return [prefs, update];
+}
+
+/** Jobs with their affordability verdict attached. */
+export function useClassifiedJobs(prefs) {
+  const cities = useCities();
+  const jobs = useJobs();
+  const value = useMemo(() => {
+    const list = cities.data || [];
+    const byId = Object.fromEntries(list.map((city) => [city.id, city]));
+    const home = findCity(list, prefs.city);
+    const user = { cityId: home?.id, lifestyle: prefs.lifestyle, arrangement: prefs.arrangement, savingsBufferPct: prefs.savingsBufferPct };
+    const classified = (jobs.data || []).map((job) => ({ ...job, fit: classifyJob({ job, user, cities: byId }) }));
+    return { cities: list, byId, home, jobs: classified };
+  }, [cities.data, jobs.data, prefs]);
+  return {
+    ...value,
+    loading: cities.isLoading || jobs.isPending,
+    error: cities.error || jobs.error,
+  };
+}
+
+export function cityNames(job, byId) {
+  if (job.mode === "remote" && !job.cityIds.length) return "Anywhere in India";
+  return job.cityIds.map((id) => byId[id]?.name || id).join(" · ");
+}

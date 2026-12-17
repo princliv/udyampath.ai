@@ -4,7 +4,7 @@ const logo = "/udyampath-logo.svg";
 
 const links = [
   { to: "/explore", label: "Courses" },
-  { to: "/jobpage", label: "Opportunity" },
+  { to: "/jobs", label: "Opportunity" },
   { to: "/toolspage", label: "Tools" },
   { to: "/notespage", label: "Notes" },
   { to: "/job-simulator", label: "Simulator" },

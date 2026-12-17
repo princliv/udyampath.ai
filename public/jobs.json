@@ -1,0 +1,593 @@
+{
+  "version": 2,
+  "note": "Seed listings for demos. Companies are fictional. Salaries use the minimum of the range for affordability.",
+  "jobs": [
+    {
+      "id": "nimbus-junior-data-analyst",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Nimbus Retail",
+        "monogram": "NR"
+      },
+      "title": "Junior Data Analyst",
+      "mode": "hybrid",
+      "cityIds": [
+        "bengaluru"
+      ],
+      "salary": {
+        "min": 450000,
+        "max": 600000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–1 years",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Python",
+        "Power BI"
+      ],
+      "responsibilities": [
+        "Clean and join weekly sales data from 40 stores.",
+        "Build the Monday KPI dashboard for regional managers.",
+        "Answer ad-hoc questions from the merchandising team with clear charts."
+      ],
+      "preferredBadgeFields": [
+        "Data Science"
+      ],
+      "applyBy": "2027-01-15",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "kavach-soc-analyst",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Kavach Security",
+        "monogram": "KS"
+      },
+      "title": "Security Analyst (SOC L1)",
+      "mode": "onsite",
+      "cityIds": [
+        "pune",
+        "hyderabad"
+      ],
+      "salary": {
+        "min": 500000,
+        "max": 700000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–2 years",
+      "skills": [
+        "SIEM",
+        "Networking",
+        "Linux",
+        "Incident response"
+      ],
+      "responsibilities": [
+        "Monitor alerts in the SIEM and triage them by severity.",
+        "Escalate confirmed incidents with a clear timeline.",
+        "Write and improve runbooks for common alerts."
+      ],
+      "preferredBadgeFields": [
+        "Cybersecurity"
+      ],
+      "applyBy": "2027-01-10",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "paperkite-frontend-developer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Paperkite Labs",
+        "monogram": "PL"
+      },
+      "title": "Frontend Developer (React)",
+      "mode": "remote",
+      "cityIds": [],
+      "salary": {
+        "min": 600000,
+        "max": 900000,
+        "period": "year"
+      },
+      "level": "Junior",
+      "experience": "1–2 years",
+      "skills": [
+        "React",
+        "JavaScript",
+        "CSS",
+        "Testing"
+      ],
+      "responsibilities": [
+        "Build accessible UI components for a design-tool product.",
+        "Write unit tests for new features.",
+        "Review pull requests from teammates."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-20",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "ganga-backend-engineer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Ganga Fintech",
+        "monogram": "GF"
+      },
+      "title": "Backend Engineer (Node.js)",
+      "mode": "onsite",
+      "cityIds": [
+        "mumbai"
+      ],
+      "salary": {
+        "min": 700000,
+        "max": 1000000,
+        "period": "year"
+      },
+      "level": "Junior",
+      "experience": "1–3 years",
+      "skills": [
+        "Node.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Docker"
+      ],
+      "responsibilities": [
+        "Build payment-reconciliation APIs.",
+        "Write migrations and keep queries fast.",
+        "Join the on-call rota once a month."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-05",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "tarang-ml-engineer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Tarang Health",
+        "monogram": "TH"
+      },
+      "title": "Machine Learning Engineer",
+      "mode": "hybrid",
+      "cityIds": [
+        "bengaluru",
+        "chennai"
+      ],
+      "salary": {
+        "min": 900000,
+        "max": 1300000,
+        "period": "year"
+      },
+      "level": "Junior",
+      "experience": "1–2 years",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "Computer vision",
+        "MLOps"
+      ],
+      "responsibilities": [
+        "Train and evaluate models that read medical scans.",
+        "Package models for the inference service.",
+        "Track data drift and retrain when needed."
+      ],
+      "preferredBadgeFields": [
+        "Artificial Intelligence"
+      ],
+      "applyBy": "2027-01-25",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "sahyadri-operations-analyst",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Sahyadri Logistics",
+        "monogram": "SL"
+      },
+      "title": "Operations Analyst",
+      "mode": "onsite",
+      "cityIds": [
+        "nagpur"
+      ],
+      "salary": {
+        "min": 360000,
+        "max": 450000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–1 years",
+      "skills": [
+        "Excel",
+        "Supply chain basics",
+        "Communication"
+      ],
+      "responsibilities": [
+        "Track daily shipments across the central hub.",
+        "Flag delays and coordinate with transport partners.",
+        "Prepare the weekly cost report."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-12",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "malwa-fullstack-developer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Malwa Software",
+        "monogram": "MS"
+      },
+      "title": "Full-stack Developer",
+      "mode": "onsite",
+      "cityIds": [
+        "indore"
+      ],
+      "salary": {
+        "min": 400000,
+        "max": 600000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–2 years",
+      "skills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "responsibilities": [
+        "Build features for client web apps end to end.",
+        "Fix bugs reported by the QA team.",
+        "Write clear technical notes for handover."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-18",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "pinkcity-digital-marketing",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Pink City Digital",
+        "monogram": "PC"
+      },
+      "title": "Digital Marketing Associate",
+      "mode": "onsite",
+      "cityIds": [
+        "jaipur"
+      ],
+      "salary": {
+        "min": 300000,
+        "max": 400000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–1 years",
+      "skills": [
+        "SEO",
+        "Google Ads",
+        "Content writing",
+        "Analytics"
+      ],
+      "responsibilities": [
+        "Plan and run search campaigns for local brands.",
+        "Write monthly performance reports.",
+        "Test ad copy and landing pages."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-08",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "cloudnine-cloud-support",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Cloudnine Infra",
+        "monogram": "CI"
+      },
+      "title": "Cloud Support Associate",
+      "mode": "onsite",
+      "cityIds": [
+        "gurugram",
+        "noida"
+      ],
+      "salary": {
+        "min": 400000,
+        "max": 550000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–1 years",
+      "skills": [
+        "AWS",
+        "Linux",
+        "Networking",
+        "Ticketing"
+      ],
+      "responsibilities": [
+        "Resolve customer tickets about compute and storage.",
+        "Reproduce issues in a test account.",
+        "Write knowledge-base articles."
+      ],
+      "preferredBadgeFields": [
+        "Cloud Computing"
+      ],
+      "applyBy": "2027-01-14",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "doon-data-engineer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Doon Analytics",
+        "monogram": "DA"
+      },
+      "title": "Data Engineer",
+      "mode": "hybrid",
+      "cityIds": [
+        "dehradun"
+      ],
+      "salary": {
+        "min": 500000,
+        "max": 700000,
+        "period": "year"
+      },
+      "level": "Junior",
+      "experience": "1–2 years",
+      "skills": [
+        "Python",
+        "Spark",
+        "SQL",
+        "Airflow"
+      ],
+      "responsibilities": [
+        "Build daily pipelines from field sensors.",
+        "Keep data quality checks green.",
+        "Model tables for the analytics team."
+      ],
+      "preferredBadgeFields": [
+        "Data Science"
+      ],
+      "applyBy": "2027-01-22",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "baybridge-qa-engineer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Bay Bridge Tech",
+        "monogram": "BB"
+      },
+      "title": "QA Engineer",
+      "mode": "onsite",
+      "cityIds": [
+        "chennai",
+        "coimbatore"
+      ],
+      "salary": {
+        "min": 350000,
+        "max": 500000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–1 years",
+      "skills": [
+        "Manual testing",
+        "Selenium",
+        "Jira",
+        "SQL"
+      ],
+      "responsibilities": [
+        "Write and run test cases for each release.",
+        "Automate the smoke suite.",
+        "Report bugs with clear repro steps."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-16",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "harbour-game-developer",
+      "source": "seed",
+      "kind": "job",
+      "company": {
+        "name": "Harbour Games",
+        "monogram": "HG"
+      },
+      "title": "Game Developer (Unity)",
+      "mode": "onsite",
+      "cityIds": [
+        "kochi"
+      ],
+      "salary": {
+        "min": 400000,
+        "max": 600000,
+        "period": "year"
+      },
+      "level": "Entry level",
+      "experience": "0–2 years",
+      "skills": [
+        "Unity",
+        "C#",
+        "Game physics",
+        "Git"
+      ],
+      "responsibilities": [
+        "Prototype gameplay features for mobile titles.",
+        "Profile and fix frame-rate drops.",
+        "Work with artists on asset pipelines."
+      ],
+      "preferredBadgeFields": [
+        "Game Development"
+      ],
+      "applyBy": "2027-01-28",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "nimbus-data-intern",
+      "source": "seed",
+      "kind": "internship",
+      "company": {
+        "name": "Nimbus Retail",
+        "monogram": "NR"
+      },
+      "title": "Data Analytics Intern",
+      "mode": "onsite",
+      "cityIds": [
+        "bengaluru"
+      ],
+      "salary": {
+        "min": 15000,
+        "max": 20000,
+        "period": "month"
+      },
+      "level": "Intern",
+      "experience": "Students and freshers",
+      "skills": [
+        "Excel",
+        "SQL",
+        "Curiosity"
+      ],
+      "responsibilities": [
+        "Help build store-level sales reports.",
+        "Clean survey data.",
+        "Present one insight to the team each week."
+      ],
+      "preferredBadgeFields": [
+        "Data Science"
+      ],
+      "applyBy": "2027-01-05",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "paperkite-web-intern",
+      "source": "seed",
+      "kind": "internship",
+      "company": {
+        "name": "Paperkite Labs",
+        "monogram": "PL"
+      },
+      "title": "Web Development Intern",
+      "mode": "remote",
+      "cityIds": [],
+      "salary": {
+        "min": 10000,
+        "max": 12000,
+        "period": "month"
+      },
+      "level": "Intern",
+      "experience": "Students and freshers",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "responsibilities": [
+        "Fix small UI bugs.",
+        "Build a component under a mentor's review.",
+        "Write tests for your own code."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-11",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "ganga-product-intern",
+      "source": "seed",
+      "kind": "internship",
+      "company": {
+        "name": "Ganga Fintech",
+        "monogram": "GF"
+      },
+      "title": "Product Intern",
+      "mode": "onsite",
+      "cityIds": [
+        "mumbai"
+      ],
+      "salary": {
+        "min": 25000,
+        "max": 25000,
+        "period": "month"
+      },
+      "level": "Intern",
+      "experience": "Students and freshers",
+      "skills": [
+        "Research",
+        "Writing",
+        "Spreadsheets"
+      ],
+      "responsibilities": [
+        "Interview users about payment problems.",
+        "Write one-page feature briefs.",
+        "Track launch metrics."
+      ],
+      "preferredBadgeFields": [],
+      "applyBy": "2027-01-09",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    },
+    {
+      "id": "roorkee-embedded-intern",
+      "source": "seed",
+      "kind": "internship",
+      "company": {
+        "name": "Shivalik Robotics",
+        "monogram": "SR"
+      },
+      "title": "Embedded Systems Intern",
+      "mode": "onsite",
+      "cityIds": [
+        "roorkee"
+      ],
+      "salary": {
+        "min": 8000,
+        "max": 10000,
+        "period": "month"
+      },
+      "level": "Intern",
+      "experience": "Students and freshers",
+      "skills": [
+        "C",
+        "Arduino",
+        "Electronics"
+      ],
+      "responsibilities": [
+        "Write firmware for sensor boards.",
+        "Test motor-control code on the bench.",
+        "Document wiring and pin maps."
+      ],
+      "preferredBadgeFields": [
+        "Embedded Systems"
+      ],
+      "applyBy": "2027-01-30",
+      "postedAt": "2026-12-10",
+      "status": "open"
+    }
+  ]
+}

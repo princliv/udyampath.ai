@@ -118,3 +118,29 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Skip coverage
 - B. **Add `@vitest/coverage-v8` (pinned to the installed vitest 5.1.0)**
 - ✅ **B.** PLAN §5 requires 100% branch coverage on the affordability engine, which can't be claimed without measuring it. Result: engine at 100% lines and branches; `pathway.js` 100% lines.
+
+### D23 · City cost data: where the numbers come from
+- A. Invent numbers for ~25 cities and present them as fact
+- B. Wait for researched data and ship with the 9 existing cities only
+- C. **Keep the 9 sheet cities as the verified "medium" baseline, derive low/high with documented per-category multipliers, and add 12 Tier-2/3 cities (including Roorkee) as estimates flagged `verified: false`**
+- ✅ **C.** PLAN §3.4 wants Tier-2/3 coverage, and DESIGN_PRINCIPLES §1.3 forbids presenting made-up numbers as fact. Each city carries its source and date, and unverified ones say "unverified estimate" in the "How we calculate" panel. `scripts/build-cities.mjs` regenerates `public/cities.json`, so updating a city is a one-line change. **Action for the team:** check the 12 estimates against listings before launch.
+
+### D24 · Companies in the seed jobs
+- A. Keep the old seed's real brands (Amazon, Google) with made-up postings
+- B. **Fictional companies (Nimbus Retail, Paperkite Labs, …), as the simulator already does**
+- ✅ **B.** Fake listings under real brand names could mislead users and recruiters. The new seed has 12 jobs and 4 internships across 15 Indian cities, all three work modes and proper `{min, max, period}` salaries, chosen so every branch of specialfeature3.png appears for a typical user.
+
+### D25 · Old `/jobpage` vs new `/jobs`
+- A. Replace `/jobpage` and redirect it now
+- B. **Ship `/jobs` and `/jobs/:id`, point the header, dock and footer at `/jobs`, keep `/jobpage` reachable, and merge recruiter postings into `/jobs`**
+- ✅ **B.** "Never remove a feature" (§8.1 rule 5). The old page still hosts the legacy apply flow, the city modal and the intern apply screen, which aren't ported yet. Recruiter postings appear on `/jobs` through the same `fetchRecruiterContent` call; with no city or pay period they honestly show "Can't check yet" or flag the assumed period. A redirect can follow once those flows are ported.
+
+### D26 · Where applications from `/jobs` are stored
+- A. The legacy `Users/{uid}/AppliedJobs` path
+- B. **The PLAN §6 `applications/{uid_jobId}` collection, with rules: the applicant creates (status `submitted` only), the posting recruiter reads and moves the status, admins read**
+- ✅ **B.** One application per job per learner by construction (the doc id), and it's the shape the Phase 8 recruiter pipeline needs. The verdict at apply time (`fitAtApply`) is stored so the report metric "share of applications to Recommended jobs" (§9) can be computed. Rules tests cover all of this.
+
+### D27 · Low-affordability alert
+- A. Block applying to not-recommended jobs
+- B. **Warn in a dialog (shortfall, biggest costs, up to 3 roles with overlapping skills that do fit) with "Go back" and "Apply anyway"**
+- ✅ **B.** PLAN §3.4 asks for a warning, not a block. It's the learner's decision; our job is to make the money visible first.
