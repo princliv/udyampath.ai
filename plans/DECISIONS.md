@@ -29,7 +29,9 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 | Lesson player | Focus layout: progress bar, outline drawer, sticky Previous / Next | 3 (V3) |
 | My learning | "Your hybrid pathways" cards on `/learn` | 4 |
 | Plus waitlist | One accessible dialog writing to `waitlist` (D49) | 7 |
-| Fixes found along the way | Applicant self-hire hole in rules (D48), disabled Tailwind spacing (D50), notes page 600 px on phones | — |
+| Fixes found along the way | Applicant self-hire hole in rules (D48), disabled Tailwind spacing (D50), notes page 600 px on phones, roles from the auth claim and a hung profile read (D52) | — |
+| Navigation | Header and mobile dock keep the right section highlighted on inner pages; signed-in dock menu reaches My learning, Simulator and Notes | 1 |
+| Demo | `npm run seed:demo` plus a walkthrough in the README | — |
 | Docs and CI | README written; CI runs the two new end-to-end suites | 1, 9 |
 
 **How it was verified** (all passing at the end of the session)
@@ -42,7 +44,8 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 - Every route checked at a true 390 px viewport for layout width and console errors.
 - The signed-in app driven through its real UI against the emulators (D51): wizard, pre-assessment, credential upload → admin approval, job apply with the low-affordability warning, the full simulator run to the badge, and the recruiter dashboard.
 - Screenshot reviews and UI runs caught real bugs the tests had missed: D31, D39, D48, D50, D52, the dashboard's 390 px fix and the notes page width.
-- Final state at 4:17 PM: lint, typecheck, build, unit, rules and both e2e suites all pass. 36 commits, 93 files changed.
+- Accessibility spot-check on the 15 new or restyled routes (signed out): exactly one `h1` each, no images without `alt`, no unlabelled form controls.
+- Final state at 4:25 PM: lint, typecheck, build, 93 unit tests, rules and both e2e suites all pass.
 
 **Needs a human before launch**
 
