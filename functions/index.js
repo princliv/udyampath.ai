@@ -10,7 +10,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { getStorage } from "firebase-admin/storage";
 import { gradeAttempt, preBankSize, PRE_MIN_BANK, publicQuestion, retakeWaitMs, selectQuestions } from "./grade.js";
 import { buildCertificatePdf, courseReady, slugify, specializationGaps } from "./certificate.js";
-import { assign, badgeEvidence, expire, gradeTask, newRun, submit, trackFromKeys } from "./simulator.js";
+import { assign, badgeEvidence, dueReminder, expire, gradeTask, markReminded, newRun, submit, trackFromKeys } from "./simulator.js";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "data");
 const readJson = (file) => JSON.parse(readFileSync(join(dataDir, file), "utf8"));
@@ -350,10 +350,36 @@ export const simulatorSubmit = onCall(async (request) => {
   return { grade, run: next, serverNow: now };
 });
 
-// Hourly sweep so a missed deadline is recorded even if the learner never comes back (reads also expire lazily).
+// Hourly sweep: records missed deadlines (reads also expire lazily) and sends the 24 h / 2 h reminders.
 export const expireOverdueTasks = onSchedule("every 60 minutes", async () => {
-  const db = getFirestore();
-  const now = Date.now();
-  const open = await db.collection("simulatorRuns").where("state", "==", "task_assigned").where("dueAt", "<", now).get();
-  await Promise.all(open.docs.map((item) => item.ref.set(expire(item.data(), now))));
+  await sweepSimulatorRuns(getFirestore(), Date.now());
 });
+
+async function sweepSimulatorRuns(db, now) {
+  const open = await db.collection("simulatorRuns").where("state", "==", "task_assigned").get();
+  let expired = 0;
+  let reminded = 0;
+  for (const item of open.docs) {
+    const run = item.data();
+    const after = expire(run, now);
+    if (after !== run) {
+      await item.ref.set(after);
+      expired += 1;
+      continue;
+    }
+    const mark = dueReminder(run, now);
+    if (!mark) continue;
+    const key = simulatorKeys[run.trackId];
+    await db.collection(`notifications/${run.uid}/items`).add({
+      type: "simulator-deadline",
+      title: mark === "2h" ? "Less than 2 hours left on your task" : "Your simulator task is due tomorrow",
+      body: `${key?.title || "Simulator"} at ${key?.company || ""}: submit before ${new Date(run.dueAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}.`,
+      link: `/simulator/${run.trackId}`,
+      read: false,
+      createdAt: now,
+    });
+    await item.ref.set(markReminded(run, mark));
+    reminded += 1;
+  }
+  return { expired, reminded };
+}

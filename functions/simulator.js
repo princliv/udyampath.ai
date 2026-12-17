@@ -119,3 +119,21 @@ export function badgeEvidence(run) {
   }
   return Object.entries(best).map(([taskId, score]) => ({ taskId, score }));
 }
+
+/**
+ * Which deadline reminder is due now, if any (PLAN §3.3: 24 h and 2 h before the deadline).
+ * Each reminder fires once per assignment; `remindedFor` remembers which ones were sent.
+ */
+export function dueReminder(run, now) {
+  if (run.state !== "task_assigned" || !run.dueAt || now >= run.dueAt) return null;
+  const left = run.dueAt - now;
+  const sent = run.remindedFor?.assignedAt === run.assignedAt ? run.remindedFor.marks || [] : [];
+  if (left <= 2 * HOUR && !sent.includes("2h")) return "2h";
+  if (left <= 24 * HOUR && left > 2 * HOUR && !sent.includes("24h")) return "24h";
+  return null;
+}
+
+export function markReminded(run, mark) {
+  const sent = run.remindedFor?.assignedAt === run.assignedAt ? run.remindedFor.marks || [] : [];
+  return { ...run, remindedFor: { assignedAt: run.assignedAt, marks: [...sent, mark] } };
+}

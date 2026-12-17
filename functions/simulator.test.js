@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { assign, badgeEvidence, expire, gradeTask, newRun, pickVariant, submit, trackFromKeys } from "./simulator";
+import { assign, badgeEvidence, dueReminder, expire, gradeTask, markReminded, newRun, pickVariant, submit, trackFromKeys } from "./simulator";
 
 const keys = JSON.parse(readFileSync(join(process.cwd(), "functions", "data", "simulatorKeys.json"), "utf8"));
 const publicTracks = JSON.parse(readFileSync(join(process.cwd(), "public", "simulatorTracks.json"), "utf8")).tracks;
@@ -125,5 +125,26 @@ describe("grading", () => {
     expect(() => gradeTask(keys["data-analyst"].tasks["clean-sales"], "v9", {})).toThrow();
     expect(pickVariant(["v1", "v2"], "v1", () => 0)).toBe("v2");
     expect(pickVariant(["v1"], "v1", () => 0)).toBe("v1");
+  });
+});
+
+describe("deadline reminders", () => {
+  test("24 h and 2 h reminders fire once each per assignment", () => {
+    let run = assign(newRun({ uid: "u", trackId: "t", now: 0 }), track, 0, first);
+    expect(dueReminder(run, 10 * HOUR)).toBeNull();
+    expect(dueReminder(run, 25 * HOUR)).toBe("24h");
+    run = markReminded(run, "24h");
+    expect(dueReminder(run, 30 * HOUR)).toBeNull();
+    expect(dueReminder(run, 46.5 * HOUR)).toBe("2h");
+    run = markReminded(run, "2h");
+    expect(dueReminder(run, 47 * HOUR)).toBeNull();
+    expect(dueReminder(run, 49 * HOUR)).toBeNull();
+  });
+
+  test("a new assignment resets the reminders, and a late first check sends only the 2 h one", () => {
+    let run = markReminded(assign(newRun({ uid: "u", trackId: "t", now: 0 }), track, 0, first), "24h");
+    run = assign(expire(run, 49 * HOUR), track, 50 * HOUR, first);
+    expect(dueReminder(run, 50 * HOUR + 25 * HOUR)).toBe("24h");
+    expect(dueReminder(run, 50 * HOUR + 47 * HOUR)).toBe("2h");
   });
 });

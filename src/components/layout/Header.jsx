@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import NotificationBell from "./NotificationBell";
 const logo = "/udyampath-logo.svg";
 
 const links = [
@@ -53,6 +54,7 @@ export default function Header({ user, onLogin, onLogout }) {
             </button>
           )}
         </nav>
+        <NotificationBell user={user} />
       </div>
     </header>
   );

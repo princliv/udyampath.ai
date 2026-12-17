@@ -219,3 +219,8 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. One page with `?tab=courses|specializations|learning`
 - B. **A shared `CatalogTabs` nav linking the three existing routes (`/explore`, `/specializations`, `/learn`)**
 - ✅ **B.** The three pages already exist, have their own data loading and are linked from elsewhere. Routes give the same deep-link and refresh behaviour PLAN §7 wants, without merging three pages into one component. The specialization header also became a proper `h1` (one per page, §10).
+
+### D43 · Deadline reminders and where notifications appear
+- A. Email reminders
+- B. **In-app notifications: the hourly sweep writes a 24 h and a 2 h reminder (once each per assignment) to `notifications/{uid}/items`, and a header bell shows them**
+- ✅ **B.** PLAN §3.3 says "in-app notifications; email optional". Email needs a provider and a sender domain. The bell also makes the credential approve/reject notifications from Phase 4 visible; before this they were written but never shown. It polls once a minute instead of holding a realtime listener open on low-end phones. Reminder timing is a pure function (`dueReminder`) with unit tests.
