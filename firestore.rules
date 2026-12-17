@@ -205,6 +205,23 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Job Simulator (PLAN §3.3): only Cloud Functions write runs, submissions and badges.
+    match /simulatorRuns/{id} {
+      allow read: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /simulatorSubmissions/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Public so /verify/badge/:id works for recruiters without an account.
+    match /badges/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     match /notifications/{uid}/items/{id} {
       allow read: if isOwner(uid);
       allow update: if isOwner(uid)

@@ -6,9 +6,11 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import functions from "firebase-functions/v1";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
+import { onSchedule } from "firebase-functions/v2/scheduler";
 import { getStorage } from "firebase-admin/storage";
 import { gradeAttempt, preBankSize, PRE_MIN_BANK, publicQuestion, retakeWaitMs, selectQuestions } from "./grade.js";
 import { buildCertificatePdf, courseReady, slugify, specializationGaps } from "./certificate.js";
+import { assign, badgeEvidence, expire, gradeTask, newRun, submit, trackFromKeys } from "./simulator.js";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "data");
 const readJson = (file) => JSON.parse(readFileSync(join(dataDir, file), "utf8"));
@@ -241,3 +243,117 @@ async function saveCertificate({ db, uid, kind, refId, name, title, creditedCour
   }
   return { id: ref.id, already: false, ...record };
 }
+
+/* ---------------- Job Simulator (PLAN §3.3) ---------------- */
+
+const simulatorKeys = readJson("simulatorKeys.json");
+
+function simulatorTrack(trackId) {
+  const key = simulatorKeys[trackId];
+  if (!key) throw new HttpsError("not-found", "Unknown simulator track.");
+  return { key, track: trackFromKeys(key, trackId) };
+}
+
+// The specialization certificate for the track's field unlocks it. Admins can open any track to review content.
+async function simulatorUnlock(db, auth, specId) {
+  if (auth.token?.admin === true) return { unlocked: true, certificateId: null, viaAdmin: true };
+  const owned = await db.collection("certificates").where("uid", "==", auth.uid).get();
+  const cert = owned.docs.find((item) => item.data().kind === "specialization" && item.data().refId === specId);
+  return { unlocked: Boolean(cert), certificateId: cert?.id || null, viaAdmin: false };
+}
+
+function runRef(db, uid, trackId) {
+  return db.doc(`simulatorRuns/${uid}_${trackId}`);
+}
+
+async function loadRun(db, uid, trackId, now) {
+  const ref = runRef(db, uid, trackId);
+  const snap = await ref.get();
+  if (!snap.exists) return { ref, run: null };
+  const stored = snap.data();
+  const run = expire(stored, now);
+  if (run !== stored) await ref.set(run);
+  return { ref, run };
+}
+
+export const simulatorState = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Sign in required.");
+  const trackId = String(request.data?.trackId || "");
+  const { key } = simulatorTrack(trackId);
+  const db = getFirestore();
+  const access = await simulatorUnlock(db, request.auth, key.specId);
+  const { run } = await loadRun(db, request.auth.uid, trackId, Date.now());
+  return { ...access, run, serverNow: Date.now() };
+});
+
+export const simulatorStart = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Sign in required.");
+  const trackId = String(request.data?.trackId || "");
+  const { key, track } = simulatorTrack(trackId);
+  const db = getFirestore();
+  const access = await simulatorUnlock(db, request.auth, key.specId);
+  if (!access.unlocked) throw new HttpsError("permission-denied", `Earn the ${key.field} specialization certificate to unlock this simulator.`);
+  const now = Date.now();
+  const loaded = await loadRun(db, request.auth.uid, trackId, now);
+  const current = loaded.run || newRun({ uid: request.auth.uid, trackId, now });
+  if (current.state === "task_assigned") return { run: current, serverNow: now };
+  if (current.state === "completed") throw new HttpsError("failed-precondition", "You've finished this track.");
+  const run = assign(current, track, now);
+  await loaded.ref.set(run);
+  return { run, serverNow: now };
+});
+
+export const simulatorSubmit = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Sign in required.");
+  const trackId = String(request.data?.trackId || "");
+  const { key, track } = simulatorTrack(trackId);
+  const db = getFirestore();
+  const now = Date.now();
+  const { ref, run } = await loadRun(db, request.auth.uid, trackId, now);
+  if (!run) throw new HttpsError("failed-precondition", "Start the simulator first.");
+  if (run.lastFeedback?.kind === "missed" && run.state === "training") {
+    throw new HttpsError("deadline-exceeded", "The deadline passed. Review the training, then take the task again.");
+  }
+  if (run.state !== "task_assigned") throw new HttpsError("failed-precondition", "There's no open task.");
+  const answers = request.data?.answers && typeof request.data.answers === "object" ? request.data.answers : {};
+  const taskId = run.currentTaskId;
+  const grade = gradeTask(key.tasks[taskId], run.variant, answers);
+  let next = submit(run, track, grade, now);
+  await db.collection("simulatorSubmissions").add({
+    uid: request.auth.uid,
+    runId: ref.id,
+    trackId,
+    taskId,
+    variant: run.variant,
+    payload: { answers: Object.fromEntries(Object.entries(answers).slice(0, 20).map(([k, v]) => [String(k).slice(0, 40), String(v).slice(0, 200)])) },
+    submittedAt: now,
+    grade,
+    gradedBy: "auto",
+  });
+  if (next.state === "completed" && !next.badgeId) {
+    const userSnap = await db.doc(`users/${request.auth.uid}`).get();
+    const badgeRef = db.collection("badges").doc();
+    await badgeRef.set({
+      uid: request.auth.uid,
+      trackId,
+      field: key.field,
+      title: key.title,
+      company: key.company,
+      level: "Junior",
+      recipientName: recipientName(userSnap.data() || {}, request.auth.token || {}),
+      issuedAt: now,
+      evidence: badgeEvidence(next),
+    });
+    next = { ...next, badgeId: badgeRef.id };
+  }
+  await ref.set(next);
+  return { grade, run: next, serverNow: now };
+});
+
+// Hourly sweep so a missed deadline is recorded even if the learner never comes back (reads also expire lazily).
+export const expireOverdueTasks = onSchedule("every 60 minutes", async () => {
+  const db = getFirestore();
+  const now = Date.now();
+  const open = await db.collection("simulatorRuns").where("state", "==", "task_assigned").where("dueAt", "<", now).get();
+  await Promise.all(open.docs.map((item) => item.ref.set(expire(item.data(), now))));
+});

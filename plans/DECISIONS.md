@@ -169,3 +169,33 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Component state only
 - B. **City, comparison cities, lifestyle and living arrangement in the URL (`/cost-of-living/indore?compare=pune,mumbai&life=low`)**
 - ✅ **B.** PLAN §7: everything addressable by URL. A comparison can be shared on WhatsApp and survives refresh. An unknown city shows a clear notice instead of quietly switching city.
+
+### D33 · Simulator task types in the first slice
+- A. All four types (code via Judge0, report via Claude grading, scenario, data)
+- B. **`data` and `scenario` tasks only, graded by deterministic rules**
+- ✅ **B.** Code and report grading need external services with API keys and a paid plan (PLAN §10 risks 1, 2, 4), and nothing could be verified end to end today. Data + scenario tasks run the full state machine, deadlines, feedback with lesson links and badge issuance. The grader is a function per type, so `code` and `report` slot in later without changing the state machine.
+
+### D34 · Which tracks
+- A. The three in PLAN §8 Phase 6 (Frontend, Data Analyst, Digital Marketing)
+- B. **Data Analyst @ Nimbus Retail and ML Engineer @ Tarang Health**
+- ✅ **B.** These line up with the two specializations that have pre-assessment banks (D8), so one learner can go through the whole merge.png journey: hybrid pathway → certificate → simulator → badge → jobs. Frontend needs `code` tasks (D33). Each track has 3 tasks with 2 variants for every data task.
+
+### D35 · Keeping answers off the client
+- A. Hand-write answers in the content file and strip them at runtime
+- B. **One generator script computes every answer from its dataset and writes two files: a public one (briefs, data, questions, check labels and lesson links) and a server-only key file (answers, hints, task order and deadlines)**
+- ✅ **B.** No hand-worked arithmetic that could be wrong, a test asserts the public file has no answers or hints, and Functions never read `public/` at runtime. Scenario options are authored best-first, then shuffled into a fixed order with the key following. The first build put every drift answer in the same position, so the seeds were changed until positions were mixed.
+
+### D36 · What happens after a correct answer
+- A. Go back to training before the next task
+- B. **Assign the next task straight away, as the PLAN §3.3 diagram shows (`submitted → task_assigned: correct, next task`)**
+- ✅ **B.** Follows the spec. An incorrect answer goes to `needs_rework` with feedback; retrying assigns a *different* variant so the learner can't just correct the numbers the feedback hinted at. A missed deadline goes back to `training` and the next attempt is also a new variant.
+
+### D37 · Recording missed deadlines
+- A. Only the hourly `expireOverdueTasks` job
+- B. **Both: the hourly job and lazy expiry whenever the run is read or submitted**
+- ✅ **B.** Lazy expiry makes the rule exact to the second and works on the emulator, which has no scheduler. The hourly job keeps stored state correct for learners who never come back (and for reminders later). A composite index on `(state, dueAt)` is added for that query.
+
+### D38 · Who can open a locked track
+- A. Nobody without the certificate
+- B. **Learners with the field's specialization certificate, plus admins (to review content)**
+- ✅ **B.** PLAN §3.2 makes the certificate the unlock. Admins need to see tasks to maintain them; the response says when access came from the admin claim.

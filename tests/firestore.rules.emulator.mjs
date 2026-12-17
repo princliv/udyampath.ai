@@ -259,5 +259,22 @@ await check(
   assertFails(getDoc(doc(bob.firestore(), "applications", "alice_nimbus-junior-data-analyst"))),
 );
 
+// Simulator
+await check(
+  "a learner cannot write their own simulator run",
+  assertFails(setDoc(doc(alice.firestore(), "simulatorRuns", "alice_data-analyst"), { uid: "alice", state: "completed" })),
+);
+await check(
+  "a learner cannot mint a badge",
+  assertFails(setDoc(doc(alice.firestore(), "badges", "fake"), { uid: "alice", field: "Data Science" })),
+);
+await testEnv.withSecurityRulesDisabled(async (context) => {
+  await setDoc(doc(context.firestore(), "badges", "badge-1"), { uid: "alice", field: "Data Science" });
+});
+await check(
+  "anyone can verify a badge",
+  assertSucceeds(getDoc(doc(testEnv.unauthenticatedContext().firestore(), "badges", "badge-1"))),
+);
+
 await testEnv.cleanup();
 console.log("rules ok");

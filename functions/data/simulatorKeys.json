@@ -1,0 +1,354 @@
+{
+  "data-analyst": {
+    "specId": "data-science",
+    "field": "Data Science",
+    "title": "Junior Data Analyst",
+    "company": "Nimbus Retail",
+    "order": [
+      {
+        "id": "clean-sales",
+        "deadlineHours": 48
+      },
+      {
+        "id": "manager-chat",
+        "deadlineHours": 24
+      },
+      {
+        "id": "weekly-kpis",
+        "deadlineHours": 48
+      }
+    ],
+    "tasks": {
+      "clean-sales": {
+        "type": "data",
+        "checks": [
+          {
+            "id": "rows",
+            "label": "Row count after cleaning",
+            "weight": 30,
+            "skillTag": "Data cleaning",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "python-for-data-science",
+              "label": "Cleaning data — Python for Data Science"
+            },
+            "hint": "Drop rows with a blank date, category or amount, and exact duplicates."
+          },
+          {
+            "id": "revenue",
+            "label": "Total revenue",
+            "weight": 40,
+            "skillTag": "Data cleaning",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "python-for-data-science",
+              "label": "Working with pandas — Python for Data Science"
+            },
+            "hint": "Add revenue only after removing duplicates; a retried sync double-counts a row."
+          },
+          {
+            "id": "top",
+            "label": "Top category",
+            "weight": 30,
+            "skillTag": "Aggregation",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "python-for-data-science",
+              "label": "Working with pandas — Python for Data Science"
+            },
+            "hint": "Group the cleaned rows by category and compare the totals."
+          }
+        ],
+        "variants": {
+          "v1": {
+            "rows": 6,
+            "revenue": 74295,
+            "top": "Electronics"
+          },
+          "v2": {
+            "rows": 6,
+            "revenue": 78270,
+            "top": "Apparel"
+          }
+        }
+      },
+      "manager-chat": {
+        "type": "scenario",
+        "checks": [
+          {
+            "id": "q1",
+            "label": "Checks the calendar before blaming people",
+            "weight": 35,
+            "skillTag": "Analytical thinking",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "statistical-analysis",
+              "label": "Relationships — Statistical Analysis"
+            },
+            "hint": "A big week-over-week change often comes from what happened last week, not this one."
+          },
+          {
+            "id": "q2",
+            "label": "Explains the change with a fair comparison",
+            "weight": 40,
+            "skillTag": "Communication",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "statistical-analysis",
+              "label": "Descriptive statistics — Statistical Analysis"
+            },
+            "hint": "Compare against a like-for-like week and say what is and isn't the cause."
+          },
+          {
+            "id": "q3",
+            "label": "Chooses a chart that shows the trend honestly",
+            "weight": 25,
+            "skillTag": "Visualisation",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "data-visualization",
+              "label": "Choosing a chart — Data Visualization"
+            },
+            "hint": "Change over time belongs on a line or bar series with the event marked."
+          }
+        ],
+        "variants": {
+          "v1": {
+            "q1": 1,
+            "q2": 2,
+            "q3": 3
+          }
+        }
+      },
+      "weekly-kpis": {
+        "type": "data",
+        "checks": [
+          {
+            "id": "aov",
+            "label": "Average order value",
+            "weight": 30,
+            "skillTag": "KPIs",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "statistical-analysis",
+              "label": "Descriptive statistics — Statistical Analysis"
+            },
+            "hint": "Revenue ÷ orders."
+          },
+          {
+            "id": "conversion",
+            "label": "Conversion rate",
+            "weight": 30,
+            "skillTag": "KPIs",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "statistical-analysis",
+              "label": "Descriptive statistics — Statistical Analysis"
+            },
+            "hint": "Orders ÷ visitors × 100."
+          },
+          {
+            "id": "growth",
+            "label": "Week-over-week growth",
+            "weight": 40,
+            "skillTag": "KPIs",
+            "moduleRef": {
+              "specId": "data-science",
+              "courseKey": "statistical-analysis",
+              "label": "Descriptive statistics — Statistical Analysis"
+            },
+            "hint": "(This week − last week) ÷ last week × 100. It can be negative."
+          }
+        ],
+        "variants": {
+          "v1": {
+            "aov": 1300,
+            "conversion": 3,
+            "growth": 13.5
+          },
+          "v2": {
+            "aov": 1200,
+            "conversion": 2.6,
+            "growth": -6.7
+          }
+        }
+      }
+    }
+  },
+  "ml-engineer": {
+    "specId": "artificial-intelligence",
+    "field": "Artificial Intelligence",
+    "title": "Junior ML Engineer",
+    "company": "Tarang Health",
+    "order": [
+      {
+        "id": "evaluate-classifier",
+        "deadlineHours": 48
+      },
+      {
+        "id": "drift-incident",
+        "deadlineHours": 24
+      },
+      {
+        "id": "split-dataset",
+        "deadlineHours": 48
+      }
+    ],
+    "tasks": {
+      "evaluate-classifier": {
+        "type": "data",
+        "checks": [
+          {
+            "id": "precision",
+            "label": "Precision",
+            "weight": 30,
+            "skillTag": "Model evaluation",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "TP ÷ (TP + FP)."
+          },
+          {
+            "id": "recall",
+            "label": "Recall",
+            "weight": 40,
+            "skillTag": "Model evaluation",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "TP ÷ (TP + FN): the share of real positives the model caught."
+          },
+          {
+            "id": "accuracy",
+            "label": "Accuracy",
+            "weight": 30,
+            "skillTag": "Model evaluation",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "(TP + TN) ÷ total."
+          }
+        ],
+        "variants": {
+          "v1": {
+            "precision": 80,
+            "recall": 84,
+            "accuracy": 92.6
+          },
+          "v2": {
+            "precision": 88,
+            "recall": 73.3,
+            "accuracy": 93.4
+          }
+        }
+      },
+      "drift-incident": {
+        "type": "scenario",
+        "checks": [
+          {
+            "id": "q1",
+            "label": "Checks the input data for drift first",
+            "weight": 35,
+            "skillTag": "Data drift",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "computer-vision",
+              "label": "Images as data — Computer Vision"
+            },
+            "hint": "A drop at one site points to a change in that site's inputs."
+          },
+          {
+            "id": "q2",
+            "label": "Protects patients while fixing it",
+            "weight": 35,
+            "skillTag": "Responsible deployment",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "When misses are costly, fall back to human review and be open about it."
+          },
+          {
+            "id": "q3",
+            "label": "Fixes the root cause with matching data",
+            "weight": 30,
+            "skillTag": "Data drift",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "deep-learning-with-tensorflow",
+              "label": "Training well — Deep Learning with TensorFlow"
+            },
+            "hint": "The model needs examples like the new scans, and a test set from that site."
+          }
+        ],
+        "variants": {
+          "v1": {
+            "q1": 1,
+            "q2": 2,
+            "q3": 0
+          }
+        }
+      },
+      "split-dataset": {
+        "type": "data",
+        "checks": [
+          {
+            "id": "train",
+            "label": "Training set size",
+            "weight": 35,
+            "skillTag": "Data preparation",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "Images × train share."
+          },
+          {
+            "id": "val",
+            "label": "Validation set size",
+            "weight": 35,
+            "skillTag": "Data preparation",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "Images × validation share."
+          },
+          {
+            "id": "positiveShare",
+            "label": "Class balance",
+            "weight": 30,
+            "skillTag": "Imbalanced data",
+            "moduleRef": {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            },
+            "hint": "Positives ÷ images × 100."
+          }
+        ],
+        "variants": {
+          "v1": {
+            "train": 1920,
+            "val": 240,
+            "positiveShare": 7.5
+          },
+          "v2": {
+            "train": 2240,
+            "val": 480,
+            "positiveShare": 13
+          }
+        }
+      }
+    }
+  }
+}
