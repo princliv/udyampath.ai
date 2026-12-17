@@ -235,6 +235,17 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Plus / mentor waitlist: anyone can add themselves, nobody can read the list from the client.
+    match /waitlist/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'uid', 'feature', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.feature in ['plus', 'mentor']
+        && (request.resource.data.uid == null || (signedIn() && request.resource.data.uid == request.auth.uid));
+      allow read, update, delete: if false;
+    }
+
     match /notifications/{uid}/items/{id} {
       allow read: if isOwner(uid);
       allow update: if isOwner(uid)

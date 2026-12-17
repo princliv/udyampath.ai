@@ -8,6 +8,7 @@ import bgImage from "../assets/notesheaderbg.png"; // adjust path as needed
 import { NotesDesignBand } from "../components/shared/DesignBands";
 import oopsImage from '../assets/oops-image.jpeg';
 import osImage from '../assets/os-image.png';
+import PlusWaitlistDialog from "../components/shared/PlusWaitlistDialog";
 
 
 const NotesPage = () => {
@@ -328,85 +329,7 @@ const NotesPage = () => {
         )}
       </div>
 
-      {isModalOpen && (
-        <>
-          <div
-            onClick={handleCloseModal}
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100vw",
-              height: "100vh",
-              backgroundColor: "rgba(0, 0, 0, 0.5)",
-              backdropFilter: "blur(5px)",
-              zIndex: 999,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center"
-            }}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                backgroundColor: "#fff",
-                padding: "30px",
-                borderRadius: "12px",
-                boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)",
-                width: "350px",
-                textAlign: "center",
-                zIndex: 1000,
-                animation: "fadeIn 0.3s ease-in-out",
-                position: "relative"
-              }}
-            >
-              <button
-                onClick={handleCloseModal}
-                style={{
-                  position: "absolute",
-                  top: "10px",
-                  right: "10px",
-                  background: "none",
-                  border: "none",
-                  fontSize: "18px",
-                  cursor: "pointer",
-                  color: "#888"
-                }}
-              >
-                ✕
-              </button>
-
-              <h2 style={{ fontWeight: "bold", color: "#1181c8", marginBottom: "10px" }}>
-                Upgrade to Plus! 🚀
-              </h2>
-
-              <p style={{ fontSize: "14px", color: "#555", marginBottom: "20px" }}>
-                Get premium access to exclusive mentorship, tools, and career-boosting resources.
-              </p>
-
-              <button
-                onClick={() => alert("Redirecting to purchase page...")}
-                style={{
-                  backgroundColor: "#1181c8",
-                  color: "#fff",
-                  padding: "10px 20px",
-                  fontSize: "16px",
-                  border: "none",
-                  borderRadius: "8px",
-                  cursor: "pointer",
-                  transition: "background 0.3s ease",
-                  width: "100%",
-                  fontWeight: "bold"
-                }}
-                onMouseOver={(e) => (e.target.style.backgroundColor = "#0e6ba8")}
-                onMouseOut={(e) => (e.target.style.backgroundColor = "#1181c8")}
-              >
-                Get Plus Now →
-              </button>
-            </div>
-          </div>
-        </>
-      )}
+      <PlusWaitlistDialog open={isModalOpen} onOpenChange={(next) => (next ? null : handleCloseModal())} />
     </div>
   );
 };

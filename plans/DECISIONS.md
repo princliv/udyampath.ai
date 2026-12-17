@@ -293,3 +293,13 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 ### D48 · Security fix found in self-review: applicants naming themselves as recruiter
 - Found while re-reading every rule this session added: the applicant writes `recruiterId` on their application, and whoever is the `recruiterId` may change the status. A learner could set it to their own uid and mark themselves "hired".
 - ✅ **Fix:** the create rule now requires `recruiterId != request.auth.uid`, with a rules test for the exploit. Fuller fix for Phase 8: have a Cloud Function look up the job's real recruiter when the application is created, instead of trusting the client. Until then a stranger could be named as "recruiter" and see that one application, which is limited to what the applicant chose to send.
+
+### D49 · "Upgrade to Plus" → one waitlist dialog
+- A. Keep the two copies with `alert("Redirecting to purchase page...")`
+- B. **One shared `PlusWaitlistDialog` (Radix: focus trap, Escape, bottom sheet on mobile) that saves `{email, uid?, feature}` to `waitlist`**
+- ✅ **B.** PLAN §4.6 asks for exactly this. The alert promised a purchase page that doesn't exist. Rules let anyone add a well-formed entry and nobody read the list from the client (tests included). The home page's "Start Now" became a real `<button>`; it was a clickable `<div>`, unreachable by keyboard.
+
+### D50 · The global reset was disabling every Tailwind spacing utility
+- Found while checking D49's dialog: `src/index.css` had an **unlayered** `* { margin: 0; padding: 0 }`. Unlayered CSS beats Tailwind's layered utilities, so `p-6`, `px-4`, `mt-4` … did nothing. Every `components/ui` part (Button, Card, Chip, Dialog, Toast, Progress, Tabs, EmptyState) has been rendering without its designed spacing since Phase 1.
+- ✅ **Fix:** the reset moved into `@layer base`. It still resets every element, and legacy pages' class rules still win, but utilities now apply. Verified: only files using Tailwind spacing classes change (the eight `components/ui` files and the new dialog); core pages smoke-tested with no new errors.
+- Also noted, **not caused by this session**: `/notespage` lays out at 597 px on a 390 px phone (the marquee spans force the width). Same result with the old reset. For the Phase 7 notes port.

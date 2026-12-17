@@ -300,5 +300,19 @@ await check(
   assertFails(getDoc(doc(bob.firestore(), "users", "alice"))),
 );
 
+// Waitlist
+await check(
+  "a guest joins the Plus waitlist",
+  assertSucceeds(setDoc(doc(testEnv.unauthenticatedContext().firestore(), "waitlist", "w1"), { email: "asha@example.com", uid: null, feature: "plus", createdAt: 1 })),
+);
+await check(
+  "a junk email is refused",
+  assertFails(setDoc(doc(testEnv.unauthenticatedContext().firestore(), "waitlist", "w2"), { email: "not-an-email", uid: null, feature: "plus", createdAt: 1 })),
+);
+await check(
+  "nobody can read the waitlist from the client",
+  assertFails(getDoc(doc(alice.firestore(), "waitlist", "w1"))),
+);
+
 await testEnv.cleanup();
 console.log("rules ok");
