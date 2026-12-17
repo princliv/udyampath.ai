@@ -62,7 +62,8 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read: if isOwner(uid);
+      // Admins read profiles for the recruiter approval queue (/admin/recruiters).
+      allow read: if isOwner(uid) || isAdmin();
       allow create: if isOwner(uid)
         && !request.resource.data.keys().hasAny(['role', 'recruiterStatus']);
       allow update: if isAdmin()

@@ -871,11 +871,11 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - V5 and V6 are complete: tools grid animates in, the flashcard flips smoothly, PYQ filters work.
 
 ### Phase 8 — Recruiter & Admin *(M)*
-- [ ] **RecruiterShell:**
+- [~] **RecruiterShell:** **17 Dec 2026, partial.** Applicant pipeline with badge filter and status changes is on `/recruiter` (DECISIONS D41); the dark shell and resume viewer are still to do.
   - Dashboard and job management.
   - **Applicant pipeline** (submitted → viewed → shortlisted → rejected/hired) with filters for **badge** and certificates, plus a resume viewer through signed URLs.
   - Workshop/quiz/hackathon management (migrated to top-level collections).
-- [ ] **Admin:** recruiter approval, credential queue (from Phase 4), content editor (courses/lessons/question banks), cities, job moderation, and the mentor review queue for low-confidence AI grades.
+- [~] **Admin:** recruiter approval, credential queue (from Phase 4), content editor (courses/lessons/question banks), cities, job moderation, and the mentor review queue for low-confidence AI grades. **17 Dec 2026, partial.** `/admin/recruiters` (approve via `approveRecruiter`, decline), `/admin/credentials` and `/admin/cities` are built and tested. Content editor, job moderation and the mentor queue are still to do.
 - [ ] Applicant notifications on status changes.
 - [ ] *(Optional)* External job import via a scheduled function.
 

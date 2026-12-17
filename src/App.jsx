@@ -64,6 +64,7 @@ const PreAssessmentPage = lazy(() => import("./features/pathway/PreAssessmentPag
 const CredentialPage = lazy(() => import("./features/pathway/CredentialPage"));
 const CredentialQueue = lazy(() => import("./features/admin/CredentialQueue"));
 const CityEditor = lazy(() => import("./features/admin/CityEditor"));
+const RecruiterQueue = lazy(() => import("./features/admin/RecruiterQueue"));
 const JobsPage = lazy(() => import("./features/jobs/JobsPage"));
 const JobDetailPage = lazy(() => import("./features/jobs/JobDetailPage"));
 const CostOfLivingPage = lazy(() => import("./features/cost-of-living/CostOfLivingPage"));
@@ -268,6 +269,7 @@ function AppContent() {
                 <Route path="/specializations/:slug/credential/:courseKey" element={<CredentialPage />} />
                 <Route path="/admin/credentials" element={<CredentialQueue />} />
                 <Route path="/admin/cities" element={<CityEditor />} />
+                <Route path="/admin/recruiters" element={<RecruiterQueue />} />
                 <Route path="/ai-mentor" element={<ComingSoon title="AI Mentor" />} />
                 <Route path="/resume-check" element={<ResumeCheck />} />
                 <Route path="/interview-checklist" element={<InterCheck />} />

@@ -286,5 +286,15 @@ await check(
   assertFails(getDoc(doc(bob.firestore(), "interviewPractice", "p1"))),
 );
 
+// Recruiter approval queue
+await check(
+  "an admin reads a user profile",
+  assertSucceeds(getDoc(doc(testEnv.authenticatedContext("root2", { admin: true }).firestore(), "users", "alice"))),
+);
+await check(
+  "a learner still cannot read someone else's profile",
+  assertFails(getDoc(doc(bob.firestore(), "users", "alice"))),
+);
+
 await testEnv.cleanup();
 console.log("rules ok");

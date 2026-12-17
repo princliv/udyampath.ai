@@ -154,5 +154,16 @@ check("the learner is notified", notes.size === 1);
 const certError = await expectError(learner.call("issueCertificate", { kind: "specialization", refId: "artificial-intelligence" }), "failed-precondition");
 check("a specialization certificate still needs the open courses", certError === true, String(certError));
 
+// Recruiter approval queue (/admin/recruiters)
+const recruiter = client("recruiter");
+const { user: recUser } = await createUserWithEmailAndPassword(recruiter.auth, `rec${stamp}@test.dev`, "secret123");
+await setDoc(doc(recruiter.db, "users", recUser.uid), { displayName: "Ravi Recruiter", email: `rec${stamp}@test.dev`, recruiterRequested: true }, { merge: true });
+const queue = await getDocs(query(collection(adminClient.db, "users"), where("recruiterRequested", "==", true)));
+check("the admin queue lists the recruiter request", queue.docs.some((d) => d.id === recUser.uid));
+await adminClient.call("approveRecruiter", { uid: recUser.uid });
+const recClaims = (await adminAuth().getUser(recUser.uid)).customClaims || {};
+check("approval sets the recruiter claim server-side", recClaims.role === "recruiter" && recClaims.recruiterStatus === "approved");
+check("a non-admin cannot approve", (await expectError(learner.call("approveRecruiter", { uid }), "permission-denied")) === true);
+
 console.log(failures ? `\n${failures} check(s) failed` : "\npathway e2e ok");
 process.exit(failures ? 1 : 0);
