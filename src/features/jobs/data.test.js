@@ -31,3 +31,13 @@ describe("fromRecruiterPosting", () => {
     expect(job.salary).toBeNull();
   });
 });
+
+describe("badgeMatch", () => {
+  test("returns the preferred fields the learner holds a badge in", async () => {
+    const { badgeMatch } = await import("./data");
+    const job = { preferredBadgeFields: ["Data Science", "Cybersecurity"] };
+    expect(badgeMatch(job, [{ field: "Data Science" }])).toEqual(["Data Science"]);
+    expect(badgeMatch(job, [])).toEqual([]);
+    expect(badgeMatch({}, [{ field: "Data Science" }])).toEqual([]);
+  });
+});

@@ -638,3 +638,9 @@
   .jb-skeleton { animation: none; }
   .jb-card, .jb-btn { transition: none; }
 }
+
+.jb-chip--gold {
+  color: var(--warning);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+}

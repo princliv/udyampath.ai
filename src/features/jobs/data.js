@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { doc, getDoc } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query, where } from "firebase/firestore";
 import { firestore } from "../../firebase/firebase";
 import { CONTENT_TYPES, fetchRecruiterContent } from "../../firebase/recruiterContent";
 import { useAuthUser } from "../pathway/api";
@@ -163,6 +163,26 @@ export function useClassifiedJobs(prefs) {
     loading: cities.isLoading || jobs.isPending,
     error: cities.error || jobs.error,
   };
+}
+
+/** The signed-in learner's Job-Ready badges (public registry, filtered to them). */
+export function useMyBadges() {
+  const { user } = useAuthUser();
+  return useQuery({
+    queryKey: ["my-badges", user?.uid],
+    queryFn: async () => {
+      const snap = await getDocs(query(collection(firestore, "badges"), where("uid", "==", user.uid)));
+      return snap.docs.map((item) => ({ id: item.id, ...item.data() }));
+    },
+    enabled: Boolean(user),
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** Badge fields a job prefers that the learner holds (merge.png: the badge boosts matching jobs). */
+export function badgeMatch(job, badges = []) {
+  const fields = new Set(badges.map((badge) => badge.field));
+  return (job.preferredBadgeFields || []).filter((field) => fields.has(field));
 }
 
 export function cityNames(job, byId) {

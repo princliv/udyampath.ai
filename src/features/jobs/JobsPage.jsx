@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CalendarClock, MapPin, Pencil, Search, X } from "lucide-react";
+import { Award, CalendarClock, MapPin, Pencil, Search, X } from "lucide-react";
 import { LIFESTYLES } from "../cost-of-living/lib/affordability";
 import { AffordabilityChip, AffordabilityPanel, salaryLabel } from "./Affordability";
-import { cityNames, useClassifiedJobs, usePreferences } from "./data";
+import { badgeMatch, cityNames, useClassifiedJobs, useMyBadges, usePreferences } from "./data";
 import "./jobs.css";
 
 const MODES = { all: "Any mode", onsite: "On-site", hybrid: "Hybrid", remote: "Remote" };
@@ -48,7 +48,7 @@ function PrefsEditor({ prefs, cities, onChange, onClose }) {
   );
 }
 
-export function JobCard({ job, byId }) {
+export function JobCard({ job, byId, badges = [] }) {
   const [open, setOpen] = useState(false);
   const panelId = `why-${job.id}`;
   return (
@@ -68,6 +68,11 @@ export function JobCard({ job, byId }) {
       <p className="jb-salary">{salaryLabel(job.salary)}</p>
       <div className="jb-card-foot">
         <AffordabilityChip fit={job.fit} />
+        {badgeMatch(job, badges).length ? (
+          <span className="jb-chip jb-chip--gold"><Award size={14} strokeWidth={1.75} aria-hidden="true" /> Badge match · {badgeMatch(job, badges).join(", ")}</span>
+        ) : job.preferredBadgeFields?.length ? (
+          <span className="jb-chip jb-chip--neutral"><Award size={14} strokeWidth={1.75} aria-hidden="true" /> Prefers a Job-Ready badge in {job.preferredBadgeFields.join(", ")}</span>
+        ) : null}
         {job.fit.takeHome ? (
           <button type="button" className="jb-why" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
             {open ? "Hide" : "Why?"}
@@ -93,6 +98,8 @@ export default function JobsPage() {
   const [q, setQ] = useState("");
   const [mode, setMode] = useState("all");
   const [fitsOnly, setFitsOnly] = useState(false);
+  const [badgeOnly, setBadgeOnly] = useState(false);
+  const { data: badges = [] } = useMyBadges();
   const { jobs, cities, byId, home, loading, error } = useClassifiedJobs(prefs);
 
   const shown = useMemo(() => {
@@ -101,9 +108,11 @@ export default function JobsPage() {
       .filter((job) => (tab === "internships" ? job.kind === "internship" : job.kind === "job"))
       .filter((job) => mode === "all" || job.mode === mode)
       .filter((job) => !fitsOnly || ["remote", "same_city", "recommended"].includes(job.fit.kind))
+      .filter((job) => !badgeOnly || badgeMatch(job, badges).length > 0)
       .filter((job) => !query || `${job.title} ${job.company.name} ${job.skills.join(" ")}`.toLowerCase().includes(query))
-      .sort((a, b) => RANK[a.fit.kind] - RANK[b.fit.kind] || (b.fit.surplus ?? 0) - (a.fit.surplus ?? 0));
-  }, [jobs, tab, mode, fitsOnly, q]);
+      // Badge matches first (merge.png), then fit, then the biggest surplus.
+      .sort((a, b) => badgeMatch(b, badges).length - badgeMatch(a, badges).length || RANK[a.fit.kind] - RANK[b.fit.kind] || (b.fit.surplus ?? 0) - (a.fit.surplus ?? 0));
+  }, [jobs, tab, mode, fitsOnly, badgeOnly, badges, q]);
 
   const counts = useMemo(() => {
     const scoped = jobs.filter((job) => (tab === "internships" ? job.kind === "internship" : job.kind === "job"));
@@ -170,6 +179,12 @@ export default function JobsPage() {
             <input type="checkbox" checked={fitsOnly} onChange={(e) => setFitsOnly(e.target.checked)} />
             Only jobs that fit my budget
           </label>
+          {badges.length ? (
+            <label className="jb-toggle">
+              <input type="checkbox" checked={badgeOnly} onChange={(e) => setBadgeOnly(e.target.checked)} />
+              Matches my badge
+            </label>
+          ) : null}
         </section>
 
         {!loading && !error ? (
@@ -185,12 +200,12 @@ export default function JobsPage() {
           </ul>
         ) : shown.length ? (
           <ul className="jb-list">
-            {shown.map((job) => <JobCard key={job.id} job={job} byId={byId} />)}
+            {shown.map((job) => <JobCard key={job.id} job={job} byId={byId} badges={badges} />)}
           </ul>
         ) : !error ? (
           <div className="jb-empty">
             <p>No {tab} match these filters.</p>
-            <button type="button" className="jb-btn jb-btn--primary" onClick={() => { setQ(""); setMode("all"); setFitsOnly(false); }}>Clear filters</button>
+            <button type="button" className="jb-btn jb-btn--primary" onClick={() => { setQ(""); setMode("all"); setFitsOnly(false); setBadgeOnly(false); }}>Clear filters</button>
           </div>
         ) : null}
 

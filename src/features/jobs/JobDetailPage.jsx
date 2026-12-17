@@ -8,7 +8,7 @@ import { Dialog, useToast } from "../../components/ui";
 import { formatMoney } from "../../lib/money";
 import { useAuthUser } from "../pathway/api";
 import { AffordabilityChip, AffordabilityPanel, salaryLabel } from "./Affordability";
-import { cityNames, useClassifiedJobs, usePreferences } from "./data";
+import { badgeMatch, cityNames, useClassifiedJobs, useMyBadges, usePreferences } from "./data";
 import { formatDate } from "./JobsPage";
 import "./jobs.css";
 
@@ -19,7 +19,7 @@ export function applicationId(uid, jobId) {
   return `${uid}_${jobId}`;
 }
 
-function ApplyForm({ job, user, onDone }) {
+function ApplyForm({ job, user, badges, onDone }) {
   const toast = useToast();
   const [note, setNote] = useState("");
   const [file, setFile] = useState(null);
@@ -48,7 +48,8 @@ function ApplyForm({ job, user, onDone }) {
         recruiterId: job.recruiterId || "",
         resumePath,
         note: note.trim().slice(0, 1000),
-        badgeIds: [],
+        // Every badge goes with the application; recruiters filter by them (PLAN §3.3).
+        badgeIds: badges.map((badge) => badge.id).slice(0, 10),
         fitAtApply: { kind: job.fit.kind, surplus: Number.isFinite(job.fit.surplus) ? Math.round(job.fit.surplus) : null },
         status: "submitted",
         createdAt: Date.now(),
@@ -85,6 +86,7 @@ export default function JobDetailPage() {
   const [prefs] = usePreferences();
   const { jobs, byId, loading, error } = useClassifiedJobs(prefs);
   const { user } = useAuthUser();
+  const { data: badges = [] } = useMyBadges();
   const job = jobs.find((item) => item.id === id);
   const [warnOpen, setWarnOpen] = useState(false);
   const [applying, setApplying] = useState(false);
@@ -158,8 +160,10 @@ export default function JobDetailPage() {
           <section className="jb-section">
             <h2>Skills</h2>
             <p className="jb-meta">{job.skills.map((skill) => <span key={skill} className="jb-tag">{skill}</span>)}</p>
-            {job.preferredBadgeFields.length ? (
-              <p className="jb-muted">A Job-Ready badge in {job.preferredBadgeFields.join(", ")} puts you ahead of other applicants.</p>
+            {badgeMatch(job, badges).length ? (
+              <p className="jb-chip jb-chip--gold">Your {badgeMatch(job, badges).join(", ")} Job-Ready badge matches this role and is sent with your application.</p>
+            ) : job.preferredBadgeFields.length ? (
+              <p className="jb-muted">A Job-Ready badge in {job.preferredBadgeFields.join(", ")} puts you ahead of other applicants. <Link to="/simulator">Try the simulator</Link></p>
             ) : null}
           </section>
         </article>
@@ -173,7 +177,7 @@ export default function JobDetailPage() {
             ) : !user ? (
               <Link className="jb-btn jb-btn--primary" to="/login">Sign in to apply</Link>
             ) : applying ? (
-              <ApplyForm job={job} user={user} onDone={() => { setApplying(false); setApplied(true); }} />
+              <ApplyForm job={job} user={user} badges={badges} onDone={() => { setApplying(false); setApplied(true); }} />
             ) : (
               <button type="button" className="jb-btn jb-btn--primary" onClick={startApply}>Apply now</button>
             )}
