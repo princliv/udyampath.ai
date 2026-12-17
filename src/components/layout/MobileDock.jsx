@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { BookOpen, Briefcase, Home, User, Wrench } from "lucide-react";
+import { inSection } from "./navSections";
+
+// The five dock slots from DESIGN_PRINCIPLES §8; Notes, Simulator and My learning live in the profile menu.
+const DOCK = [
+  { to: "/homepage", label: "Home", section: "home", Icon: Home },
+  { to: "/explore", label: "Courses", section: "courses", Icon: BookOpen },
+  { to: "/jobs", label: "Jobs", section: "jobs", Icon: Briefcase },
+  { to: "/toolspage", label: "Tools", section: "tools", Icon: Wrench },
+];
 
 export default function MobileDock({ user, onLogin, onLogout }) {
   const { pathname } = useLocation();
@@ -30,22 +39,18 @@ export default function MobileDock({ user, onLogin, onLogout }) {
   return (
     <nav className="mobile-dock" aria-label="Mobile">
       <div className="mobile-dock-group" ref={menuRef}>
-        <NavLink to="/homepage" aria-label="Home">
-          <Home size={20} aria-hidden="true" />
-          <span>Home</span>
-        </NavLink>
-        <NavLink to="/explore" aria-label="Courses">
-          <BookOpen size={20} aria-hidden="true" />
-          <span>Courses</span>
-        </NavLink>
-        <NavLink to="/jobs" aria-label="Jobs">
-          <Briefcase size={20} aria-hidden="true" />
-          <span>Jobs</span>
-        </NavLink>
-        <NavLink to="/toolspage" aria-label="Tools">
-          <Wrench size={20} aria-hidden="true" />
-          <span>Tools</span>
-        </NavLink>
+        {DOCK.map(({ to, label, section, Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            aria-label={label}
+            className={inSection(pathname, section) ? "active" : undefined}
+            aria-current={inSection(pathname, section) ? "page" : undefined}
+          >
+            <Icon size={20} aria-hidden="true" />
+            <span>{label}</span>
+          </NavLink>
+        ))}
         {user ? (
           <button type="button" aria-label="Profile options" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
             <User size={20} aria-hidden="true" />
@@ -62,6 +67,15 @@ export default function MobileDock({ user, onLogin, onLogout }) {
         <div className="mobile-dock-menu">
           <Link to="/profile" onClick={() => setOpen(false)}>
             My Profile
+          </Link>
+          <Link to="/learn" onClick={() => setOpen(false)}>
+            My learning
+          </Link>
+          <Link to="/simulator" onClick={() => setOpen(false)}>
+            Job simulator
+          </Link>
+          <Link to="/notespage" onClick={() => setOpen(false)}>
+            Notes
           </Link>
           <button
             type="button"

@@ -1,20 +1,16 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import NotificationBell from "./NotificationBell";
+import { inSection } from "./navSections";
 const logo = "/udyampath-logo.svg";
 
-// `match` lists the path prefixes that belong to each section, so the right tab stays highlighted
-// on inner pages too (DESIGN_PRINCIPLES §1.2 "always show where you are").
 const links = [
-  { to: "/explore", label: "Courses", match: ["/explore", "/courses", "/coursepage", "/coursedetail", "/specialization", "/learn", "/module", "/test", "/verify/certificate"] },
-  { to: "/jobs", label: "Opportunity", match: ["/jobs", "/jobpage", "/jobDetails", "/intern-apply", "/cost-of-living", "/base", "/basedetails"] },
-  { to: "/toolspage", label: "Tools", match: ["/toolspage", "/techInterview", "/hrInterview", "/groupdiscussion", "/placementpapers", "/placeTest", "/communication", "/adaptability", "/timemanage", "/Pdetails", "/projectModal", "/resume-check", "/interview-checklist"] },
-  { to: "/notespage", label: "Notes", match: ["/notespage", "/notes", "/flashcards", "/pyqs", "/books"] },
-  { to: "/simulator", label: "Simulator", match: ["/simulator", "/job-simulator", "/verify/badge"] },
+  { to: "/explore", label: "Courses", section: "courses" },
+  { to: "/jobs", label: "Opportunity", section: "jobs" },
+  { to: "/toolspage", label: "Tools", section: "tools" },
+  { to: "/notespage", label: "Notes", section: "notes" },
+  { to: "/simulator", label: "Simulator", section: "simulator" },
 ];
-
-// Prefixes never collide across sections (e.g. "/job-simulator" doesn't start with "/jobs"), so startsWith is enough.
-const inSection = (pathname, prefixes) => prefixes.some((prefix) => pathname.startsWith(prefix));
 
 export default function Header({ user, onLogin, onLogout }) {
   const { pathname } = useLocation();
@@ -43,8 +39,8 @@ export default function Header({ user, onLogin, onLogout }) {
             <NavLink
               key={link.to}
               to={link.to}
-              className={inSection(pathname, link.match) ? "shell-nav-link active" : "shell-nav-link"}
-              aria-current={inSection(pathname, link.match) ? "page" : undefined}
+              className={inSection(pathname, link.section) ? "shell-nav-link active" : "shell-nav-link"}
+              aria-current={inSection(pathname, link.section) ? "page" : undefined}
             >
               {link.label}
             </NavLink>
