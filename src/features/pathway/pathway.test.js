@@ -4,6 +4,9 @@ import {
   buildPathway,
   certificateEligibility,
   courseKey,
+  creditId,
+  isCredited,
+  planId,
   creditWording,
   nextStep,
   parseWeeks,
@@ -150,6 +153,15 @@ describe("nextStep", () => {
     const done = buildPathway(spec, { credits: [ml, dl, cv, nlp].map((key) => ({ courseKey: key, method: "test" })) });
     expect(nextStep(done).kind).toBe("certificate");
     expect(nextStep([]).kind).toBe("none");
+  });
+});
+
+describe("ids", () => {
+  test("plan and credit ids are uid-prefixed", () => {
+    expect(planId("u1", "data-science")).toBe("u1_data-science");
+    expect(creditId("u1", "computer-vision")).toBe("u1_computer-vision");
+    expect(isCredited(STATUS.creditedCredential)).toBe(true);
+    expect(isCredited(STATUS.completed)).toBe(false);
   });
 });
 

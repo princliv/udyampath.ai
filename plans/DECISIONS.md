@@ -93,3 +93,28 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Add `@playwright/test` as a dev dependency now
 - B. **Drive the installed Chrome over the DevTools protocol from a scratch script for this session's checks**
 - ✅ **B.** Playwright e2e is a Phase 9 task with its own setup (§9). Adding the dependency now would be half-done. The scratch script checked each new route for console errors and horizontal overflow at 390px.
+
+### D18 · Which salary figure decides "recommended"
+- A. The midpoint of the posted range
+- B. **The minimum of the range**
+- ✅ **B.** A fresher is usually offered the bottom of a band. Recommending a move on pay only the top of the range gets would be the kind of optimistic number DESIGN_PRINCIPLES §1.3 forbids.
+
+### D19 · The gap between "covers expenses" and "covers expenses + savings"
+- A. A third "tight" status
+- B. **Two statuses, as in specialfeature3.png. Recommended means in-hand ≥ expenses + savings buffer; anything less is not recommended, and the "Why?" breakdown shows whether it's the buffer or the expenses that's missing**
+- ✅ **B.** Keeps the chip vocabulary in DESIGN_PRINCIPLES §2.5 (two states with icon + text). The buffer is user-editable (0% turns it off), so the learner controls the line.
+
+### D20 · How in-hand pay is estimated
+- A. Gross pay, no deductions
+- B. **Gross − employee EPF (12% of a basic assumed at 50% of gross) − state professional tax (₹200 in the 12 states that levy it) − income tax under the FY 2025-26 new regime (₹75,000 standard deduction, 87A rebate up to ₹12L taxable with marginal relief, 4% cess)**
+- ✅ **B.** This is PLAN §3.4's formula with the current slabs filled in. Not modelled, and documented in code: surcharge above ₹50L, the EPF wage ceiling, and the old tax regime. Internship stipends are taken as-is. The worked cases are hand-checked in the tests.
+
+### D21 · When a job lists several office cities
+- A. Use the first city
+- B. **Use the cheapest listed city we have data for, and say which one in the reason**
+- ✅ **B.** The learner can usually pick the office. Showing the best realistic option, with the city named, is more useful and still honest.
+
+### D22 · Measuring coverage
+- A. Skip coverage
+- B. **Add `@vitest/coverage-v8` (pinned to the installed vitest 5.1.0)**
+- ✅ **B.** PLAN §5 requires 100% branch coverage on the affordability engine, which can't be claimed without measuring it. Result: engine at 100% lines and branches; `pathway.js` 100% lines.
