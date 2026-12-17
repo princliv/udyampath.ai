@@ -72,7 +72,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "bengaluru",
@@ -121,7 +122,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "chennai",
@@ -168,7 +170,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "gurugram",
@@ -216,7 +219,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "hyderabad",
@@ -263,7 +267,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "kolkata",
@@ -310,7 +315,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "mumbai",
@@ -357,7 +363,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "noida",
@@ -404,7 +411,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "pune",
@@ -449,7 +457,8 @@
         "UdyamPath 2025 city cost sheet (citydata.json)"
       ],
       "verified": true,
-      "updatedAt": "2026-12-17"
+      "updatedAt": null,
+      "asOf": "2025"
     },
     {
       "id": "bhopal",
@@ -491,10 +500,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "bhubaneswar",
@@ -536,10 +546,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "chandigarh",
@@ -581,10 +592,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "coimbatore",
@@ -626,10 +638,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "dehradun",
@@ -671,10 +684,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "indore",
@@ -716,10 +730,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "jaipur",
@@ -761,10 +776,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "kochi",
@@ -806,10 +822,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "lucknow",
@@ -851,10 +868,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "nagpur",
@@ -896,10 +914,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "patna",
@@ -941,10 +960,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     },
     {
       "id": "roorkee",
@@ -986,10 +1006,11 @@
         }
       },
       "sources": [
-        "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified."
+        "UdyamPath estimate from public rent and price ranges"
       ],
       "verified": false,
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-17",
+      "asOf": null
     }
   ]
 }

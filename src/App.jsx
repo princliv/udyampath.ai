@@ -65,6 +65,7 @@ const CredentialPage = lazy(() => import("./features/pathway/CredentialPage"));
 const CredentialQueue = lazy(() => import("./features/admin/CredentialQueue"));
 const JobsPage = lazy(() => import("./features/jobs/JobsPage"));
 const JobDetailPage = lazy(() => import("./features/jobs/JobDetailPage"));
+const CostOfLivingPage = lazy(() => import("./features/cost-of-living/CostOfLivingPage"));
 
 function ProtectedRoute({ user, loading, children }) {
   if (loading) return null;
@@ -83,6 +84,7 @@ function sectionForPath(pathname) {
   if (
     pathname.startsWith("/job") ||
     pathname.startsWith("/base") ||
+    pathname.startsWith("/cost-of-living") ||
     pathname.startsWith("/intern") ||
     pathname.startsWith("/resume") ||
     pathname === "/interview-checklist"
@@ -220,6 +222,8 @@ function AppContent() {
                 <Route path="/jobpage" element={<JobPage />} />
                 <Route path="/jobs" element={<JobsPage />} />
                 <Route path="/jobs/:id" element={<JobDetailPage />} />
+                <Route path="/cost-of-living" element={<CostOfLivingPage />} />
+                <Route path="/cost-of-living/:city" element={<CostOfLivingPage />} />
                 <Route path="/toolspage" element={<ToolsPage />} />
                 <Route path="/profile" element={<ProtectedRoute user={user} loading={isAuthLoading}><Profile /></ProtectedRoute>} />
                 <Route path="/notespage" element={<NotesPage />} />

@@ -195,7 +195,7 @@ export default function JobsPage() {
         ) : null}
 
         <p className="jb-footnote">
-          All money figures are estimates. <Link to="/base">Compare city costs</Link>
+          All money figures are estimates. <Link to="/cost-of-living">Compare city costs</Link>
         </p>
       </div>
     </main>

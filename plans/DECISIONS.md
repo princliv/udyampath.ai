@@ -144,3 +144,28 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Block applying to not-recommended jobs
 - B. **Warn in a dialog (shortfall, biggest costs, up to 3 roles with overlapping skills that do fit) with "Go back" and "Apply anyway"**
 - ✅ **B.** PLAN §3.4 asks for a warning, not a block. It's the learner's decision; our job is to make the money visible first.
+
+### D28 · Chart colours vs. colour-blind safety
+- A. Change the category colours to a fully validated palette
+- B. **Keep the DESIGN_PRINCIPLES §2.6 colours (they're the product's fixed vocabulary) but reorder the stack, and add secondary encoding**
+- ✅ **B.** The dataviz validator failed the default order: Misc (pink) next to Utilities (green) is ΔE 4.9 for deuteranopia, below the 6.0 floor. Reordering to rent → food → misc → transport → utilities → other raises the worst neighbour pair to ΔE 7.2, which is allowed with secondary encoding. Every chart has 2px surface gaps between segments, a legend, ₹ values on tiles, a hover readout, a text summary and a "Show table" view. Grey "Other" is under the chroma floor on purpose (it is the "other" bucket). Order lives in `cost-of-living/chartOrder.js` and the jobs breakdown uses it too.
+
+### D29 · Charting library for the dashboard
+- A. recharts (already a dependency, used by the old `/base`)
+- B. **Hand-built SVG donut + CSS flex stacked bars**
+- ✅ **B.** Two simple charts don't justify loading recharts (~100 KB gzip) on a route aimed at ₹10k phones (DESIGN_PRINCIPLES §1.5, the 200 KB budget in §9). Hand-built marks also make the 2px gaps and 4px rounded ends exact. The whole route chunk is a few KB.
+
+### D30 · The "monthly variations" trend chart
+- A. Keep drawing the old fabricated trend
+- B. **Show no trend until real quarterly snapshots exist, and say why**
+- ✅ **B.** PLAN §3.4: "fake numbers are not acceptable on a money feature". The section stays on the page as a placeholder explaining that it will fill once a quarterly update is recorded.
+
+### D31 · Dates on city data
+- A. Stamp every city "updated today"
+- B. **`updatedAt` only when we actually know it; the 2025 sheet cities show "as of 2025"**
+- ✅ **B.** The first build stamped the 2025 sheet with today's date, which I spotted in the screenshot review. That would be a false freshness claim, so it's fixed in the generator.
+
+### D32 · Dashboard state
+- A. Component state only
+- B. **City, comparison cities, lifestyle and living arrangement in the URL (`/cost-of-living/indore?compare=pune,mumbai&life=low`)**
+- ✅ **B.** PLAN §7: everything addressable by URL. A comparison can be shared on WhatsApp and survives refresh. An unknown city shows a clear notice instead of quietly switching city.

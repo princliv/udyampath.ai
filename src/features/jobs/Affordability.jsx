@@ -1,15 +1,7 @@
 import { Globe, HelpCircle, MapPin, TrendingDown, TrendingUp } from "lucide-react";
 import { formatMoney } from "../../lib/money";
-import { CATEGORIES } from "../cost-of-living/lib/affordability";
-
-export const CATEGORY_LABEL = {
-  rent: "Rent",
-  food: "Food",
-  transport: "Transport",
-  utilities: "Utilities",
-  misc: "Misc",
-  other: "Other",
-};
+import { CATEGORY_LABEL, CHART_ORDER } from "../cost-of-living/chartOrder";
+import { dataAge } from "../cost-of-living/dataAge";
 
 const rupees = (value) => formatMoney(value).replace("/mo", "");
 
@@ -82,12 +74,12 @@ export function AffordabilityPanel({ fit, city }) {
             Living in {fit.cityName} · {expense.lifestyle}, {expense.arrangement === "shared" ? "shared flat" : "living alone"}
           </h4>
           <div className="jb-stack" role="img" aria-label={summary}>
-            {CATEGORIES.map((key) => (
-              <span key={key} className={`jb-seg jb-seg--${key}`} style={{ width: `${(expense.categories[key] / total) * 100}%` }} />
+            {CHART_ORDER.map((key) => (
+              <span key={key} className={`jb-seg jb-seg--${key}`} style={{ flexGrow: expense.categories[key] }} />
             ))}
           </div>
           <ul className="jb-legend">
-            {CATEGORIES.map((key) => (
+            {CHART_ORDER.map((key) => (
               <li key={key}>
                 <span className={`jb-dot jb-seg--${key}`} aria-hidden="true" />
                 {CATEGORY_LABEL[key]} <span className="jb-num">{rupees(expense.categories[key])}</span>
@@ -113,7 +105,7 @@ export function AffordabilityPanel({ fit, city }) {
         </p>
         {city ? (
           <p className="jb-source">
-            Source: {city.sources?.join("; ")} · updated {new Date(city.updatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+            Source: {city.sources?.join("; ")} · {dataAge(city)}
             {city.verified === false ? " · unverified estimate" : ""}
           </p>
         ) : null}

@@ -30,7 +30,7 @@ function tiers(medium) {
 }
 
 const SHEET_SOURCE = "UdyamPath 2025 city cost sheet (citydata.json)";
-const ESTIMATE_SOURCE = "UdyamPath estimate from public rent and price ranges, Dec 2026. Not yet verified.";
+const ESTIMATE_SOURCE = "UdyamPath estimate from public rent and price ranges";
 const UPDATED = "2026-12-17";
 
 const META = {
@@ -79,7 +79,9 @@ const fromSheet = sheet.map((row) => {
     }),
     sources: [SHEET_SOURCE],
     verified: true,
-    updatedAt: UPDATED,
+    // The sheet has no exact date, only the year. Don't invent one.
+    updatedAt: null,
+    asOf: "2025",
   };
 });
 
@@ -94,6 +96,7 @@ const estimated = ESTIMATES.map(([id, name, state, tier, [rent, food, transport,
   sources: [ESTIMATE_SOURCE],
   verified: false,
   updatedAt: UPDATED,
+  asOf: null,
 }));
 
 const cities = [...fromSheet, ...estimated].sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name));
