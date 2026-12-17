@@ -786,7 +786,7 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - [x] Write unit tests for `pathway.ts` (status computation, weeks saved, certificate eligibility). **17 Dec 2026.** `pathway.test.js` (15 tests, JS per D3), grading tests in `functions/grade.test.js`, rules tests, and `npm run test:pathway`: an emulator run of all four branches (21 checks).
 
 🎨 **UI design — V3 Courses, pathway part:**
-- [~] `SpecializationDetail.jsx`: lavender hero band → `PathwayTimeline` (vertical on mobile, horizontal on desktop) with a status chip per course (icon + text, §2.5). **17 Dec 2026, partial.** The timeline and chips ship in `PathwayPanel`; the page's own hero is still the old inline-styled one (D13).
+- [x] `SpecializationDetail.jsx`: lavender hero band → `PathwayTimeline` (vertical on mobile, horizontal on desktop) with a status chip per course (icon + text, §2.5). **17 Dec 2026, partial.** Timeline and chips in `PathwayPanel`; the whole page was restyled later the same day (lavender hero, certificate card, linked phases).
 - [x] When a course becomes credited, the chip changes with a `celebrate` animation; the "You saved ~N weeks" banner counts up once. **17 Dec 2026.** Spring on the chip, one count-up; both are skipped under reduced motion.
 - [x] Setup wizard: one question per step, Stepper at the top, solid form surfaces. **17 Dec 2026.** Progress bar + "Step n of 4" instead of the full Stepper, which keeps it compact at 360px.
 

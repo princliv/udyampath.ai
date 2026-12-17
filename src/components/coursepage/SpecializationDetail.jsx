@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Briefcase, Building2, ChevronRight, Clock, Route as RouteIcon, Trophy } from 'lucide-react';
 import { slugify } from '../../features/learn/catalog';
 import { IssueCertificateButton } from '../../features/learn/certificates';
 import PathwayPanel from '../../features/pathway/PathwayPanel';
+import { useTracks } from '../../features/simulator/api';
+import '../../features/pathway/pathway.css';
+import './specializationDetail.css';
 
 import AI from '../../assets/specializationpage/AI.jpg';
 import Cloud from '../../assets/specializationpage/cloud.jpg';
@@ -21,457 +25,196 @@ import GameDev from '../../assets/specializationpage/game-dev.jpg';
 import Graphics from '../../assets/specializationpage/graphics.jpg';
 import DevOps from '../../assets/specializationpage/devops.jpg';
 
-// Create a mapping between specialization names and their images
 const imageMap = {
-  "Artificial Intelligence": AI,
-  "Cloud Computing": Cloud,
-  "Cybersecurity": Cyber,
-  "Data Science": Data,
-  "Internet of Things": IOT,
-  "Blockchain Development": Blockchain,
-  "Robotics Engineering": Robotics,
-  "Quantum Computing": Quantum,
-  "Augmented Reality/Virtual Reality": ARVR,
-  "Autonomous Systems": Autonomous,
-  "Bioinformatics": Bioinformatics,
-  "Embedded Systems": Embedded,
-  "Computer Networks": Networks,
-  "Game Development": GameDev,
-  "Computer Graphics": Graphics,
-  "DevOps Engineering": DevOps
+  'Artificial Intelligence': AI,
+  'Cloud Computing': Cloud,
+  Cybersecurity: Cyber,
+  'Data Science': Data,
+  'Internet of Things': IOT,
+  'Blockchain Development': Blockchain,
+  'Robotics Engineering': Robotics,
+  'Quantum Computing': Quantum,
+  'Augmented Reality/Virtual Reality': ARVR,
+  'Autonomous Systems': Autonomous,
+  Bioinformatics,
+  'Embedded Systems': Embedded,
+  'Computer Networks': Networks,
+  'Game Development': GameDev,
+  'Computer Graphics': Graphics,
+  'DevOps Engineering': DevOps,
 };
 
-const sectionHeaderStyle = {
-  color: '#004aad',
-  fontSize: '1.8rem',
-  borderBottom: '2px solid #e4deff',
-  paddingBottom: '10px',
-  marginBottom: '25px'
-};
+const monogram = (name) => String(name).split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase();
 
+/**
+ * Specialization detail (PLAN §8 V3, pathway part): lavender hero band → hybrid pathway → courses → phases →
+ * careers → employers. Works through both /specializations/:slug and the old /specialization/:id.
+ */
 const SpecializationDetail = () => {
   const { id, slug } = useParams();
   const key = id || slug;
   const navigate = useNavigate();
   const [specialization, setSpecialization] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { data: tracks = [] } = useTracks();
 
   useEffect(() => {
-    const fetchSpecialization = async () => {
-      try {
-        const response = await fetch('/specializations.json');
-        const data = await response.json();
-        console.log("Loaded data:", data); // Debugging log
-        const foundSpec = data.specializations.find((spec) => String(spec.id) === String(key) || slugify(spec.name) === String(key));
-        
-        if (foundSpec) {
-          console.log("Found specialization:", foundSpec); // Debugging log
-          setSpecialization(foundSpec);
-        } else {
-          navigate('/specializations', { replace: true });
-        }
-      } catch (error) {
-        console.error("Error loading specialization:", error);
-        navigate('/specializations', { replace: true });
-      } finally {
-        setLoading(false);
-      }
+    let stop = false;
+    fetch('/specializations.json')
+      .then((response) => response.json())
+      .then((data) => {
+        if (stop) return;
+        const found = data.specializations.find((spec) => String(spec.id) === String(key) || slugify(spec.name) === String(key));
+        if (found) setSpecialization(found);
+        else navigate('/specializations', { replace: true });
+      })
+      .catch(() => !stop && navigate('/specializations', { replace: true }))
+      .finally(() => !stop && setLoading(false));
+    return () => {
+      stop = true;
     };
-
-    fetchSpecialization();
   }, [key, navigate]);
 
   if (loading) {
     return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        height: '100vh' 
-      }}>
-        <div>Loading specialization details...</div>
-      </div>
+      <main className="sd-page" aria-busy="true">
+        <div className="sd-wrap">
+          <div className="sd-hero sd-skeleton" />
+        </div>
+      </main>
     );
   }
+  if (!specialization) return null;
 
-  if (!specialization) {
-    return null;
-  }
+  const specSlug = slug || slugify(specialization.name);
+  const track = tracks.find((item) => item.specId === specSlug);
+  const phaseLink = (index) => (slug ? `/specializations/${slug}/phase/${index}` : `/specialization/${id}/pathway/${index}`);
 
   return (
-    <div style={{ 
-      maxWidth: '1200px', 
-      margin: '0 auto', 
-      padding: '20px',
-      fontFamily: 'Arial, sans-serif'
-    }}>
-      {/* Back Button */}
-      <button 
-        onClick={() => navigate(-1)}
-        style={{
-          padding: '10px 20px',
-          backgroundColor: '#004aad',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px',
-          cursor: 'pointer',
-          marginBottom: '30px',
-          fontSize: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px'
-        }}
-      >
-        <span>←</span> Back to Specializations
-      </button>
+    <main className="sd-page">
+      <div className="sd-wrap">
+        <Link className="sd-back" to="/specializations">
+          <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" /> All specializations
+        </Link>
 
-      {/* Header Section */}
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        marginBottom: '40px',
-        textAlign: 'center'
-      }}>
-        <div style={{
-          width: '100%',
-          height: '350px',
-          background: `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url(${imageMap[specialization.name]})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          borderRadius: '12px',
-          marginBottom: '25px',
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'center',
-          padding: '30px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
-        }}>
-          <div style={{ 
-            backgroundColor: 'rgba(0, 74, 173, 0.8)',
-            padding: '20px 40px',
-            borderRadius: '8px',
-            maxWidth: '800px'
-          }}>
-            <h1 style={{ 
-              color: 'white', 
-              fontSize: '2.5rem', 
-              margin: '0 0 10px 0',
-              textShadow: '1px 1px 3px rgba(0,0,0,0.5)'
-            }}>
-              {specialization.name}
-            </h1>
-            <div style={{
-              backgroundColor: 'rgba(255,255,255,0.9)',
-              color: '#004aad',
-              padding: '8px 16px',
-              borderRadius: '20px',
-              display: 'inline-block',
-              fontWeight: 'bold',
-              fontSize: '0.9rem'
-            }}>
-              {specialization.duration} Program
+        <header className="sd-hero">
+          <div className="sd-hero-text">
+            <p className="sd-overline">Specialization · {specialization.duration}</p>
+            <h1>{specialization.name}</h1>
+            <p>{specialization.description}</p>
+            <div className="sd-hero-actions">
+              <Link className="sd-btn sd-btn--light" to={`/specializations/${specSlug}/plan`}>
+                <RouteIcon size={16} strokeWidth={1.75} aria-hidden="true" /> Skip what you know
+              </Link>
+              {track ? (
+                <Link className="sd-btn sd-btn--ghost" to={`/simulator/${track.id}`}>
+                  <Briefcase size={16} strokeWidth={1.75} aria-hidden="true" /> See the job simulator
+                </Link>
+              ) : null}
             </div>
           </div>
-        </div>
-        
-        <p style={{ 
-          fontSize: '1.1rem', 
-          color: '#555', 
-          maxWidth: '800px',
-          lineHeight: '1.6'
-        }}>
-          {specialization.description}
-        </p>
-        <div style={{ marginTop: 16 }}>
-          <IssueCertificateButton kind="specialization" refId={slug || slugify(specialization.name)} label="Issue specialization certificate" />
+          {imageMap[specialization.name] ? <img className="sd-hero-img" src={imageMap[specialization.name]} alt="" loading="lazy" /> : null}
+        </header>
+
+        <PathwayPanel slug={specSlug} />
+
+        <section className="sd-card sd-cert" aria-labelledby="sd-cert-title">
+          <Trophy size={24} strokeWidth={1.75} aria-hidden="true" />
+          <div>
+            <h2 id="sd-cert-title">Specialization certificate</h2>
+            <p className="sd-muted">
+              Issued when every course is completed or credited. It says honestly how many courses were credited through prior learning
+              {track ? `, and it unlocks the ${track.title} simulator at ${track.company}` : ''}.
+            </p>
+          </div>
+          <IssueCertificateButton kind="specialization" refId={specSlug} label="Issue certificate" />
+        </section>
+
+        <section className="sd-section" aria-labelledby="sd-courses">
+          <h2 id="sd-courses">Courses in this specialization</h2>
+          <ul className="sd-grid">
+            {(specialization.courses || []).map((course, index) => (
+              <li key={course.name || index} className="sd-card sd-course">
+                <span className="sd-step">Course {index + 1}</span>
+                <h3>{course.name || course}</h3>
+                {course.duration ? (
+                  <span className="sd-chip">
+                    <Clock size={14} strokeWidth={1.75} aria-hidden="true" /> {course.duration}
+                  </span>
+                ) : null}
+                {course.description ? <p className="sd-muted">{course.description}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="sd-section" aria-labelledby="sd-phases">
+          <h2 id="sd-phases">Learning pathway</h2>
+          {Array.isArray(specialization.pathway) && specialization.pathway.length ? (
+            <ol className="sd-phases">
+              {specialization.pathway.map((phase, index) => (
+                <li key={phase.phase || index}>
+                  <Link className="sd-card sd-phase" to={phaseLink(index)} state={{ phase, specializationName: specialization.name }}>
+                    <span className="sd-phase-num" aria-hidden="true">{index + 1}</span>
+                    <span className="sd-phase-body">
+                      <span className="sd-phase-head">
+                        <strong>{phase.phase}</strong>
+                        {phase.duration ? <span className="sd-chip">{phase.duration}</span> : null}
+                      </span>
+                      {phase.topics?.length ? (
+                        <span className="sd-topics">
+                          {phase.topics.map((topic) => <span key={topic} className="sd-topic">{topic}</span>)}
+                        </span>
+                      ) : null}
+                    </span>
+                    <ChevronRight size={20} strokeWidth={1.75} aria-hidden="true" className="sd-phase-go" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="sd-muted">No learning pathway information is available for this specialization yet.</p>
+          )}
+        </section>
+
+        <div className="sd-two">
+          <section className="sd-section" aria-labelledby="sd-careers">
+            <h2 id="sd-careers">Career opportunities</h2>
+            {specialization.careerPaths?.length ? (
+              <ul className="sd-tags">
+                {specialization.careerPaths.map((path) => (
+                  <li key={path} className="sd-card sd-tag">
+                    <Briefcase size={16} strokeWidth={1.75} aria-hidden="true" /> {path}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="sd-muted">No career information yet.</p>
+            )}
+            <p className="sd-muted">
+              <Link to="/jobs">See jobs that pay enough to live on</Link>
+            </p>
+          </section>
+
+          <section className="sd-section" aria-labelledby="sd-employers">
+            <h2 id="sd-employers">Top employers hiring</h2>
+            {specialization.companies?.length ? (
+              <ul className="sd-tags">
+                {specialization.companies.map((company) => (
+                  <li key={company} className="sd-card sd-tag">
+                    <span className="sd-logo" aria-hidden="true">{monogram(company)}</span> {company}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="sd-muted">
+                <Building2 size={16} strokeWidth={1.75} aria-hidden="true" /> No employer information yet.
+              </p>
+            )}
+          </section>
         </div>
       </div>
-
-      <PathwayPanel slug={slug || slugify(specialization.name)} />
-
-
-      {/* Courses Section */}
-      <section style={{ marginBottom: '50px' }}>
-        <h2 style={sectionHeaderStyle}>
-          Courses in This Specialization
-        </h2>
-        
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-          gap: '25px'
-        }}>
-          {specialization.courses?.map((course, index) => (
-            <div key={index} style={{
-              backgroundColor: 'white',
-              borderRadius: '10px',
-              padding: '20px',
-              boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
-              transition: 'transform 0.2s, box-shadow 0.2s',
-              ':hover': {
-                transform: 'translateY(-5px)',
-                boxShadow: '0 5px 15px rgba(0,0,0,0.12)'
-              }
-            }}>
-              <h3 style={{ 
-                color: '#333', 
-                margin: '0 0 12px 0',
-                fontSize: '1.2rem'
-              }}>
-                {course.name || course}
-              </h3>
-              
-              {typeof course === 'object' && (
-                <>
-                  <div style={{
-                    backgroundColor: '#f0f0f0',
-                    padding: '4px 10px',
-                    borderRadius: '12px',
-                    display: 'inline-block',
-                    fontSize: '0.8rem',
-                    marginBottom: '12px',
-                    color: '#555'
-                  }}>
-                    {course.duration}
-                  </div>
-                  <p style={{ 
-                    color: '#666', 
-                    fontSize: '0.95rem',
-                    lineHeight: '1.5',
-                    margin: 0
-                  }}>
-                    {course.description}
-                  </p>
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-{/* Learning Pathway Section*/}
-<section style={{ marginBottom: '50px' }}>
-  <h2 style={sectionHeaderStyle}>Learning Pathway</h2>
-  
-  {specialization.pathway && Array.isArray(specialization.pathway) ? (
-    <div style={{ position: 'relative' }}>
-      {/* Timeline line */}
-      <div style={{
-        position: 'absolute',
-        left: '25px',
-        top: 0,
-        bottom: 0,
-        width: '3px',
-        backgroundColor: '#e4deff',
-        zIndex: 0
-      }}></div>
-      
-      {specialization.pathway.map((phase, index) => (
-        <div 
-          key={index} 
-          style={{
-            display: 'flex',
-            marginBottom: '30px',
-            position: 'relative',
-            zIndex: 1,
-            cursor: 'pointer',
-            transition: 'transform 0.2s',
-            ':hover': {
-              transform: 'translateX(5px)'
-            }
-          }}
-          onClick={() => navigate(slug ? `/specializations/${slug}/phase/${index}` : `/specialization/${id}/pathway/${index}`, { 
-            state: { 
-              phase,
-              specializationName: specialization.name 
-            } 
-          })}
-        >
-          {/* Phase number indicator */}
-          <div style={{
-            width: '50px',
-            height: '50px',
-            backgroundColor: '#004aad',
-            color: 'white',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginRight: '30px',
-            flexShrink: 0,
-            fontWeight: 'bold',
-            fontSize: '1.2rem',
-            border: '3px solid white',
-            boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
-          }}>
-            {index + 1}
-          </div>
-          
-          {/* Phase content */}
-          <div style={{ 
-            backgroundColor: 'white',
-            borderRadius: '10px',
-            padding: '25px',
-            flex: 1,
-            boxShadow: '0 3px 10px rgba(0,0,0,0.08)'
-          }}>
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '15px',
-              flexWrap: 'wrap',
-              gap: '10px'
-            }}>
-              <h3 style={{ 
-                margin: 0,
-                color: '#333',
-                fontSize: '1.3rem'
-              }}>
-                {phase.phase}
-              </h3>
-              
-              <span style={{
-                backgroundColor: '#e4deff',
-                padding: '5px 12px',
-                borderRadius: '15px',
-                fontSize: '0.85rem',
-                fontWeight: 'bold',
-                color: '#004aad'
-              }}>
-                {phase.duration}
-              </span>
-            </div>
-            
-            {phase.topics && phase.topics.length > 0 && (
-              <div style={{ 
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '10px',
-                marginTop: '15px'
-              }}>
-                {phase.topics.map((topic, i) => (
-                  <span key={i} style={{
-                    backgroundColor: '#f5f5f5',
-                    padding: '6px 12px',
-                    borderRadius: '15px',
-                    fontSize: '0.85rem',
-                    color: '#555'
-                  }}>
-                    {topic}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  ) : (
-    <p style={{ color: '#666', textAlign: 'center' }}>
-      No learning pathway information available for this specialization.
-    </p>
-  )}
-</section>
-
-{/* Career Paths Section - Fixed */}
-<section style={{ marginBottom: '50px' }}>
-  <h2 style={sectionHeaderStyle}>Career Opportunities</h2>
-  
-  {specialization.careerPaths && Array.isArray(specialization.careerPaths) ? (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
-      gap: '20px'
-    }}>
-      {specialization.careerPaths.map((path, index) => (
-        <div key={index} style={{
-          backgroundColor: 'white',
-          borderRadius: '10px',
-          padding: '25px',
-          boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
-          borderTop: '4px solid #004aad',
-          transition: 'transform 0.2s',
-          ':hover': {
-            transform: 'translateY(-5px)'
-          }
-        }}>
-          <h3 style={{ 
-            margin: '0 0 15px 0',
-            color: '#333',
-            fontSize: '1.2rem'
-          }}>
-            {path}
-          </h3>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <span style={{
-              width: '10px',
-              height: '10px',
-              backgroundColor: '#004aad',
-              borderRadius: '50%'
-            }}></span>
-            <span style={{
-              color: '#666',
-              fontSize: '0.9rem'
-            }}>
-              {specialization.name} Specialist
-            </span>
-          </div>
-        </div>
-      ))}
-    </div>
-  ) : (
-    <p style={{ color: '#666', textAlign: 'center' }}>
-      No career information available for this specialization.
-    </p>
-  )}
-</section>
-      {/* Top Employers */}
-      <section>
-        <h2 style={sectionHeaderStyle}>
-          Top Employers Hiring {specialization.name} Specialists
-        </h2>
-        
-        {specialization.companies?.length > 0 ? (
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '20px',
-            justifyContent: 'center'
-          }}>
-            {specialization.companies.map((company, index) => (
-              <div key={index} style={{
-                width: '120px',
-                height: '120px',
-                borderRadius: '50%',
-                backgroundColor: 'white',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '16px',
-                fontWeight: 'bold',
-                boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
-                padding: '15px',
-                textAlign: 'center',
-                wordBreak: 'break-word',
-                border: '2px solid #e4deff'
-              }}>
-                {company}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p style={{ color: '#666', textAlign: 'center' }}>
-            No employer information available for this specialization.
-          </p>
-        )}
-      </section>
-    </div>
+    </main>
   );
 };
 

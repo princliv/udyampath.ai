@@ -284,3 +284,8 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 - A. Refactor Firebase initialisation now
 - B. **Measure, record and leave the refactor to Phase 9**
 - ✅ **B.** Measured with gzip on `vite build` output: the first route ships **273 KB on `main` and 289 KB on this branch**, against the 200 KB budget (PLAN §9). The cause is structural: `src/firebase/firebase.js` initialises Auth, Firestore, Realtime Database, Storage and Functions at startup and `App.jsx` reads Firestore during boot, so the Firestore module sits in the entry chunk and collects every Firestore function used by any lazy page. That's why new features that only use Firestore inside lazy routes still grew the entry by about 16 KB. Lazy-loading the notification bell was tried and made no difference, so it was reverted. **Phase 9 fix:** initialise Storage, Functions and the Realtime Database on first use, and move the boot-time onboarding check behind a dynamic import.
+
+### D47 · Specialization page restyle (follow-up to D13)
+- A. Leave the old layout around the new panel
+- B. **Rewrite the page on the design system once the pathway work was done, keeping every section**
+- ✅ **B.** There was time left, and the old page (Arial, hard-coded blues, clickable divs) clashed with the panel inside it. Every section stays (courses, learning-pathway phases, careers, employers, certificate button). Phase rows are now real links (keyboard and screen-reader friendly), the debug `console.log`s are gone, and two new connections were added: "Skip what you know" opens the wizard, and the certificate card names the simulator it unlocks. Both URLs (`/specializations/:slug`, `/specialization/:id`) still work.
