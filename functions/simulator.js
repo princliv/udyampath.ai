@@ -73,7 +73,8 @@ function closeEnough(given, expected, tolerance) {
 
 /**
  * Grade one submission against the server-side key.
- * data: numbers within tolerance (±1 for whole amounts, ±0.15 for one-decimal figures), text by exact match.
+ * data: whole-number answers (counts, rupee totals) must be exact (±0.5 so "6.0" is fine);
+ * one-decimal figures allow ±0.15 for rounding; text by case-insensitive match.
  * scenario: chosen option index must match.
  * Every failed check carries its lesson link (moduleRef), so feedback points back into the course.
  */
@@ -89,7 +90,7 @@ export function gradeTask(taskKey, variant, answers = {}) {
     total += check.weight;
     let ok;
     if (taskKey.type === "scenario") ok = Number(answers[check.id]) === Number(target) && answers[check.id] !== "" && answers[check.id] != null;
-    else if (typeof target === "number") ok = closeEnough(answers[check.id], target, Number.isInteger(target) ? 1 : 0.15);
+    else if (typeof target === "number") ok = closeEnough(answers[check.id], target, Number.isInteger(target) ? 0.5 : 0.15);
     else ok = String(answers[check.id] ?? "").trim().toLowerCase() === String(target).toLowerCase();
     if (ok) {
       earned += check.weight;

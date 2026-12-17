@@ -98,6 +98,14 @@ describe("grading", () => {
     expect(grade.passed).toBe(true);
   });
 
+  test("whole-number answers must be exact: a row count off by one fails", () => {
+    const key = keys["data-analyst"].tasks["clean-sales"];
+    const v = key.variants.v1;
+    const grade = gradeTask(key, "v1", { ...v, rows: v.rows + 1 });
+    expect(grade.failedChecks.map((check) => check.checkId)).toEqual(["rows"]);
+    expect(gradeTask(key, "v1", { ...v, rows: `${v.rows}.0` }).score).toBe(100);
+  });
+
   test("weights decide the score; 80 is the pass line", () => {
     const key = keys["data-analyst"].tasks["weekly-kpis"];
     const v = key.variants.v1;

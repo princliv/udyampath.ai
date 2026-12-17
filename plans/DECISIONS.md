@@ -199,3 +199,13 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Nobody without the certificate
 - B. **Learners with the field's specialization certificate, plus admins (to review content)**
 - ✅ **B.** PLAN §3.2 makes the certificate the unlock. Admins need to see tasks to maintain them; the response says when access came from the admin claim.
+
+### D39 · Tolerance when grading numbers
+- A. ±1 for every whole number, as first written
+- B. **Whole numbers (counts, rupee totals) exact (±0.5 so "6.0" counts); one-decimal figures ±0.15 for rounding**
+- ✅ **B.** Found during the UI screenshot pass: a row count of 7 against the correct 6 was marked right. A count is either right or wrong. A unit test now pins this.
+
+### D40 · How the signed-in UI was checked
+- A. Only the scripted emulator tests
+- B. **Also run the real app against the emulators, sign in a seeded learner, and screenshot the workspace (assigned task at 1280px, feedback state at 390px)**
+- ✅ **B.** The scripted tests prove the logic; screenshots prove the layout and found the grading bug in D39. Note for local dev: start the emulators with the **same project ID as `.env.local`** (`firebase emulators:start --project <VITE_FIREBASE_PROJECT_ID>`), otherwise callables return "internal" because the app calls `/<your-project>/...` on the Functions emulator.
