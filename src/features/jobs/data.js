@@ -14,11 +14,29 @@ async function getJson(path) {
   return response.json();
 }
 
+/**
+ * City cost records. Admin edits in Firestore `cities` override the generated public/cities.json
+ * city by city (DECISIONS D45); the file is the fallback, so the app works offline and before seeding.
+ */
+export async function loadCities() {
+  const base = (await getJson("/cities.json")).cities;
+  try {
+    const snap = await getDocs(collection(firestore, "cities"));
+    if (snap.empty) return base;
+    const edited = Object.fromEntries(snap.docs.map((item) => [item.id, { id: item.id, ...item.data() }]));
+    const merged = base.map((city) => (edited[city.id]?.costs ? { ...city, ...edited[city.id] } : city));
+    const added = Object.values(edited).filter((city) => city.costs && !base.some((b) => b.id === city.id));
+    return [...merged, ...added];
+  } catch {
+    return base;
+  }
+}
+
 export function useCities() {
   return useQuery({
     queryKey: ["cities"],
-    queryFn: async () => (await getJson("/cities.json")).cities,
-    staleTime: Infinity,
+    queryFn: loadCities,
+    staleTime: 10 * 60_000,
   });
 }
 

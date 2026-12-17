@@ -1,27 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getIdTokenResult } from "firebase/auth";
 import { getDownloadURL, ref } from "firebase/storage";
 import { Check, ExternalLink, FileText, X } from "lucide-react";
 import { storage } from "../../firebase/firebase";
 import { useToast } from "../../components/ui";
 import { readPendingClaims, reviewClaim, useAuthUser } from "../pathway/api";
+import { useIsAdmin } from "./useIsAdmin";
+import AdminNav from "./AdminNav";
 import "../pathway/pathway.css";
-
-function useIsAdmin(user) {
-  const [state, setState] = useState({ checked: false, admin: false });
-  useEffect(() => {
-    if (!user) {
-      setState({ checked: true, admin: false });
-      return;
-    }
-    getIdTokenResult(user)
-      .then((token) => setState({ checked: true, admin: token.claims.admin === true }))
-      .catch(() => setState({ checked: true, admin: false }));
-  }, [user]);
-  return state;
-}
 
 function ProofLink({ path, name }) {
   const [busy, setBusy] = useState(false);
@@ -133,7 +120,7 @@ export default function CredentialQueue() {
   return (
     <main className="pw-page">
       <div className="pw-wrap">
-        <p className="pw-overline pw-muted">Admin</p>
+        <AdminNav />
         <h1 className="admin-title">Credential review</h1>
         <p className="pw-muted">Check the credential against the proof, then approve to credit the course or reject with a reason. The learner is notified either way.</p>
         <section className="pw-card admin-table-wrap">

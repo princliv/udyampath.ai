@@ -230,3 +230,8 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - B. Call Claude for feedback now
 - C. **An automatic checklist per round (STAR parts for behavioural; components, scaling, failure and numbers for system design; code shape, edge cases and complexity for technical), clearly labelled "Automatic checklist, not a human review", and saved to `interviewPractice` with a recent-history list**
 - ✅ **C.** The old text praised any answer, including an empty one, which breaks DESIGN_PRINCIPLES §1.3. AI feedback needs a key and server-side calls (PLAN §5.1); the checklist is honest today and can sit under AI feedback later. Also removed: the fake 800 ms spinner and the hard-coded "completed courses". The static mock workspace at the top now links to the real `/simulator`.
+
+### D45 · Where admin city edits live
+- A. Edit `public/cities.json` and redeploy
+- B. **Admins edit cities at `/admin/cities`, which writes Firestore `cities/{id}`. The app merges those records over the generated JSON city by city, and falls back to the file if Firestore is empty or unreachable**
+- ✅ **B.** PLAN §3.4: "Admins can edit city data", and D23 left the team a verification job. Now an admin can correct an estimate, record the source and tick "verified" without a code change, and learners see it straight away. Validation (`validateCosts`) rejects blanks, negatives, absurd amounts and low > medium > high mistakes; the first test run caught a blank cell saving as ₹0. `npm run seed` now writes cities in the same shape the app reads.

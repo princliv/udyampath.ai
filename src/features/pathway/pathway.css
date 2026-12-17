@@ -443,3 +443,37 @@
 .admin-table tbody tr:nth-child(even) {
   background: var(--n-50);
 }
+
+.admin-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.admin-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-bottom: 3px solid transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-nav-link.is-active {
+  color: var(--n-900);
+  border-bottom-color: var(--n-800);
+}
+
+.admin-nav-link:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+.pw-option strong:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
