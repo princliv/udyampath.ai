@@ -68,3 +68,28 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Ship the list of courses with banks to the client as a static file
 - B. **A `preAssessmentStatus` callable returns availability, days until retake and last score per course**
 - ✅ **B.** One source of truth (the bank on the server); the client can't read attempts, so the cooldown has to come from the server anyway. The page degrades to "test unavailable right now" when functions are unreachable.
+
+### D13 · Where the pathway shows up on the specialization page
+- A. Rewrite `SpecializationDetail.jsx` (473 lines of inline styles) on the new design system now
+- B. **Add a self-contained `PathwayPanel` under the page header and leave the rest of the page as it is**
+- ✅ **B.** The rule in §8.1 is "redesign one page at a time" and "never break a route". The panel uses tokens and works the same through the old `/specialization/:id` URL. The full page restyle is the V3 pathway task and can land later without touching pathway logic.
+
+### D14 · Wizard flow
+- A. One long form with every course and a source dropdown
+- B. **Four steps, one question each: prior knowledge → which courses → where learned → next steps**
+- ✅ **B.** DESIGN_PRINCIPLES §8 asks for "one question per step, with a progress indicator". Answering "No" saves immediately and returns to the pathway, so the common case is one click. The plan is saved before the last step, so a learner who leaves mid-way keeps their answers.
+
+### D15 · A course with no test bank but a "platform" source
+- A. Hide the course from the wizard
+- B. **Offer the credential route instead, with a line that says why**
+- ✅ **B.** Nobody is blocked by missing content: if there is no test for "Ethical Hacking" yet, the learner can still upload their Udemy/Coursera certificate for review.
+
+### D16 · Credential proof
+- A. Credential ID only
+- B. **ID + institution, plus at least one of: uploaded PDF/image (≤ 5 MB) or a verification link**
+- ✅ **B.** An admin can't verify a bare ID. Requiring one piece of evidence keeps the queue reviewable. Storage rules limit type and size and let only the owner and admins read the file.
+
+### D17 · Smoke testing without Playwright in the project
+- A. Add `@playwright/test` as a dev dependency now
+- B. **Drive the installed Chrome over the DevTools protocol from a scratch script for this session's checks**
+- ✅ **B.** Playwright e2e is a Phase 9 task with its own setup (§9). Adding the dependency now would be half-done. The scratch script checked each new route for console errors and horizontal overflow at 390px.

@@ -292,3 +292,35 @@
     position: static;
   }
 }
+
+.learn-hybrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-500);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.learn-hybrid > div {
+  flex: 1 1 280px;
+}
+
+.learn-hybrid h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.learn-hybrid p {
+  margin: 0;
+}
+
+.learn-hybrid-icon {
+  color: var(--accent-700);
+}

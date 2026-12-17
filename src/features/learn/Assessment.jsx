@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { httpsCallable } from "firebase/functions";
+import { useQueryClient } from "@tanstack/react-query";
 import { auth, functions } from "../../firebase/firebase";
 import { findCourse, loadCourses } from "./catalog";
 import { IssueCertificateButton } from "./certificates";
@@ -21,8 +22,27 @@ async function facePresent(video) {
   return Boolean(found);
 }
 
-export default function Assessment({ kind: kindProp, courseTitle, courseId: courseIdProp }) {
+function ModuleBreakdown({ perModule }) {
+  const rows = Object.entries(perModule || {});
+  if (!rows.length) return null;
+  return (
+    <div className="pw-bars" aria-label="Score by module">
+      {rows.map(([moduleId, row]) => (
+        <div key={moduleId}>
+          <div className="pw-bar-label">
+            <span>{row.label}{row.pct >= 80 ? " · tested out" : ""}</span>
+            <span>{row.correct}/{row.total} · {row.pct}%</span>
+          </div>
+          <div className="pw-bar"><span data-strong={row.pct >= 80} style={{ width: `${row.pct}%` }} /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Assessment({ kind: kindProp, courseTitle, courseId: courseIdProp, backTo, backLabel = "Back" }) {
   const params = useParams();
+  const queryClient = useQueryClient();
   const kind = kindProp || params.kind || "quiz";
   const proctor = PROCTORED.has(kind);
   const videoRef = useRef(null);
@@ -133,6 +153,8 @@ export default function Assessment({ kind: kindProp, courseTitle, courseId: cour
         proctor: { faceMissingSec, tabSwitches },
       });
       setResult(response.data);
+      if (kind === "pre") queryClient.invalidateQueries({ queryKey: ["pathway"] });
+      queryClient.invalidateQueries({ queryKey: ["pre-status"] });
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     } catch (error) {
       setMessage(error.message || "Could not submit.");
@@ -149,7 +171,11 @@ export default function Assessment({ kind: kindProp, courseTitle, courseId: cour
           <h1 className="learn-title">{courseLabel || "Assessment"}</h1>
           {!started ? (
             <>
-              <p>Questions are scored by startAssessment and submitAssessment. The answer key never comes down to the page.</p>
+              {kind === "pre" ? (
+                <p>8 questions, 30 minutes. Score 70% or more and this course is credited in your pathway. You can take it once every 7 days.</p>
+              ) : (
+                <p>Questions are scored by startAssessment and submitAssessment. The answer key never comes down to the page.</p>
+              )}
               {proctor ? <p>This sitting uses the camera, a tiny face check, fullscreen, and a tab-switch count.</p> : null}
               {user ? <button className="studio-btn studio-btn--dark" type="button" onClick={start}>Start</button> : <Link className="studio-btn studio-btn--dark" to="/login">Sign in to start</Link>}
             </>
@@ -180,8 +206,13 @@ export default function Assessment({ kind: kindProp, courseTitle, courseId: cour
           ) : null}
           {result ? (
             <div>
-              <h2>{result.passed ? "Passed" : "Not passed yet"} · {result.score}%</h2>
-              <p>{result.correct} of {result.total} correct. Pass mark is 70.</p>
+              <h2>{result.passed ? (kind === "pre" ? "Course credited" : "Passed") : "Not passed yet"} · {result.score}%</h2>
+              <p>{result.correct} of {result.total} correct. Pass mark is {result.passMark || 70}.</p>
+              {kind === "pre" && !result.passed ? (
+                <p>This course stays in your pathway. Here's what to focus on{result.weakSkills?.length ? `: ${result.weakSkills.join(", ")}` : "."}</p>
+              ) : null}
+              {kind === "pre" && result.passed ? <p>It now counts toward your specialization certificate.</p> : null}
+              <ModuleBreakdown perModule={result.perModule} />
               <ul>
                 {(result.perQuestion || []).map((item) => (
                   <li key={item.id}>{item.correct ? "Correct" : "Review"} — {item.explanation}</li>
@@ -190,7 +221,7 @@ export default function Assessment({ kind: kindProp, courseTitle, courseId: cour
               {result.passed && kind === "final" ? (
                 <IssueCertificateButton kind="course" refId={courseId || "catalog"} label="Issue certificate" />
               ) : null}
-              {params.slug ? <p><Link to={`/courses/${params.slug}`}>Back to the course</Link></p> : null}
+              {backTo ? <p><Link className="studio-btn studio-btn--dark" to={backTo}>{backLabel}</Link></p> : params.slug ? <p><Link to={`/courses/${params.slug}`}>Back to the course</Link></p> : null}
             </div>
           ) : null}
           {message ? <p>{message}</p> : null}

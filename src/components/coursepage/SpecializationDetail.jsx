@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { slugify } from '../../features/learn/catalog';
 import { IssueCertificateButton } from '../../features/learn/certificates';
+import PathwayPanel from '../../features/pathway/PathwayPanel';
 
 import AI from '../../assets/specializationpage/AI.jpg';
 import Cloud from '../../assets/specializationpage/cloud.jpg';
@@ -186,6 +187,9 @@ const SpecializationDetail = () => {
           <IssueCertificateButton kind="specialization" refId={slug || slugify(specialization.name)} label="Issue specialization certificate" />
         </div>
       </div>
+
+      <PathwayPanel slug={slug || slugify(specialization.name)} />
+
 
       {/* Courses Section */}
       <section style={{ marginBottom: '50px' }}>

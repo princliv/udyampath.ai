@@ -59,6 +59,10 @@ const LessonPlayer = lazy(() => import("./features/learn/LessonPlayer"));
 const Assessment = lazy(() => import("./features/learn/Assessment"));
 const LearnPage = lazy(() => import("./features/learn/LearnPage"));
 const CertificateVerify = lazy(() => import("./pages/CertificateVerify"));
+const PlanWizard = lazy(() => import("./features/pathway/PlanWizard"));
+const PreAssessmentPage = lazy(() => import("./features/pathway/PreAssessmentPage"));
+const CredentialPage = lazy(() => import("./features/pathway/CredentialPage"));
+const CredentialQueue = lazy(() => import("./features/admin/CredentialQueue"));
 
 function ProtectedRoute({ user, loading, children }) {
   if (loading) return null;
@@ -246,6 +250,10 @@ function AppContent() {
                 <Route path="/specializations" element={<SpecializationPage />} />
                 <Route path="/specializations/:slug" element={<SpecializationDetail />} />
                 <Route path="/specializations/:slug/phase/:n" element={<PathwayPhaseDetail />} />
+                <Route path="/specializations/:slug/plan" element={<PlanWizard />} />
+                <Route path="/specializations/:slug/assess/:courseKey" element={<PreAssessmentPage />} />
+                <Route path="/specializations/:slug/credential/:courseKey" element={<CredentialPage />} />
+                <Route path="/admin/credentials" element={<CredentialQueue />} />
                 <Route path="/ai-mentor" element={<ComingSoon title="AI Mentor" />} />
                 <Route path="/resume-check" element={<ResumeCheck />} />
                 <Route path="/interview-checklist" element={<InterCheck />} />
