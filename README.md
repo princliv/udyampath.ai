@@ -28,7 +28,7 @@ npm run dev                      # http://localhost:5173
 Set `VITE_USE_EMULATORS=true` in `.env.local`, then start the emulators with the **same project ID** as `VITE_FIREBASE_PROJECT_ID`:
 
 ```bash
-npx firebase emulators:start --only auth,firestore,functions,storage --project <your VITE_FIREBASE_PROJECT_ID>
+npx firebase emulators:start --only auth,firestore,database,functions,storage --project <your VITE_FIREBASE_PROJECT_ID>
 ```
 
 If the IDs differ, callable functions fail with `internal`, because the app calls `/<your-project>/us-central1/...` on the Functions emulator.

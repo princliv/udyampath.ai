@@ -170,13 +170,26 @@ function AppContent() {
         setIsAuthLoading(false);
         return;
       }
+      // The custom claim is the source of truth for roles (PLAN §5.1); the legacy Realtime Database
+      // profile is the fallback for accounts created before claims existed.
+      let claimRole = "";
       try {
-        const snapshot = await get(ref(database, `users/${currentUser.uid}`));
+        claimRole = String((await currentUser.getIdTokenResult()).claims.role || "");
+      } catch {
+        claimRole = "";
+      }
+      try {
+        // A Realtime Database get() waits indefinitely while offline, which kept every role-guarded
+        // route blank. Give up after 5 s and fall back to the claim.
+        const snapshot = await Promise.race([
+          get(ref(database, `users/${currentUser.uid}`)),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("Realtime Database profile read timed out")), 5000)),
+        ]);
         const profile = snapshot.exists() ? snapshot.val() : null;
-        setUserType(profile?.userType || "");
+        setUserType(claimRole === "recruiter" ? "Recruiter" : profile?.userType || "");
       } catch (error) {
         console.error("Failed to read user profile:", error);
-        setUserType("");
+        setUserType(claimRole === "recruiter" ? "Recruiter" : "");
       } finally {
         setIsAuthLoading(false);
       }
