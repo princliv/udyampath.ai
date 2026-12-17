@@ -848,7 +848,7 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - [ ] Port all Tools pages (§4.5) and Notes pages (§4.6) to the new design system and URL structure, with fixes (time-management output, persistence, leak fixes).
 - [ ] Mind maps are saved per user, and the duplicate generators are merged into one module.
 - [ ] Build the **AI Mentor `/mentor`**: chat grounded in the learner's current course, progress and weak skill tags (Claude via Function, rate-limited per user per day). All Mentora/AI Mentor buttons point here.
-- [ ] "Upgrade to Plus" becomes one component with a waitlist signup.
+- [x] "Upgrade to Plus" becomes one component with a waitlist signup. **17 Dec 2026.** `components/shared/PlusWaitlistDialog` → `waitlist` (DECISIONS D49).
 - [ ] Resume check gets optional AI suggestions; the deterministic keyword score stays.
 
 🎨 **UI design — V5 Tools** (`toolspage.jsx`, `components/toolspage/`, section accent: orange `#f97316`):
