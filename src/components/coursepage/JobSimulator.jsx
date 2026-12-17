@@ -1,10 +1,58 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import TrackWorkspace from "../simulator/TrackWorkspace";
+import { Link } from "react-router-dom";
+import { addDoc, collection, getDocs, limit, orderBy, query, where } from "firebase/firestore";
+import { auth, firestore } from "../../firebase/firebase";
+import { practiceFeedback } from "../../features/simulator/practiceFeedback";
+
+function PracticeChecklist({ feedback }) {
+  if (!feedback || typeof feedback !== "object") return null;
+  return (
+    <div>
+      <p style={{ margin: "0 0 8px", lineHeight: 1.6 }}>{feedback.summary}</p>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 6 }}>
+        {feedback.points.map((point) => (
+          <li key={point.text} style={{ display: "flex", gap: 8 }}>
+            <span aria-hidden="true">{point.ok ? "✓" : "○"}</span>
+            <span>{point.text}<span className="sr-only">{point.ok ? " (covered)" : " (missing)"}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--n-600)" }}>Automatic checklist, not a human review.{auth.currentUser ? " Saved to your practice history." : " Sign in to keep a history."}</p>
+    </div>
+  );
+}
+
+function PracticeHistory() {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    const user = auth.currentUser;
+    if (!user) return undefined;
+    let stop = false;
+    getDocs(query(collection(firestore, "interviewPractice"), where("uid", "==", user.uid), orderBy("createdAt", "desc"), limit(5)))
+      .then((snap) => !stop && setItems(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .catch(() => {});
+    return () => {
+      stop = true;
+    };
+  }, []);
+  if (!items.length) return null;
+  return (
+    <section className="studio-panel" aria-labelledby="practice-history" style={{ marginBottom: 24 }}>
+      <h2 id="practice-history" className="studio-section-title">Your recent practice</h2>
+      <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.8 }}>
+        {items.map((item) => (
+          <li key={item.id}>
+            {item.round} · {item.role} ({item.level}) — {item.met}/{item.total} on the checklist · {new Date(item.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 const JobSimulator = () => {
-  const [completedCourses, setCompletedCourses] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const isLoading = false;
   const [simulationType, setSimulationType] = useState(null);
   const [selectedRole, setSelectedRole] = useState("");
   const [experienceLevel, setExperienceLevel] = useState("");
@@ -18,16 +66,7 @@ const JobSimulator = () => {
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [behavioralQuestion, setBehavioralQuestion] = useState("");
 
-  // Simulate API fetch with loading state
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const mockCompletedCourses = ["Python", "React", "SQL"];
-      setCompletedCourses(mockCompletedCourses);
-      setIsLoading(false);
-    }, 800);
 
-    return () => clearTimeout(timer);
-  }, []);
 
   // Timer effect
   useEffect(() => {
@@ -137,31 +176,25 @@ const JobSimulator = () => {
   const submitSection = () => {
     setIsSubmitting(true);
     setIsTimerRunning(false);
-    
-    // Simulate API call for feedback
-    setTimeout(() => {
-      let generatedFeedback = "";
-      
-      if (activeSection === "Technical Screening") {
-        generatedFeedback = `Great job on your code solution! For a ${experienceLevel} ${selectedRole}, this demonstrates solid technical skills.`;
-        if (codeAnswer.length < 50) {
-          generatedFeedback += " Try to provide more complete solutions next time.";
-        }
-      } else if (activeSection === "System Design") {
-        generatedFeedback = `Your system design approach shows good understanding of ${selectedRole} requirements.`;
-        if (systemDesignAnswer.length < 100) {
-          generatedFeedback += " Consider expanding on scalability and fault tolerance aspects.";
-        }
-      } else if (activeSection === "Behavioral Interview") {
-        generatedFeedback = "Your behavioral response demonstrates strong communication skills.";
-        if (behavioralAnswer.length < 50) {
-          generatedFeedback += " Try to use the STAR method (Situation, Task, Action, Result) for more structured answers.";
-        }
-      }
-      
-      setFeedback(generatedFeedback);
-      setIsSubmitting(false);
-    }, 1500);
+    const answer = activeSection === "Technical Screening" ? codeAnswer : activeSection === "System Design" ? systemDesignAnswer : behavioralAnswer;
+    const result = practiceFeedback(activeSection, answer);
+    setFeedback(result);
+    setIsSubmitting(false);
+    const user = auth.currentUser;
+    if (user) {
+      addDoc(collection(firestore, "interviewPractice"), {
+        uid: user.uid,
+        role: selectedRole,
+        level: experienceLevel,
+        round: activeSection,
+        question: activeSection === "Behavioral Interview" ? behavioralQuestion : "",
+        answer: String(answer || "").slice(0, 4000),
+        met: result.met,
+        total: result.total,
+        durationSec: timer,
+        createdAt: Date.now(),
+      }).catch(() => {});
+    }
   };
 
   const exitSection = () => {
@@ -225,7 +258,12 @@ const JobSimulator = () => {
     return (
       <div className="studio-page">
         <div className="studio-wrap">
-        <TrackWorkspace />
+        <section className="studio-panel" style={{ marginBottom: 24 }}>
+          <h2 className="studio-section-title">Course-end job simulator</h2>
+          <p className="studio-lead">Real tasks with deadlines and a Job-Ready Badge, unlocked by a specialization certificate.</p>
+          <Link className="studio-btn studio-btn--dark" to="/simulator">Open the job simulator</Link>
+        </section>
+        <PracticeHistory />
         <h2 className="studio-section-title">Quick practice</h2>
         <p className="studio-lead">Interview rounds you can try without a certificate. Pick a role and a level.</p>
       <motion.div
@@ -510,7 +548,7 @@ const JobSimulator = () => {
                 <line x1="12" y1="16" x2="12" y2="12"></line>
                 <line x1="12" y1="8" x2="12.01" y2="8"></line>
               </svg>
-              <span>Your completed courses: {completedCourses.join(", ")}</span>
+              <span>No certificate needed for quick practice. Signed-in practice is saved to your history.</span>
             </div>
           </motion.div>
         </motion.div>
@@ -629,9 +667,9 @@ const JobSimulator = () => {
                 marginBottom: "10px",
                 color: "#004aad"
               }}>
-                Feedback:
+                Checklist:
               </h4>
-              <p style={{ margin: 0, lineHeight: "1.6" }}>{feedback}</p>
+              <PracticeChecklist feedback={feedback} />
             </div>
           )}
 
@@ -807,9 +845,9 @@ const JobSimulator = () => {
                 marginBottom: "10px",
                 color: "#004aad"
               }}>
-                Feedback:
+                Checklist:
               </h4>
-              <p style={{ margin: 0, lineHeight: "1.6" }}>{feedback}</p>
+              <PracticeChecklist feedback={feedback} />
             </div>
           )}
 
@@ -985,9 +1023,9 @@ const JobSimulator = () => {
                 marginBottom: "10px",
                 color: "#004aad"
               }}>
-                Feedback:
+                Checklist:
               </h4>
-              <p style={{ margin: 0, lineHeight: "1.6" }}>{feedback}</p>
+              <PracticeChecklist feedback={feedback} />
             </div>
           )}
 

@@ -276,5 +276,15 @@ await check(
   assertSucceeds(getDoc(doc(testEnv.unauthenticatedContext().firestore(), "badges", "badge-1"))),
 );
 
+// Interview practice
+await check(
+  "a learner saves their own practice attempt",
+  assertSucceeds(setDoc(doc(alice.firestore(), "interviewPractice", "p1"), { uid: "alice", answer: "text", round: "System Design" })),
+);
+await check(
+  "another learner cannot read it",
+  assertFails(getDoc(doc(bob.firestore(), "interviewPractice", "p1"))),
+);
+
 await testEnv.cleanup();
 console.log("rules ok");

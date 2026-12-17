@@ -222,6 +222,16 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Interview quick-practice history: private to the learner.
+    match /interviewPractice/{id} {
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.answer is string
+        && request.resource.data.answer.size() <= 4000;
+      allow update: if false;
+    }
+
     match /notifications/{uid}/items/{id} {
       allow read: if isOwner(uid);
       allow update: if isOwner(uid)

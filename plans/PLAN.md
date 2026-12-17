@@ -835,7 +835,7 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
   - Workspace: brief panel, deadline countdown, deliverable editor (code editor / rich text / file / choices) and submission.
   - **Feedback panel** that lists each failed check with a "Revise: lesson" link.
 - [x] **Job-Ready Badge:** an `issueBadge` function, the `/verify/badge/:id` page, a profile showcase, the badge shown on applications, and badge-match ranking in `/jobs` (`merge.png`). **17 Dec 2026.** Issued inside `simulatorSubmit` on the last pass; public verify page; profile list; `badgeIds` on applications; badge-match chip, ranking and filter on `/jobs`.
-- [ ] Turn the existing **JobSimulator** into "Interview Simulator — Quick Practice": persisted history, and optional AI feedback replacing the canned text.
+- [~] Turn the existing **JobSimulator** into "Interview Simulator — Quick Practice": persisted history, and optional AI feedback replacing the canned text. **17 Dec 2026, partial.** History is saved to `interviewPractice` and listed; the canned text is replaced by an honest automatic checklist (DECISIONS D44). AI feedback is still to do.
 
 🎨 **UI design — Simulator** (not in the original V1–V9; section accent: magenta `#c026d3`, DESIGN_PRINCIPLES §2.4):
 - [x] Magenta hero band on `/simulator`; locked tracks show a `Lock` chip. **17 Dec 2026.**

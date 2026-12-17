@@ -224,3 +224,9 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Email reminders
 - B. **In-app notifications: the hourly sweep writes a 24 h and a 2 h reminder (once each per assignment) to `notifications/{uid}/items`, and a header bell shows them**
 - ✅ **B.** PLAN §3.3 says "in-app notifications; email optional". Email needs a provider and a sender domain. The bell also makes the credential approve/reject notifications from Phase 4 visible; before this they were written but never shown. It polls once a minute instead of holding a realtime listener open on low-end phones. Reminder timing is a pure function (`dueReminder`) with unit tests.
+
+### D44 · Interview quick-practice feedback
+- A. Keep the canned feedback ("Great job on your code solution!") after a fake 1.5 s delay
+- B. Call Claude for feedback now
+- C. **An automatic checklist per round (STAR parts for behavioural; components, scaling, failure and numbers for system design; code shape, edge cases and complexity for technical), clearly labelled "Automatic checklist, not a human review", and saved to `interviewPractice` with a recent-history list**
+- ✅ **C.** The old text praised any answer, including an empty one, which breaks DESIGN_PRINCIPLES §1.3. AI feedback needs a key and server-side calls (PLAN §5.1); the checklist is honest today and can sit under AI feedback later. Also removed: the fake 800 ms spinner and the hard-coded "completed courses". The static mock workspace at the top now links to the real `/simulator`.
