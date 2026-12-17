@@ -40,6 +40,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:rules": "firebase emulators:exec --only firestore --project demo-udyam \"node tests/firestore.rules.emulator.mjs\"",
+    "test:pathway": "firebase emulators:exec --only auth,firestore,functions,storage --project demo-udyam \"node tests/pathway.emulator.mjs\"",
     "seed": "node scripts/seed.mjs",
     "emulators": "firebase emulators:start",
     "prepare": "husky"

@@ -772,23 +772,23 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - The courses area shows skeletons → content, the tabs animate and the progress bars fill (V3).
 
 ### Phase 4 — Special Feature 1: Hybrid Pathway *(M)*
-- [ ] Seed the `providers` list (recognized platforms + "Institutional knowledge").
-- [ ] Create the **pre-assessment question banks**: at least 15 questions per course, tagged by module and skill. Use AI-drafted questions, which a human reviews before publishing.
-- [ ] Build the **pathway setup wizard** `/specializations/:slug/plan`:
+- [x] Seed the `providers` list (recognized platforms + "Institutional knowledge"). **17 Dec 2026.** `src/features/pathway/providers.js`: 11 platforms + college/university, each with an optional `verifyUrlPattern`.
+- [~] Create the **pre-assessment question banks**: at least 15 questions per course, tagged by module and skill. Use AI-drafted questions, which a human reviews before publishing. **17 Dec 2026, partial.** `functions/data/preAssessments.json`: 8 questions × 8 courses (Artificial Intelligence, Data Science), tagged by module and skill. **Needs human review**, and 7 more per course to reach 15. Other specializations use the credential route until their banks exist (DECISIONS D7, D8).
+- [x] Build the **pathway setup wizard** `/specializations/:slug/plan`: **17 Dec 2026.** Four steps; tests at `/specializations/:slug/assess/:courseKey`, credentials at `/specializations/:slug/credential/:courseKey`. Options are shuffled per attempt (D9).
   1. Prior knowledge? → choose courses → choose a source per course.
   2. Platform → take the pre-assessment (shared engine, `kind: pre`). Pass marks the course `credited_test`; module-level "tested out" applies.
   3. Institution → a credential form (credential ID, institution, URL, proof upload), which sets `pending_verification`.
-- [ ] Build the **admin credential review queue** `/admin/credentials`: approve or reject with a reason, and notify the learner.
-- [ ] Show **hybrid pathway visuals**: a status chip per course (§3.1), a "You saved ~N weeks" banner, and a revised timeline.
-- [ ] Add **dynamic recommendations**: weak skill tags → suggested lessons; complementary courses on `/learn`.
-- [ ] Enforce the cooldown (1 attempt per 7 days) and the certificate wording for credited courses.
-- [ ] Turn the "Customized path" banner and Learn More modal on `/explore` into the entry point.
-- [ ] Write unit tests for `pathway.ts` (status computation, weeks saved, certificate eligibility).
+- [x] Build the **admin credential review queue** `/admin/credentials`: approve or reject with a reason, and notify the learner. **17 Dec 2026.** Rule-guarded admin batch writes the claim, the credit and a `notifications/{uid}/items` doc (D11).
+- [x] Show **hybrid pathway visuals**: a status chip per course (§3.1), a "You saved ~N weeks" banner, and a revised timeline. **17 Dec 2026.** `PathwayPanel` on the specialization page.
+- [~] Add **dynamic recommendations**: weak skill tags → suggested lessons; complementary courses on `/learn`. **17 Dec 2026, partial.** A failed pre-assessment names the weak skills and shows a per-module bar chart. Links to specific lessons wait for specialization courses to get lesson content.
+- [x] Enforce the cooldown (1 attempt per 7 days) and the certificate wording for credited courses. **17 Dec 2026.** Enforced in `startAssessment`; the PDF and the certificate record carry "N of M courses credited via prior learning".
+- [x] Turn the "Customized path" banner and Learn More modal on `/explore` into the entry point. **17 Dec 2026.** Entry card on `/explore` → `/specializations`. The old Learn More modal on `/coursepage` is untouched.
+- [x] Write unit tests for `pathway.ts` (status computation, weeks saved, certificate eligibility). **17 Dec 2026.** `pathway.test.js` (15 tests, JS per D3), grading tests in `functions/grade.test.js`, rules tests, and `npm run test:pathway`: an emulator run of all four branches (21 checks).
 
 🎨 **UI design — V3 Courses, pathway part:**
-- [ ] `SpecializationDetail.jsx`: lavender hero band → `PathwayTimeline` (vertical on mobile, horizontal on desktop) with a status chip per course (icon + text, §2.5).
-- [ ] When a course becomes credited, the chip changes with a `celebrate` animation; the "You saved ~N weeks" banner counts up once.
-- [ ] Setup wizard: one question per step, Stepper at the top, solid form surfaces.
+- [~] `SpecializationDetail.jsx`: lavender hero band → `PathwayTimeline` (vertical on mobile, horizontal on desktop) with a status chip per course (icon + text, §2.5). **17 Dec 2026, partial.** The timeline and chips ship in `PathwayPanel`; the page's own hero is still the old inline-styled one (D13).
+- [x] When a course becomes credited, the chip changes with a `celebrate` animation; the "You saved ~N weeks" banner counts up once. **17 Dec 2026.** Spring on the chip, one count-up; both are skipped under reduced motion.
+- [x] Setup wizard: one question per step, Stepper at the top, solid form surfaces. **17 Dec 2026.** Progress bar + "Step n of 4" instead of the full Stepper, which keeps it compact at 360px.
 
 **Exit:** all three branches of `specialfeature1.png` work end-to-end (no knowledge / platform test pass+fail / credential approve+reject), and the result counts toward the specialization certificate.
 
