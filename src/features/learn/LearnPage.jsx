@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { auth, firestore } from "../../firebase/firebase";
 import { flattenLessons, loadCourses } from "./catalog";
 import CatalogTabs from "./CatalogTabs";
+import MyPathways from "../pathway/MyPathways";
 import "./learn.css";
 
 export default function LearnPage() {
@@ -47,6 +48,7 @@ export default function LearnPage() {
           <p className="studio-kicker">My learning</p>
           <h1>Pick up where you left off.</h1>
         </header>
+        <MyPathways />
         {user === undefined ? <p>Loading your courses…</p> : null}
         {user === null ? <p><Link to="/login">Sign in</Link> to see the courses you have enrolled in.</p> : null}
         {message ? <p>{message}</p> : null}

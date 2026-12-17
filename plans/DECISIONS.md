@@ -25,6 +25,11 @@ All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part.
 | Notifications | Bell in the header; credential reviews and 24 h / 2 h simulator reminders | 4, 6 |
 | Learn section styling | Lavender hero bands, Courses / Specializations / My learning tabs, skeletons | 3 (V3) |
 | Interview practice | Honest checklist feedback and saved history on `/job-simulator` | 6 |
+| Specialization page | Full restyle around the pathway panel (D47) | 3 (V3), 4 |
+| Lesson player | Focus layout: progress bar, outline drawer, sticky Previous / Next | 3 (V3) |
+| My learning | "Your hybrid pathways" cards on `/learn` | 4 |
+| Plus waitlist | One accessible dialog writing to `waitlist` (D49) | 7 |
+| Fixes found along the way | Applicant self-hire hole in rules (D48), disabled Tailwind spacing (D50), notes page 600 px on phones | — |
 | Docs and CI | README written; CI runs the two new end-to-end suites | 1, 9 |
 
 **How it was verified** (all passing at the end of the session)
