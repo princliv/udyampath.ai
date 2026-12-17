@@ -209,3 +209,8 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 - A. Only the scripted emulator tests
 - B. **Also run the real app against the emulators, sign in a seeded learner, and screenshot the workspace (assigned task at 1280px, feedback state at 390px)**
 - ✅ **B.** The scripted tests prove the logic; screenshots prove the layout and found the grading bug in D39. Note for local dev: start the emulators with the **same project ID as `.env.local`** (`firebase emulators:start --project <VITE_FIREBASE_PROJECT_ID>`), otherwise callables return "internal" because the app calls `/<your-project>/...` on the Functions emulator.
+
+### D41 · Showing badges to recruiters now vs. in Phase 8
+- A. Leave it for the Phase 8 RecruiterShell rebuild
+- B. **Add an applicant pipeline under the existing recruiter dashboard now: applications to their `/jobs` postings, badge chips (linked to the public verify page), pay fit at apply time, a "badge holders only" filter and the status pipeline (submitted → viewed → shortlisted → rejected/hired)**
+- ✅ **B.** Phase 6's exit criterion is "a pass → badge visible to a recruiter", and without this the badge loop stops at the learner. It's a self-contained component, so the Phase 8 dark-shell redesign can move it as-is. Résumé viewing still needs a signed-URL function (PLAN §6 storage note), so the table says "Resume attached" for now.
