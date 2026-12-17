@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CONTENT_TYPES, createRecruiterContent } from "../../firebase/recruiterContent";
 
 const JobInternshipModal = ({ onClose }) => {
@@ -10,6 +10,9 @@ const JobInternshipModal = ({ onClose }) => {
     mode: "",
     level: "",
     salary: "",
+    salaryMax: "",
+    salaryPeriod: "month",
+    cityIds: [],
     qualification: "",
     experience: "",
     skills: [],
@@ -17,6 +20,22 @@ const JobInternshipModal = ({ onClose }) => {
     applyBefore: "",
     description: "",
   });
+
+  const [cities, setCities] = useState([]);
+
+  useEffect(() => {
+    fetch("/cities.json")
+      .then((response) => response.json())
+      .then((data) => setCities(data.cities || []))
+      .catch(() => setCities([]));
+  }, []);
+
+  const toggleCity = (id) => {
+    setFormData((current) => ({
+      ...current,
+      cityIds: current.cityIds.includes(id) ? current.cityIds.filter((item) => item !== id) : [...current.cityIds, id],
+    }));
+  };
 
   const skillOptions = ["JavaScript", "Python", "React", "Node.js", "Java", "C++", "Other"];
 
@@ -47,6 +66,7 @@ const JobInternshipModal = ({ onClose }) => {
       ...formData,
       title: formData.position,
       type: formData.workType,
+      location: cities.filter((city) => formData.cityIds.includes(city.id)).map((city) => city.name).join(", "),
     });
     alert("Job/Internship successfully posted!");
     onClose();
@@ -106,8 +126,27 @@ const JobInternshipModal = ({ onClose }) => {
       </div>
 
       <div style={sectionStyle}>
-        <label style={labelStyle}>Monthly Salary (INR):</label>
-        <input type="number" name="salary" placeholder="Enter Salary" style={inputStyle} onChange={handleChange} />
+        <label style={labelStyle} htmlFor="job-salary">Salary (INR):</label>
+        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          <input id="job-salary" type="number" name="salary" min="0" placeholder="Minimum" style={{ ...inputStyle, flex: "1 1 120px" }} onChange={handleChange} />
+          <input type="number" name="salaryMax" min="0" placeholder="Maximum (optional)" aria-label="Maximum salary" style={{ ...inputStyle, flex: "1 1 120px" }} onChange={handleChange} />
+          <select name="salaryPeriod" aria-label="Salary period" value={formData.salaryPeriod} onChange={handleChange} style={{ ...inputStyle, flex: "0 1 140px" }}>
+            <option value="month">per month</option>
+            <option value="year">per year (CTC)</option>
+          </select>
+        </div>
+        <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--n-600)" }}>Learners see whether this pays enough to live in the office city.</p>
+      </div>
+
+      <div style={sectionStyle}>
+        <span style={labelStyle}>Office cities:</span>
+        <div role="group" aria-label="Office cities" style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", maxHeight: "140px", overflowY: "auto", padding: "8px", border: "1px solid var(--n-300)", borderRadius: "10px" }}>
+          {cities.length ? cities.map((city) => (
+            <label key={city.id} style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px" }}>
+              <input type="checkbox" checked={formData.cityIds.includes(city.id)} onChange={() => toggleCity(city.id)} /> {city.name}
+            </label>
+          )) : <span style={{ fontSize: "14px" }}>Loading cities…</span>}
+        </div>
       </div>
 
       <div style={sectionStyle}>

@@ -1,13 +1,15 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import NotificationBell from "./NotificationBell";
+import { inSection } from "./navSections";
 const logo = "/udyampath-logo.svg";
 
 const links = [
-  { to: "/explore", label: "Courses" },
-  { to: "/jobpage", label: "Opportunity" },
-  { to: "/toolspage", label: "Tools" },
-  { to: "/notespage", label: "Notes" },
-  { to: "/job-simulator", label: "Simulator" },
+  { to: "/explore", label: "Courses", section: "courses" },
+  { to: "/jobs", label: "Opportunity", section: "jobs" },
+  { to: "/toolspage", label: "Tools", section: "tools" },
+  { to: "/notespage", label: "Notes", section: "notes" },
+  { to: "/simulator", label: "Simulator", section: "simulator" },
 ];
 
 export default function Header({ user, onLogin, onLogout }) {
@@ -34,7 +36,12 @@ export default function Header({ user, onLogin, onLogout }) {
         </Link>
         <nav className="shell-nav" aria-label="Primary">
           {links.map((link) => (
-            <NavLink key={link.to} to={link.to} className="shell-nav-link">
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={inSection(pathname, link.section) ? "shell-nav-link active" : "shell-nav-link"}
+              aria-current={inSection(pathname, link.section) ? "page" : undefined}
+            >
               {link.label}
             </NavLink>
           ))}
@@ -53,6 +60,7 @@ export default function Header({ user, onLogin, onLogout }) {
             </button>
           )}
         </nav>
+        <NotificationBell user={user} />
       </div>
     </header>
   );

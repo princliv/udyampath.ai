@@ -1,0 +1,14 @@
+/* Legacy notes page (inline styles) — stack the columns below 1024px so phones do not get a 600px-wide page.
+   !important is needed to beat the inline styles until the Phase 7 port replaces them. */
+@media (max-width: 1023px) {
+  .notes-layout {
+    flex-wrap: wrap !important;
+  }
+
+  .notes-layout > * {
+    flex: 1 1 100% !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}

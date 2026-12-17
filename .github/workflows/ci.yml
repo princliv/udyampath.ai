@@ -24,6 +24,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run test:rules
+      # End-to-end checks of the hybrid pathway and the job simulator against the
+      # auth/firestore/functions emulators. The functions emulator needs its own deps.
+      - run: npm ci --prefix functions
+      - run: npm run test:pathway
+      - run: npm run test:simulator
       - run: npm run build
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}

@@ -59,6 +59,17 @@ const LessonPlayer = lazy(() => import("./features/learn/LessonPlayer"));
 const Assessment = lazy(() => import("./features/learn/Assessment"));
 const LearnPage = lazy(() => import("./features/learn/LearnPage"));
 const CertificateVerify = lazy(() => import("./pages/CertificateVerify"));
+const PlanWizard = lazy(() => import("./features/pathway/PlanWizard"));
+const PreAssessmentPage = lazy(() => import("./features/pathway/PreAssessmentPage"));
+const CredentialPage = lazy(() => import("./features/pathway/CredentialPage"));
+const CredentialQueue = lazy(() => import("./features/admin/CredentialQueue"));
+const CityEditor = lazy(() => import("./features/admin/CityEditor"));
+const RecruiterQueue = lazy(() => import("./features/admin/RecruiterQueue"));
+const JobsPage = lazy(() => import("./features/jobs/JobsPage"));
+const JobDetailPage = lazy(() => import("./features/jobs/JobDetailPage"));
+const CostOfLivingPage = lazy(() => import("./features/cost-of-living/CostOfLivingPage"));
+const SimulatorHub = lazy(() => import("./features/simulator/HubPage"));
+const SimulatorWorkspace = lazy(() => import("./features/simulator/WorkspacePage"));
 
 function ProtectedRoute({ user, loading, children }) {
   if (loading) return null;
@@ -73,10 +84,11 @@ function RecruiterRoute({ user, loading, userType, children }) {
 
 function sectionForPath(pathname) {
   if (pathname.startsWith("/course") || pathname.startsWith("/explore") || pathname.startsWith("/learn") || pathname.startsWith("/module") || pathname.startsWith("/specialization") || pathname.startsWith("/verify/certificate") || pathname === "/test") return "learn";
-  if (pathname.startsWith("/job-simulator")) return "simulator";
+  if (pathname.startsWith("/job-simulator") || pathname.startsWith("/simulator") || pathname.startsWith("/verify/badge")) return "simulator";
   if (
     pathname.startsWith("/job") ||
     pathname.startsWith("/base") ||
+    pathname.startsWith("/cost-of-living") ||
     pathname.startsWith("/intern") ||
     pathname.startsWith("/resume") ||
     pathname === "/interview-checklist"
@@ -158,13 +170,26 @@ function AppContent() {
         setIsAuthLoading(false);
         return;
       }
+      // The custom claim is the source of truth for roles (PLAN §5.1); the legacy Realtime Database
+      // profile is the fallback for accounts created before claims existed.
+      let claimRole = "";
       try {
-        const snapshot = await get(ref(database, `users/${currentUser.uid}`));
+        claimRole = String((await currentUser.getIdTokenResult()).claims.role || "");
+      } catch {
+        claimRole = "";
+      }
+      try {
+        // A Realtime Database get() waits indefinitely while offline, which kept every role-guarded
+        // route blank. Give up after 5 s and fall back to the claim.
+        const snapshot = await Promise.race([
+          get(ref(database, `users/${currentUser.uid}`)),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("Realtime Database profile read timed out")), 5000)),
+        ]);
         const profile = snapshot.exists() ? snapshot.val() : null;
-        setUserType(profile?.userType || "");
+        setUserType(claimRole === "recruiter" ? "Recruiter" : profile?.userType || "");
       } catch (error) {
         console.error("Failed to read user profile:", error);
-        setUserType("");
+        setUserType(claimRole === "recruiter" ? "Recruiter" : "");
       } finally {
         setIsAuthLoading(false);
       }
@@ -212,6 +237,10 @@ function AppContent() {
                 <Route path="/learn" element={<LearnPage />} />
                 <Route path="/verify/certificate/:id" element={<CertificateVerify />} />
                 <Route path="/jobpage" element={<JobPage />} />
+                <Route path="/jobs" element={<JobsPage />} />
+                <Route path="/jobs/:id" element={<JobDetailPage />} />
+                <Route path="/cost-of-living" element={<CostOfLivingPage />} />
+                <Route path="/cost-of-living/:city" element={<CostOfLivingPage />} />
                 <Route path="/toolspage" element={<ToolsPage />} />
                 <Route path="/profile" element={<ProtectedRoute user={user} loading={isAuthLoading}><Profile /></ProtectedRoute>} />
                 <Route path="/notespage" element={<NotesPage />} />
@@ -242,10 +271,18 @@ function AppContent() {
                 <Route path="/intern-apply" element={<InternApply />} />
                 <Route path="/jobDetails" element={<JobDetail />} />
                 <Route path="/job-simulator" element={<JobSimulator />} />
+                <Route path="/simulator" element={<SimulatorHub />} />
+                <Route path="/simulator/:trackId" element={<SimulatorWorkspace />} />
                 <Route path="/verify/badge/:id" element={<BadgeVerify />} />
                 <Route path="/specializations" element={<SpecializationPage />} />
                 <Route path="/specializations/:slug" element={<SpecializationDetail />} />
                 <Route path="/specializations/:slug/phase/:n" element={<PathwayPhaseDetail />} />
+                <Route path="/specializations/:slug/plan" element={<PlanWizard />} />
+                <Route path="/specializations/:slug/assess/:courseKey" element={<PreAssessmentPage />} />
+                <Route path="/specializations/:slug/credential/:courseKey" element={<CredentialPage />} />
+                <Route path="/admin/credentials" element={<CredentialQueue />} />
+                <Route path="/admin/cities" element={<CityEditor />} />
+                <Route path="/admin/recruiters" element={<RecruiterQueue />} />
                 <Route path="/ai-mentor" element={<ComingSoon title="AI Mentor" />} />
                 <Route path="/resume-check" element={<ResumeCheck />} />
                 <Route path="/interview-checklist" element={<InterCheck />} />

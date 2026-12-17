@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import CatalogTabs from '../../features/learn/CatalogTabs';
+import '../../features/learn/learn.css';
 import { useNavigate } from 'react-router-dom';
 import { slugify } from '../../features/learn/catalog';
 import { motion } from 'framer-motion';
@@ -101,34 +103,22 @@ const SpecializationPage = () => {
 
   return (
     <div style={{ padding: '20px' }}>
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: '20px',
-        background: 'rgba(124, 107, 255, 0.1)',
-        borderRadius: 'var(--radius-xl)',
-        border: '1px solid rgba(124, 107, 255, 0.2)',
-        padding: '14px 16px',
-        gap: '12px',
-        flexWrap: 'wrap',
-      }}>
-        <h2 style={{ fontSize: '24px', color: 'var(--course-primary)' }}>Specializations</h2>
+      <CatalogTabs />
+      <header className="learn-hero learn-hero--row">
+        <div>
+          <p className="studio-kicker">Specializations</p>
+          <h1>Pick a path to job-ready</h1>
+        </div>
+        <label className="sr-only" htmlFor="spec-search">Search specializations</label>
         <input
-          type="text"
-          placeholder="Search specializations..."
+          id="spec-search"
+          type="search"
+          className="learn-search-pill"
+          placeholder="Search specializations"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          style={{
-            padding: '10px 15px',
-            borderRadius: '20px',
-            border: '1px solid rgba(124, 107, 255, 0.35)',
-            background: 'rgba(255, 255, 255, 0.65)',
-            width: '300px',
-            outline: 'none',
-          }}
         />
-      </div>
+      </header>
 
       <AnimatedSection>
         <motion.div

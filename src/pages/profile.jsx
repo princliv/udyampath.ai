@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Award } from "lucide-react";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { motion } from "framer-motion";
 import { auth, firestore } from "../firebase/firebase";
@@ -13,6 +14,7 @@ import ProfileEditModal from "../components/profile/ProfileEditModal"; // Import
 import DetailForm from "../components/profile/detailform"; // Import form component
 import defaultProfileImage from "../assets/profile/profilePhoto.png"; // Default profile photo path
 import { ProfileDesignBand } from "../components/shared/DesignBands";
+import "../components/profile/css/awards.css";
 
 const ProfilePage = () => {
   const [bannerImage, setBannerImage] = useState(null);
@@ -288,28 +290,44 @@ const ProfilePage = () => {
 };
 
 function CertificateShowcase({ uid }) {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState({ certificates: [], badges: [] });
   useEffect(() => {
     if (!uid) return undefined;
     let stop = false;
-    getDocs(query(collection(firestore, "certificates"), where("uid", "==", uid)))
-      .then((snap) => {
-        if (!stop) setItems(snap.docs.map((item) => ({ id: item.id, ...item.data() })));
-      })
-      .catch(() => setItems([]));
+    const mine = (name) => getDocs(query(collection(firestore, name), where("uid", "==", uid))).then((snap) => snap.docs.map((item) => ({ id: item.id, ...item.data() })));
+    Promise.all([mine("certificates").catch(() => []), mine("badges").catch(() => [])]).then(([certificates, badges]) => {
+      if (!stop) setItems({ certificates, badges });
+    });
     return () => {
       stop = true;
     };
   }, [uid]);
-  if (!items.length) return <p style={{ color: "var(--n-600)" }}>Certificates you earn appear here. Badges arrive with the simulator.</p>;
+  if (!items.certificates.length && !items.badges.length) {
+    return <p className="profile-empty">Certificates and Job-Ready badges you earn appear here.</p>;
+  }
   return (
-    <ul style={{ paddingLeft: 18 }}>
-      {items.map((item) => (
-        <li key={item.id}>
-          <Link to={`/verify/certificate/${item.id}`}>{item.title}</Link>
-        </li>
-      ))}
-    </ul>
+    <div className="profile-awards">
+      {items.badges.length ? (
+        <ul className="profile-badges" aria-label="Job-Ready badges">
+          {items.badges.map((badge) => (
+            <li key={badge.id}>
+              <Link to={`/verify/badge/${badge.id}`} className="profile-badge">
+                <Award size={16} strokeWidth={1.75} aria-hidden="true" /> Job-Ready · {badge.field}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {items.certificates.length ? (
+        <ul className="profile-certs" aria-label="Certificates">
+          {items.certificates.map((item) => (
+            <li key={item.id}>
+              <Link to={`/verify/certificate/${item.id}`}>{item.title}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }
 

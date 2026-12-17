@@ -5,11 +5,15 @@
    GLOBAL STYLES
    ============================================ */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: var(--font-primary);
+/* In the base layer so Tailwind utilities (p-6, px-4, mt-4 …) can override it. Unlayered, this reset
+   beat every margin/padding utility and left Button, Card, Chip, Dialog and Toast with no spacing. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+  }
 }
 
 html {

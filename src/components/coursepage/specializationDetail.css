@@ -1,0 +1,344 @@
+/* Specialization detail (PLAN §8 V3). Tokens only; lavender accent from data-section="learn". */
+
+.sd-page {
+  padding: 16px 0 80px;
+  background: var(--bg);
+}
+
+.sd-wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.sd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  justify-self: start;
+  color: var(--accent-700);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sd-back:focus-visible,
+.sd-btn:focus-visible,
+.sd-phase:focus-visible,
+.sd-section a:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+/* Hero band: 160–240px, overline + h1 + one sentence + up to 2 CTAs (DESIGN_PRINCIPLES §8) */
+.sd-hero {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--accent-gradient);
+  color: var(--n-0);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .sd-hero {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    padding: 28px 32px;
+  }
+}
+
+.sd-hero h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.sd-hero p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.sd-overline {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sd-hero-img {
+  display: none;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .sd-hero-img { display: block; }
+}
+
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sd-btn--light {
+  background: var(--n-0);
+  color: var(--accent-700);
+}
+
+.sd-btn--ghost {
+  border-color: rgb(255 255 255 / 0.6);
+  color: var(--n-0);
+}
+
+.sd-btn--ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.sd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.sd-muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.sd-muted a {
+  color: var(--accent-700);
+  font-weight: 600;
+}
+
+.sd-cert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.sd-cert > svg {
+  color: var(--warning);
+  flex: none;
+}
+
+.sd-cert > div {
+  flex: 1 1 320px;
+}
+
+.sd-cert h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.sd-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--n-800);
+}
+
+.sd-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .sd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .sd-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.sd-course {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.sd-course h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--n-900);
+}
+
+.sd-step {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-700);
+}
+
+.sd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--n-100);
+  color: var(--n-800);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sd-phases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sd-phase {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sd-phase:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.sd-phase-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--accent-700);
+  color: var(--n-0);
+  font-weight: 700;
+}
+
+.sd-phase-body {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sd-phase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--n-900);
+}
+
+.sd-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sd-topic {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent-500) 10%, var(--n-0));
+  color: var(--accent-700);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sd-phase-go {
+  flex: none;
+  color: var(--n-500);
+}
+
+.sd-two {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .sd-two { grid-template-columns: 1fr 1fr; }
+}
+
+.sd-tags {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--n-800);
+}
+
+.sd-tag > svg {
+  color: var(--accent-700);
+}
+
+.sd-logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--n-100);
+  color: var(--n-800);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sd-skeleton {
+  min-height: 220px;
+  background: color-mix(in srgb, var(--accent-500) 18%, var(--n-0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-phase { transition: none; }
+}
+
+/* The page grid already spaces sections; drop the panel's own margin here. */
+.sd-wrap .pw-panel {
+  margin-bottom: 0;
+}

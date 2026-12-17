@@ -1,0 +1,756 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "data-analyst",
+      "specId": "data-science",
+      "field": "Data Science",
+      "title": "Junior Data Analyst",
+      "company": "Nimbus Retail",
+      "summary": "Nimbus Retail runs 40 stores across Karnataka. You'll clean their sales exports, report KPIs and talk to store managers about the numbers.",
+      "training": [
+        {
+          "title": "Your first week",
+          "body": "You report to the analytics lead. Store managers send questions over chat; you answer with clean numbers and one clear chart. Speed matters, but a wrong number costs more than a late one.",
+          "moduleRefs": []
+        },
+        {
+          "title": "Clean before you count",
+          "body": "Exports from the till have blank rows and duplicates when a sync retries. Always drop rows with a missing date, category or amount, and remove exact duplicate rows, before you add anything up.",
+          "moduleRefs": [
+            {
+              "specId": "data-science",
+              "courseKey": "python-for-data-science",
+              "label": "Cleaning data — Python for Data Science"
+            }
+          ]
+        },
+        {
+          "title": "The three KPIs everyone asks for",
+          "body": "Average order value = revenue ÷ orders. Conversion rate = orders ÷ visitors × 100. Week-over-week growth = (this week − last week) ÷ last week × 100. Round to one decimal.",
+          "moduleRefs": [
+            {
+              "specId": "data-science",
+              "courseKey": "statistical-analysis",
+              "label": "Descriptive statistics — Statistical Analysis"
+            }
+          ]
+        },
+        {
+          "title": "Talking about numbers",
+          "body": "When a number moves, check the data and the calendar before you look for someone to blame. Lead with what changed, how much, and what you'd check next.",
+          "moduleRefs": [
+            {
+              "specId": "data-science",
+              "courseKey": "data-visualization",
+              "label": "Choosing a chart — Data Visualization"
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "clean-sales",
+          "type": "data",
+          "title": "Clean last quarter's sales sheet",
+          "brief": "The regional manager needs July's numbers by tomorrow. The export below came straight from the till sync. Clean it, then report three figures.",
+          "deliverables": [
+            "Number of valid rows after cleaning",
+            "Total revenue of the cleaned rows",
+            "The category with the highest revenue"
+          ],
+          "deadlineHours": 48,
+          "columns": [
+            "Date",
+            "Category",
+            "Revenue (₹)"
+          ],
+          "variants": {
+            "v1": {
+              "rows": [
+                [
+                  "2026-07-03",
+                  "Electronics",
+                  18450
+                ],
+                [
+                  "2026-07-03",
+                  "Grocery",
+                  6320
+                ],
+                [
+                  "",
+                  "Grocery",
+                  0
+                ],
+                [
+                  "2026-07-10",
+                  "Apparel",
+                  9875
+                ],
+                [
+                  "2026-07-10",
+                  "Electronics",
+                  21300
+                ],
+                [
+                  "2026-07-10",
+                  "Electronics",
+                  21300
+                ],
+                [
+                  "2026-07-17",
+                  "Grocery",
+                  7110
+                ],
+                [
+                  "2026-07-24",
+                  "Apparel",
+                  11240
+                ]
+              ]
+            },
+            "v2": {
+              "rows": [
+                [
+                  "2026-08-07",
+                  "Grocery",
+                  8240
+                ],
+                [
+                  "2026-08-07",
+                  "Apparel",
+                  12650
+                ],
+                [
+                  "2026-08-14",
+                  "Electronics",
+                  15900
+                ],
+                [
+                  "",
+                  "",
+                  0
+                ],
+                [
+                  "2026-08-14",
+                  "Apparel",
+                  12650
+                ],
+                [
+                  "2026-08-14",
+                  "Apparel",
+                  12650
+                ],
+                [
+                  "2026-08-21",
+                  "Grocery",
+                  9030
+                ],
+                [
+                  "2026-08-28",
+                  "Apparel",
+                  19800
+                ]
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "id": "rows",
+              "label": "Valid rows",
+              "kind": "number"
+            },
+            {
+              "id": "revenue",
+              "label": "Total revenue (₹)",
+              "kind": "number"
+            },
+            {
+              "id": "top",
+              "label": "Top category",
+              "kind": "choice",
+              "options": [
+                "Apparel",
+                "Electronics",
+                "Grocery"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": "rows",
+              "label": "Row count after cleaning",
+              "weight": 30,
+              "skillTag": "Data cleaning",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "python-for-data-science",
+                "label": "Cleaning data — Python for Data Science"
+              }
+            },
+            {
+              "id": "revenue",
+              "label": "Total revenue",
+              "weight": 40,
+              "skillTag": "Data cleaning",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "python-for-data-science",
+                "label": "Working with pandas — Python for Data Science"
+              }
+            },
+            {
+              "id": "top",
+              "label": "Top category",
+              "weight": 30,
+              "skillTag": "Aggregation",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "python-for-data-science",
+                "label": "Working with pandas — Python for Data Science"
+              }
+            }
+          ]
+        },
+        {
+          "id": "manager-chat",
+          "type": "scenario",
+          "title": "A store manager says sales crashed",
+          "brief": "Ravi, manager of the Mysuru store, messages: \"Our sales crashed this week, the new billing staff must be useless.\" His week is down 18% on last week. Choose how you handle it.",
+          "deliverables": [
+            "Three decisions, one per question"
+          ],
+          "deadlineHours": 24,
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": "What do you check first?",
+              "options": [
+                "Which billing staff were on shift",
+                "Whether last week had a festival or sale that inflated it",
+                "Ask Ravi to send more data",
+                "Nothing — reply that 18% is normal"
+              ]
+            },
+            {
+              "id": "q2",
+              "prompt": "Last week included the Ganesh Chaturthi sale. How do you reply?",
+              "options": [
+                "Forward the message to his manager",
+                "\"The data is fine, I can't help.\"",
+                "\"Down 18% vs a festival week; vs the same week last year you're up 4%. Staff aren't the cause.\"",
+                "\"Agreed, I'll flag the staff to HR.\""
+              ]
+            },
+            {
+              "id": "q3",
+              "prompt": "Which chart do you attach?",
+              "options": [
+                "No chart",
+                "A pie chart of this week's categories",
+                "A 3D bar chart of two weeks",
+                "Weekly sales for 12 weeks with the festival week marked"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": "q1",
+              "label": "Checks the calendar before blaming people",
+              "weight": 35,
+              "skillTag": "Analytical thinking",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "statistical-analysis",
+                "label": "Relationships — Statistical Analysis"
+              }
+            },
+            {
+              "id": "q2",
+              "label": "Explains the change with a fair comparison",
+              "weight": 40,
+              "skillTag": "Communication",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "statistical-analysis",
+                "label": "Descriptive statistics — Statistical Analysis"
+              }
+            },
+            {
+              "id": "q3",
+              "label": "Chooses a chart that shows the trend honestly",
+              "weight": 25,
+              "skillTag": "Visualisation",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "data-visualization",
+                "label": "Choosing a chart — Data Visualization"
+              }
+            }
+          ],
+          "variants": {
+            "v1": {}
+          }
+        },
+        {
+          "id": "weekly-kpis",
+          "type": "data",
+          "title": "Build Monday's KPI summary",
+          "brief": "Leadership reads three numbers every Monday. Here are last week's raw figures for the online store. Work out the KPIs to one decimal place.",
+          "deliverables": [
+            "Average order value (₹)",
+            "Conversion rate (%)",
+            "Week-over-week revenue growth (%)"
+          ],
+          "deadlineHours": 48,
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "variants": {
+            "v1": {
+              "rows": [
+                [
+                  "Visitors",
+                  48000
+                ],
+                [
+                  "Orders",
+                  1440
+                ],
+                [
+                  "Revenue this week (₹)",
+                  1872000
+                ],
+                [
+                  "Revenue last week (₹)",
+                  1650000
+                ]
+              ]
+            },
+            "v2": {
+              "rows": [
+                [
+                  "Visitors",
+                  52500
+                ],
+                [
+                  "Orders",
+                  1365
+                ],
+                [
+                  "Revenue this week (₹)",
+                  1638000
+                ],
+                [
+                  "Revenue last week (₹)",
+                  1755000
+                ]
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "id": "aov",
+              "label": "Average order value (₹)",
+              "kind": "number"
+            },
+            {
+              "id": "conversion",
+              "label": "Conversion rate (%)",
+              "kind": "number"
+            },
+            {
+              "id": "growth",
+              "label": "Week-over-week growth (%) — negative if it fell",
+              "kind": "number"
+            }
+          ],
+          "checks": [
+            {
+              "id": "aov",
+              "label": "Average order value",
+              "weight": 30,
+              "skillTag": "KPIs",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "statistical-analysis",
+                "label": "Descriptive statistics — Statistical Analysis"
+              }
+            },
+            {
+              "id": "conversion",
+              "label": "Conversion rate",
+              "weight": 30,
+              "skillTag": "KPIs",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "statistical-analysis",
+                "label": "Descriptive statistics — Statistical Analysis"
+              }
+            },
+            {
+              "id": "growth",
+              "label": "Week-over-week growth",
+              "weight": 40,
+              "skillTag": "KPIs",
+              "moduleRef": {
+                "specId": "data-science",
+                "courseKey": "statistical-analysis",
+                "label": "Descriptive statistics — Statistical Analysis"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-engineer",
+      "specId": "artificial-intelligence",
+      "field": "Artificial Intelligence",
+      "title": "Junior ML Engineer",
+      "company": "Tarang Health",
+      "summary": "Tarang Health builds models that flag chest X-rays for a radiologist to review. You'll evaluate models, prepare data and handle a model that stops behaving.",
+      "training": [
+        {
+          "title": "Your first week",
+          "body": "You join the model team. Every model you ship is checked by a radiologist, so a missed case (false negative) is worse than an extra review (false positive). Say so when you report numbers.",
+          "moduleRefs": []
+        },
+        {
+          "title": "Reading a confusion matrix",
+          "body": "Precision = TP ÷ (TP + FP). Recall = TP ÷ (TP + FN). Accuracy = (TP + TN) ÷ all. With rare positives, accuracy looks great even when recall is poor, so always report recall.",
+          "moduleRefs": [
+            {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            }
+          ]
+        },
+        {
+          "title": "Splitting data",
+          "body": "Hold out validation and test sets before you train anything. Check the share of positive cases so you know how imbalanced the problem is.",
+          "moduleRefs": [
+            {
+              "specId": "artificial-intelligence",
+              "courseKey": "machine-learning-fundamentals",
+              "label": "Model evaluation — Machine Learning Fundamentals"
+            }
+          ]
+        },
+        {
+          "title": "When a model drifts",
+          "body": "If performance drops after something changes in the world (a new scanner, a new hospital), check the input data before you retrain blindly.",
+          "moduleRefs": [
+            {
+              "specId": "artificial-intelligence",
+              "courseKey": "computer-vision",
+              "label": "Images as data — Computer Vision"
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "evaluate-classifier",
+          "type": "data",
+          "title": "Evaluate the X-ray classifier",
+          "brief": "The new model was run on a labelled set of scans. Here is its confusion matrix. Report precision, recall and accuracy as percentages to one decimal.",
+          "deliverables": [
+            "Precision (%)",
+            "Recall (%)",
+            "Accuracy (%)"
+          ],
+          "deadlineHours": 48,
+          "columns": [
+            "",
+            "Predicted positive",
+            "Predicted negative"
+          ],
+          "variants": {
+            "v1": {
+              "rows": [
+                [
+                  "Actually positive",
+                  "TP 84",
+                  "FN 16"
+                ],
+                [
+                  "Actually negative",
+                  "FP 21",
+                  "TN 379"
+                ]
+              ]
+            },
+            "v2": {
+              "rows": [
+                [
+                  "Actually positive",
+                  "TP 132",
+                  "FN 48"
+                ],
+                [
+                  "Actually negative",
+                  "FP 18",
+                  "TN 802"
+                ]
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "id": "precision",
+              "label": "Precision (%)",
+              "kind": "number"
+            },
+            {
+              "id": "recall",
+              "label": "Recall (%)",
+              "kind": "number"
+            },
+            {
+              "id": "accuracy",
+              "label": "Accuracy (%)",
+              "kind": "number"
+            }
+          ],
+          "checks": [
+            {
+              "id": "precision",
+              "label": "Precision",
+              "weight": 30,
+              "skillTag": "Model evaluation",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            },
+            {
+              "id": "recall",
+              "label": "Recall",
+              "weight": 40,
+              "skillTag": "Model evaluation",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            },
+            {
+              "id": "accuracy",
+              "label": "Accuracy",
+              "weight": 30,
+              "skillTag": "Model evaluation",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drift-incident",
+          "type": "scenario",
+          "title": "Recall dropped at a new hospital",
+          "brief": "A partner hospital in Kochi went live last week. The radiologists there say the model is missing cases. Recall at that site is 61%; everywhere else it's 88%.",
+          "deliverables": [
+            "Three decisions, one per question"
+          ],
+          "deadlineHours": 24,
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": "What do you look at first?",
+              "options": [
+                "Lower the threshold everywhere",
+                "How the Kochi scans differ (scanner model, resolution, contrast)",
+                "Retrain on all data immediately",
+                "Tell them the model is fine elsewhere"
+              ]
+            },
+            {
+              "id": "q2",
+              "prompt": "Kochi uses a different scanner with darker images. What's the safest short-term step?",
+              "options": [
+                "Brighten the images by hand",
+                "Keep the model live and hope",
+                "Route every Kochi scan to full manual review while you fix it, and tell the clinicians",
+                "Switch the model off at every hospital"
+              ]
+            },
+            {
+              "id": "q3",
+              "prompt": "What fixes it properly?",
+              "options": [
+                "Collect labelled Kochi scans, add contrast normalisation, retrain and validate on a Kochi hold-out set",
+                "Add more layers",
+                "Use accuracy instead of recall",
+                "Train for more epochs on the old data"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": "q1",
+              "label": "Checks the input data for drift first",
+              "weight": 35,
+              "skillTag": "Data drift",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "computer-vision",
+                "label": "Images as data — Computer Vision"
+              }
+            },
+            {
+              "id": "q2",
+              "label": "Protects patients while fixing it",
+              "weight": 35,
+              "skillTag": "Responsible deployment",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            },
+            {
+              "id": "q3",
+              "label": "Fixes the root cause with matching data",
+              "weight": 30,
+              "skillTag": "Data drift",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "deep-learning-with-tensorflow",
+                "label": "Training well — Deep Learning with TensorFlow"
+              }
+            }
+          ],
+          "variants": {
+            "v1": {}
+          }
+        },
+        {
+          "id": "split-dataset",
+          "type": "data",
+          "title": "Prepare the training split",
+          "brief": "You have a new labelled set for the next model. Split it by the percentages below (round to whole images) and report how imbalanced it is.",
+          "deliverables": [
+            "Training images",
+            "Validation images",
+            "Positive share (%)"
+          ],
+          "deadlineHours": 48,
+          "columns": [
+            "Item",
+            "Value"
+          ],
+          "variants": {
+            "v1": {
+              "rows": [
+                [
+                  "Labelled images",
+                  2400
+                ],
+                [
+                  "Positive (finding present)",
+                  180
+                ],
+                [
+                  "Train share",
+                  "80%"
+                ],
+                [
+                  "Validation share",
+                  "10%"
+                ],
+                [
+                  "Test share",
+                  "10%"
+                ]
+              ]
+            },
+            "v2": {
+              "rows": [
+                [
+                  "Labelled images",
+                  3200
+                ],
+                [
+                  "Positive (finding present)",
+                  416
+                ],
+                [
+                  "Train share",
+                  "70%"
+                ],
+                [
+                  "Validation share",
+                  "15%"
+                ],
+                [
+                  "Test share",
+                  "15%"
+                ]
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "id": "train",
+              "label": "Training images",
+              "kind": "number"
+            },
+            {
+              "id": "val",
+              "label": "Validation images",
+              "kind": "number"
+            },
+            {
+              "id": "positiveShare",
+              "label": "Positive share (%)",
+              "kind": "number"
+            }
+          ],
+          "checks": [
+            {
+              "id": "train",
+              "label": "Training set size",
+              "weight": 35,
+              "skillTag": "Data preparation",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            },
+            {
+              "id": "val",
+              "label": "Validation set size",
+              "weight": 35,
+              "skillTag": "Data preparation",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            },
+            {
+              "id": "positiveShare",
+              "label": "Class balance",
+              "weight": 30,
+              "skillTag": "Imbalanced data",
+              "moduleRef": {
+                "specId": "artificial-intelligence",
+                "courseKey": "machine-learning-fundamentals",
+                "label": "Model evaluation — Machine Learning Fundamentals"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

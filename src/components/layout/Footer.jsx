@@ -24,7 +24,7 @@ export default function Footer() {
           <br />
           <Link to="/notespage">Notes</Link>
           <br />
-          <Link to="/jobpage">Jobs</Link>
+          <Link to="/jobs">Jobs</Link>
         </div>
         <div>
           <h2>Tools</h2>

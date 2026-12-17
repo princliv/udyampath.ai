@@ -47,6 +47,17 @@
   --warning-bg: #fef3c7;
   --danger: #b91c1c;
   --danger-bg: #fee2e2;
+  --success-border: #86efac;
+  --warning-border: #fcd34d;
+  --danger-border: #fca5a5;
+
+  /* Expense categories: the same colour on every chart (DESIGN_PRINCIPLES §2.6) */
+  --cat-rent: #6366f1;
+  --cat-food: #f59e0b;
+  --cat-transport: #0ea5e9;
+  --cat-utilities: #10b981;
+  --cat-misc: #ec4899;
+  --cat-other: #94a3b8;
 
   --accent-500: var(--brand-500);
   --accent-700: var(--brand-600);

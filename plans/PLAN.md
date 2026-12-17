@@ -758,12 +758,12 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - [x] Keep **60-Second Learning** and **Daily Challenge**: content moves to data and the leaks are fixed. *(Real code execution arrives in Phase 6.)* **19 Nov 2026.** Topics and challenges live in `practiceContent.js`. Closing the timer clears the interval. The editor closes in place and no longer grades with a random pass.
 
 🎨 **UI design — V3 Courses** (`coursepage.jsx`, `components/coursepage/`, section accent: lavender `#7c6bff`):
-- [ ] Lavender hero band on `/explore`; the rest of the page is neutral.
-- [ ] Tab bar (Courses / Specializations / My Learning): soft lavender track, `--radius-xl`; the active tab is filled with the accent ink and white text, with a 0.3s transition. Tabs sync to `?tab=`.
-- [ ] Course rows (`recommendedCourse`, `recentView`, `mostPopular`, `newOnUdyamPath`) → one `CourseCard`: lavender-tinted skeleton while loading (base `#ede9fe`, highlight `#c8bbff`), then cards appear. No glass on course cards.
+- [x] Lavender hero band on `/explore`; the rest of the page is neutral. **17 Dec 2026.** Also on `/learn` and `/specializations`.
+- [x] Tab bar (Courses / Specializations / My Learning): soft lavender track, `--radius-xl`; the active tab is filled with the accent ink and white text, with a 0.3s transition. Tabs sync to `?tab=`. **17 Dec 2026.** `CatalogTabs`: each tab is its own route instead of `?tab=` (DECISIONS D42); 200ms `base` motion token instead of 0.3s.
+- [x] Course rows (`recommendedCourse`, `recentView`, `mostPopular`, `newOnUdyamPath`) → one `CourseCard`: lavender-tinted skeleton while loading (base `#ede9fe`, highlight `#c8bbff`), then cards appear. No glass on course cards. **17 Dec 2026.** Skeleton tints are mixed from `--accent-500`.
 - [ ] `SpecializationPage.jsx`: card grid with a lavender accent per card, short stagger on first load only.
 - [x] `MyLearningsPage.jsx`: progress bars fill on mount (`width: 0 → n%`), always with the text percentage. **19 Nov 2026.** `/learn` fills the bar and shows the percentage. Reduced motion skips the fill.
-- [ ] `modulePage.jsx` / lesson player: section headers get a left border in the accent colour; focus layout from DESIGN_PRINCIPLES §8.
+- [x] `modulePage.jsx` / lesson player: section headers get a left border in the accent colour; focus layout from DESIGN_PRINCIPLES §8. **17 Dec 2026.** `/courses/:slug/learn/:lessonId`: focus bar (title, progress, exit), outline sidebar on desktop / drawer on mobile, 70ch reading width, sticky Previous / Next bar. The legacy `modulePage.jsx` is unchanged.
 - [x] Certificate moment: glass celebration overlay + confetti (reduced-motion safe). **19 Nov 2026.** The overlay uses a blurred backdrop. Confetti is skipped when reduced motion is on.
 
 **Exit:**
@@ -772,47 +772,47 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - The courses area shows skeletons → content, the tabs animate and the progress bars fill (V3).
 
 ### Phase 4 — Special Feature 1: Hybrid Pathway *(M)*
-- [ ] Seed the `providers` list (recognized platforms + "Institutional knowledge").
-- [ ] Create the **pre-assessment question banks**: at least 15 questions per course, tagged by module and skill. Use AI-drafted questions, which a human reviews before publishing.
-- [ ] Build the **pathway setup wizard** `/specializations/:slug/plan`:
+- [x] Seed the `providers` list (recognized platforms + "Institutional knowledge"). **17 Dec 2026.** `src/features/pathway/providers.js`: 11 platforms + college/university, each with an optional `verifyUrlPattern`.
+- [~] Create the **pre-assessment question banks**: at least 15 questions per course, tagged by module and skill. Use AI-drafted questions, which a human reviews before publishing. **17 Dec 2026, partial.** `functions/data/preAssessments.json`: 15 questions × 8 courses (Artificial Intelligence, Data Science), tagged by module and skill; each attempt draws 8 at random. **AI-drafted, still needs human review before launch.** Other specializations use the credential route until their banks exist (DECISIONS D7, D8).
+- [x] Build the **pathway setup wizard** `/specializations/:slug/plan`: **17 Dec 2026.** Four steps; tests at `/specializations/:slug/assess/:courseKey`, credentials at `/specializations/:slug/credential/:courseKey`. Options are shuffled per attempt (D9).
   1. Prior knowledge? → choose courses → choose a source per course.
   2. Platform → take the pre-assessment (shared engine, `kind: pre`). Pass marks the course `credited_test`; module-level "tested out" applies.
   3. Institution → a credential form (credential ID, institution, URL, proof upload), which sets `pending_verification`.
-- [ ] Build the **admin credential review queue** `/admin/credentials`: approve or reject with a reason, and notify the learner.
-- [ ] Show **hybrid pathway visuals**: a status chip per course (§3.1), a "You saved ~N weeks" banner, and a revised timeline.
-- [ ] Add **dynamic recommendations**: weak skill tags → suggested lessons; complementary courses on `/learn`.
-- [ ] Enforce the cooldown (1 attempt per 7 days) and the certificate wording for credited courses.
-- [ ] Turn the "Customized path" banner and Learn More modal on `/explore` into the entry point.
-- [ ] Write unit tests for `pathway.ts` (status computation, weeks saved, certificate eligibility).
+- [x] Build the **admin credential review queue** `/admin/credentials`: approve or reject with a reason, and notify the learner. **17 Dec 2026.** Rule-guarded admin batch writes the claim, the credit and a `notifications/{uid}/items` doc (D11).
+- [x] Show **hybrid pathway visuals**: a status chip per course (§3.1), a "You saved ~N weeks" banner, and a revised timeline. **17 Dec 2026.** `PathwayPanel` on the specialization page.
+- [~] Add **dynamic recommendations**: weak skill tags → suggested lessons; complementary courses on `/learn`. **17 Dec 2026, partial.** A failed pre-assessment names the weak skills and shows a per-module bar chart. Links to specific lessons wait for specialization courses to get lesson content. `/learn` shows each hybrid pathway with progress, weeks saved and the next step (`MyPathways`).
+- [x] Enforce the cooldown (1 attempt per 7 days) and the certificate wording for credited courses. **17 Dec 2026.** Enforced in `startAssessment`; the PDF and the certificate record carry "N of M courses credited via prior learning".
+- [x] Turn the "Customized path" banner and Learn More modal on `/explore` into the entry point. **17 Dec 2026.** Entry card on `/explore` → `/specializations`. The old Learn More modal on `/coursepage` is untouched.
+- [x] Write unit tests for `pathway.ts` (status computation, weeks saved, certificate eligibility). **17 Dec 2026.** `pathway.test.js` (15 tests, JS per D3), grading tests in `functions/grade.test.js`, rules tests, and `npm run test:pathway`: an emulator run of all four branches (21 checks).
 
 🎨 **UI design — V3 Courses, pathway part:**
-- [ ] `SpecializationDetail.jsx`: lavender hero band → `PathwayTimeline` (vertical on mobile, horizontal on desktop) with a status chip per course (icon + text, §2.5).
-- [ ] When a course becomes credited, the chip changes with a `celebrate` animation; the "You saved ~N weeks" banner counts up once.
-- [ ] Setup wizard: one question per step, Stepper at the top, solid form surfaces.
+- [x] `SpecializationDetail.jsx`: lavender hero band → `PathwayTimeline` (vertical on mobile, horizontal on desktop) with a status chip per course (icon + text, §2.5). **17 Dec 2026, partial.** Timeline and chips in `PathwayPanel`; the whole page was restyled later the same day (lavender hero, certificate card, linked phases).
+- [x] When a course becomes credited, the chip changes with a `celebrate` animation; the "You saved ~N weeks" banner counts up once. **17 Dec 2026.** Spring on the chip, one count-up; both are skipped under reduced motion.
+- [x] Setup wizard: one question per step, Stepper at the top, solid form surfaces. **17 Dec 2026.** Progress bar + "Step n of 4" instead of the full Stepper, which keeps it compact at 360px.
 
 **Exit:** all three branches of `specialfeature1.png` work end-to-end (no knowledge / platform test pass+fail / credential approve+reject), and the result counts toward the specialization certificate.
 
 ### Phase 5 — Special Feature 3: Financial Job Recommendation + Expense Dashboard *(M)*
-- [ ] Expand city data to about 25 cities with low/med/high costs, sources, `updatedAt` and one history snapshot. Add an admin editor `/admin/cities`.
-- [ ] Build `affordability.ts`: expense by tier and arrangement, salary normalization (period → monthly → estimated in-hand), buffer, classification (remote / same city / recommended / not recommended). Cover it with **100% unit-test coverage of branches**.
-- [ ] **Jobs `/jobs`:**
+- [~] Expand city data to about 25 cities with low/med/high costs, sources, `updatedAt` and one history snapshot. Add an admin editor `/admin/cities`. **17 Dec 2026, partial.** 21 cities in `public/cities.json` (built by `scripts/build-cities.mjs`); 12 Tier-2/3 cities are flagged unverified estimates (DECISIONS D23, D31). Admin editor at `/admin/cities` (D45). No history snapshot yet.
+- [x] Build `affordability.ts`: expense by tier and arrangement, salary normalization (period → monthly → estimated in-hand), buffer, classification (remote / same city / recommended / not recommended). Cover it with **100% unit-test coverage of branches**. **17 Dec 2026.** `src/features/cost-of-living/lib/affordability.js` (JS per D3): 100% statements, branches, functions and lines (measured with `@vitest/coverage-v8`). Tax model in D20.
+- [x] **Jobs `/jobs`:** **17 Dec 2026.** Header, dock and footer point here; `/jobpage` stays reachable (D25). Salary filter and badge-match filter are not built yet (badges arrive in Phase 6).
   - Real job/internship tabs.
   - Filters: mode, city, salary, level, recommended-only, badge-match.
   - Chips: *Remote*, *Your city*, *Recommended +₹X/mo*, *Not recommended −₹X/mo*.
   - "Why?" popover with the breakdown.
-- [ ] **Job detail + apply:** affordability panel and a **low-affordability alert** before applying. Keep the captcha. Resume and cover letter upload to Storage. Applications include badges.
-- [ ] **Expense Dashboard `/cost-of-living`:**
+- [~] **Job detail + apply:** affordability panel and a **low-affordability alert** before applying. Keep the captcha. Resume and cover letter upload to Storage. Applications include badges. **17 Dec 2026, partial.** `/jobs/:id` has the panel, the alert (D27) and resume upload to `applications/{uid_jobId}` (D26). The math captcha is still only on the legacy `/jobDetails` flow; `badgeIds` is stored empty until Phase 6.
+- [x] **Expense Dashboard `/cost-of-living`:** **17 Dec 2026.** Tiles, donut, compare (up to 3, table view), salary-needed calculator, URL state. The trend chart waits for real snapshots (D30). `/base` is still reachable.
   - Keep the six tiles and the pie chart, and add the lifestyle toggle.
   - Add the compare view, the "salary needed" calculator and the real trend chart.
   - The `CityDetailsModal` is reused from job cards.
-- [ ] Recruiter job form: Indian city picker (multi), mode, and salary with a period.
-- [ ] Re-seed jobs with Indian locations.
+- [x] Recruiter job form: Indian city picker (multi), mode, and salary with a period. **17 Dec 2026.** Added to `JobInternshipModal`; `/jobs` reads `cityIds` and `salaryPeriod`, and older postings fall back to text matching.
+- [x] Re-seed jobs with Indian locations. **17 Dec 2026.** `public/jobs.json`: 16 listings, fictional companies (D24).
 
 🎨 **UI design — V4 Jobs** (`jobpage.jsx`, `components/jobpage/`, section accent: sky `#0ea5e9`):
-- [ ] Sky hero band with the user's city + lifestyle and an "Edit" control; the page body is neutral.
-- [ ] Filter/search panel: a neutral card (bottom sheet on mobile) with solid inputs. No glass inputs.
-- [ ] `JobCard`: neutral card with a `4px` left accent border, company logo in a round neutral badge, affordability chip; shadow deepens on hover. Cards appear together after the skeleton (no scroll stagger on lists).
-- [ ] Sky-tinted job card skeletons (base `#e0f2fe`).
+- [x] Sky hero band with the user's city + lifestyle and an "Edit" control; the page body is neutral. **17 Dec 2026.**
+- [~] Filter/search panel: a neutral card (bottom sheet on mobile) with solid inputs. No glass inputs. **17 Dec 2026.** Neutral card with solid inputs; it wraps on mobile instead of opening a bottom sheet.
+- [x] `JobCard`: neutral card with a `4px` left accent border, company logo in a round neutral badge, affordability chip; shadow deepens on hover. Cards appear together after the skeleton (no scroll stagger on lists). **17 Dec 2026.** The left border also follows the verdict (green for recommended, soft red for not recommended).
+- [x] Sky-tinted job card skeletons (base `#e0f2fe`). **17 Dec 2026.** Tint is mixed from `--accent-500`; shimmer is off under reduced motion.
 - [ ] `basePage.jsx` / `baseDetails.jsx` → Expense dashboard: panels slide in when opened; expense category colours from DESIGN_PRINCIPLES §2.6.
 - [ ] `CityDetailsModal.jsx`: blurred backdrop (`blur(8px)`) with a solid modal surface.
 - [ ] `internApply.jsx` and job apply: solid form panels; the submit button shows a loading state and keeps its width.
@@ -822,25 +822,25 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - Job lists go from skeleton → cards, filters work and modals have the blurred backdrop (V4).
 
 ### Phase 6 — Special Feature 2: Course-End Job Simulator + Badge *(L)*
-- [ ] **Code execution service:** a `runCode` function → Judge0 (hosted to start). An in-browser pre-run gives instant feedback. This also upgrades **Daily Challenge** and **CodeEditor** to real tests.
-- [ ] **Simulator content:** start with 2–3 tracks (Frontend Dev, Data Analyst, Digital Marketing). Each has training plus 3–5 tasks across the `code` / `report` / `scenario` / `data` types. Every check is mapped to a `moduleRef`.
-- [ ] **Run state machine** (§3.3) in Functions:
+- [ ] **Code execution service:** a `runCode` function → Judge0 (hosted to start). An in-browser pre-run gives instant feedback. This also upgrades **Daily Challenge** and **CodeEditor** to real tests. *(Not started: needs a Judge0 key, see DECISIONS D33.)*
+- [~] **Simulator content:** start with 2–3 tracks (Frontend Dev, Data Analyst, Digital Marketing). Each has training plus 3–5 tasks across the `code` / `report` / `scenario` / `data` types. Every check is mapped to a `moduleRef`. **17 Dec 2026, partial.** Two tracks (Data Analyst, ML Engineer; D34), 3 tasks each, `data` + `scenario` only (D33). Generated by `scripts/build-simulator.mjs` with computed keys (D35).
+- [~] **Run state machine** (§3.3) in Functions: **17 Dec 2026.** `functions/simulator.js` + `simulatorState`/`simulatorStart`/`simulatorSubmit` + hourly `expireOverdueTasks` (D36, D37). Rule-based grading only; Judge0/Claude graders, the mentor review queue and the 24h/2h reminders are still to do.
   - `startTraining`, `assignTask` (picks a variant, sets `dueAt`), `submitTask` → grader pipeline:
     - code → Judge0
     - report → rubric + Claude grading, with structured JSON output and a confidence score; low confidence → **mentor review queue**
     - scenario/data → rules
   - A scheduled `expireOverdueTasks` runs hourly. Reminders go out at 24h and 2h (in-app notifications; email optional).
-- [ ] **Simulator UI:**
+- [x] **Simulator UI:** **17 Dec 2026.** `/simulator` hub and `/simulator/:trackId` workspace; checked against the emulators at 1280px and 390px (D40).
   - Hub `/simulator`, showing locked/unlocked tracks by certificate.
   - Workspace: brief panel, deadline countdown, deliverable editor (code editor / rich text / file / choices) and submission.
   - **Feedback panel** that lists each failed check with a "Revise: lesson" link.
-- [ ] **Job-Ready Badge:** an `issueBadge` function, the `/verify/badge/:id` page, a profile showcase, the badge shown on applications, and badge-match ranking in `/jobs` (`merge.png`).
-- [ ] Turn the existing **JobSimulator** into "Interview Simulator — Quick Practice": persisted history, and optional AI feedback replacing the canned text.
+- [x] **Job-Ready Badge:** an `issueBadge` function, the `/verify/badge/:id` page, a profile showcase, the badge shown on applications, and badge-match ranking in `/jobs` (`merge.png`). **17 Dec 2026.** Issued inside `simulatorSubmit` on the last pass; public verify page; profile list; `badgeIds` on applications; badge-match chip, ranking and filter on `/jobs`.
+- [~] Turn the existing **JobSimulator** into "Interview Simulator — Quick Practice": persisted history, and optional AI feedback replacing the canned text. **17 Dec 2026, partial.** History is saved to `interviewPractice` and listed; the canned text is replaced by an honest automatic checklist (DECISIONS D44). AI feedback is still to do.
 
 🎨 **UI design — Simulator** (not in the original V1–V9; section accent: magenta `#c026d3`, DESIGN_PRINCIPLES §2.4):
-- [ ] Magenta hero band on `/simulator`; locked tracks show a `Lock` chip.
-- [ ] Workspace follows DESIGN_PRINCIPLES §8: two panes on desktop, tabs on mobile, `DeadlineTimer`, `FeedbackList`. No glass in the workspace.
-- [ ] Badge moment: glass celebration overlay + confetti.
+- [x] Magenta hero band on `/simulator`; locked tracks show a `Lock` chip. **17 Dec 2026.**
+- [x] Workspace follows DESIGN_PRINCIPLES §8: two panes on desktop, tabs on mobile, `DeadlineTimer`, `FeedbackList`. No glass in the workspace. **17 Dec 2026.**
+- [x] Badge moment: glass celebration overlay + confetti. **17 Dec 2026.** Confetti is skipped under reduced motion; Escape closes the overlay.
 
 **Exit:** the full loop in `specialfeature2.png` works, including a missed deadline → back to training, an incorrect answer → module link → resubmit, and a pass → badge visible to a recruiter.
 
@@ -848,7 +848,7 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - [ ] Port all Tools pages (§4.5) and Notes pages (§4.6) to the new design system and URL structure, with fixes (time-management output, persistence, leak fixes).
 - [ ] Mind maps are saved per user, and the duplicate generators are merged into one module.
 - [ ] Build the **AI Mentor `/mentor`**: chat grounded in the learner's current course, progress and weak skill tags (Claude via Function, rate-limited per user per day). All Mentora/AI Mentor buttons point here.
-- [ ] "Upgrade to Plus" becomes one component with a waitlist signup.
+- [x] "Upgrade to Plus" becomes one component with a waitlist signup. **17 Dec 2026.** `components/shared/PlusWaitlistDialog` → `waitlist` (DECISIONS D49).
 - [ ] Resume check gets optional AI suggestions; the deterministic keyword score stays.
 
 🎨 **UI design — V5 Tools** (`toolspage.jsx`, `components/toolspage/`, section accent: orange `#f97316`):
@@ -871,11 +871,11 @@ Salary math: the job JSON does not store a pay period. `affordability.js` treats
 - V5 and V6 are complete: tools grid animates in, the flashcard flips smoothly, PYQ filters work.
 
 ### Phase 8 — Recruiter & Admin *(M)*
-- [ ] **RecruiterShell:**
+- [~] **RecruiterShell:** **17 Dec 2026, partial.** Applicant pipeline with badge filter and status changes is on `/recruiter` (DECISIONS D41); the dark shell and resume viewer are still to do.
   - Dashboard and job management.
   - **Applicant pipeline** (submitted → viewed → shortlisted → rejected/hired) with filters for **badge** and certificates, plus a resume viewer through signed URLs.
   - Workshop/quiz/hackathon management (migrated to top-level collections).
-- [ ] **Admin:** recruiter approval, credential queue (from Phase 4), content editor (courses/lessons/question banks), cities, job moderation, and the mentor review queue for low-confidence AI grades.
+- [~] **Admin:** recruiter approval, credential queue (from Phase 4), content editor (courses/lessons/question banks), cities, job moderation, and the mentor review queue for low-confidence AI grades. **17 Dec 2026, partial.** `/admin/recruiters` (approve via `approveRecruiter`, decline), `/admin/credentials` and `/admin/cities` are built and tested. Content editor, job moderation and the mentor queue are still to do.
 - [ ] Applicant notifications on status changes.
 - [ ] *(Optional)* External job import via a scheduled function.
 

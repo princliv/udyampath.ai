@@ -1,0 +1,1016 @@
+{
+  "version": 2,
+  "multipliers": {
+    "rent": {
+      "low": 0.65,
+      "high": 1.6
+    },
+    "food": {
+      "low": 0.75,
+      "high": 1.5
+    },
+    "transport": {
+      "low": 0.7,
+      "high": 1.6
+    },
+    "utilities": {
+      "low": 0.8,
+      "high": 1.3
+    },
+    "misc": {
+      "low": 0.6,
+      "high": 1.8
+    },
+    "other": {
+      "low": 0.6,
+      "high": 1.8
+    }
+  },
+  "cities": [
+    {
+      "id": "ahmedabad",
+      "name": "Ahmedabad",
+      "state": "Gujarat",
+      "tier": 1,
+      "aliases": [
+        "amdavad"
+      ],
+      "image": "Ahmedabad",
+      "costs": {
+        "rent": {
+          "low": 11100,
+          "medium": 17000,
+          "high": 27200
+        },
+        "food": {
+          "low": 5200,
+          "medium": 6900,
+          "high": 10400
+        },
+        "transport": {
+          "low": 1700,
+          "medium": 2400,
+          "high": 3800
+        },
+        "utilities": {
+          "low": 2600,
+          "medium": 3300,
+          "high": 4300
+        },
+        "misc": {
+          "low": 2600,
+          "medium": 4300,
+          "high": 7700
+        },
+        "other": {
+          "low": 1100,
+          "medium": 1750,
+          "high": 3200
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "state": "Karnataka",
+      "tier": 1,
+      "aliases": [
+        "bangalore",
+        "bengalore",
+        "blr"
+      ],
+      "image": "Bangalore",
+      "costs": {
+        "rent": {
+          "low": 16300,
+          "medium": 25000,
+          "high": 40000
+        },
+        "food": {
+          "low": 6000,
+          "medium": 8000,
+          "high": 12000
+        },
+        "transport": {
+          "low": 2100,
+          "medium": 3000,
+          "high": 4800
+        },
+        "utilities": {
+          "low": 3200,
+          "medium": 4000,
+          "high": 5200
+        },
+        "misc": {
+          "low": 3000,
+          "medium": 5000,
+          "high": 9000
+        },
+        "other": {
+          "low": 1200,
+          "medium": 2000,
+          "high": 3600
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "state": "Tamil Nadu",
+      "tier": 1,
+      "aliases": [
+        "madras"
+      ],
+      "image": "Chennai",
+      "costs": {
+        "rent": {
+          "low": 13000,
+          "medium": 20000,
+          "high": 32000
+        },
+        "food": {
+          "low": 5600,
+          "medium": 7500,
+          "high": 11300
+        },
+        "transport": {
+          "low": 2000,
+          "medium": 2800,
+          "high": 4500
+        },
+        "utilities": {
+          "low": 3000,
+          "medium": 3800,
+          "high": 4900
+        },
+        "misc": {
+          "low": 2800,
+          "medium": 4700,
+          "high": 8500
+        },
+        "other": {
+          "low": 1100,
+          "medium": 1900,
+          "high": 3400
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "gurugram",
+      "name": "Gurugram",
+      "state": "Haryana",
+      "tier": 1,
+      "aliases": [
+        "gurgaon",
+        "ggn"
+      ],
+      "image": "Gurgaon",
+      "costs": {
+        "rent": {
+          "low": 18200,
+          "medium": 28000,
+          "high": 44800
+        },
+        "food": {
+          "low": 6400,
+          "medium": 8500,
+          "high": 12800
+        },
+        "transport": {
+          "low": 2500,
+          "medium": 3500,
+          "high": 5600
+        },
+        "utilities": {
+          "low": 3400,
+          "medium": 4200,
+          "high": 5500
+        },
+        "misc": {
+          "low": 3200,
+          "medium": 5300,
+          "high": 9500
+        },
+        "other": {
+          "low": 1500,
+          "medium": 2500,
+          "high": 4500
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "hyderabad",
+      "name": "Hyderabad",
+      "state": "Telangana",
+      "tier": 1,
+      "aliases": [
+        "hyd"
+      ],
+      "image": "Hyderabad",
+      "costs": {
+        "rent": {
+          "low": 11700,
+          "medium": 18000,
+          "high": 28800
+        },
+        "food": {
+          "low": 5300,
+          "medium": 7000,
+          "high": 10500
+        },
+        "transport": {
+          "low": 1800,
+          "medium": 2500,
+          "high": 4000
+        },
+        "utilities": {
+          "low": 2800,
+          "medium": 3500,
+          "high": 4600
+        },
+        "misc": {
+          "low": 2700,
+          "medium": 4500,
+          "high": 8100
+        },
+        "other": {
+          "low": 1100,
+          "medium": 1800,
+          "high": 3200
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "state": "West Bengal",
+      "tier": 1,
+      "aliases": [
+        "calcutta"
+      ],
+      "image": "Kolkata",
+      "costs": {
+        "rent": {
+          "low": 9800,
+          "medium": 15000,
+          "high": 24000
+        },
+        "food": {
+          "low": 5100,
+          "medium": 6800,
+          "high": 10200
+        },
+        "transport": {
+          "low": 1600,
+          "medium": 2300,
+          "high": 3700
+        },
+        "utilities": {
+          "low": 2600,
+          "medium": 3200,
+          "high": 4200
+        },
+        "misc": {
+          "low": 2500,
+          "medium": 4200,
+          "high": 7600
+        },
+        "other": {
+          "low": 1000,
+          "medium": 1600,
+          "high": 2900
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "state": "Maharashtra",
+      "tier": 1,
+      "aliases": [
+        "bombay"
+      ],
+      "image": "Mumbai",
+      "costs": {
+        "rent": {
+          "low": 22800,
+          "medium": 35000,
+          "high": 56000
+        },
+        "food": {
+          "low": 6800,
+          "medium": 9000,
+          "high": 13500
+        },
+        "transport": {
+          "low": 2800,
+          "medium": 4000,
+          "high": 6400
+        },
+        "utilities": {
+          "low": 4000,
+          "medium": 5000,
+          "high": 6500
+        },
+        "misc": {
+          "low": 3600,
+          "medium": 6000,
+          "high": 10800
+        },
+        "other": {
+          "low": 1800,
+          "medium": 3000,
+          "high": 5400
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "noida",
+      "name": "Noida",
+      "state": "Uttar Pradesh",
+      "tier": 1,
+      "aliases": [
+        "greater noida"
+      ],
+      "image": "Noida",
+      "costs": {
+        "rent": {
+          "low": 15600,
+          "medium": 24000,
+          "high": 38400
+        },
+        "food": {
+          "low": 5900,
+          "medium": 7800,
+          "high": 11700
+        },
+        "transport": {
+          "low": 2200,
+          "medium": 3200,
+          "high": 5100
+        },
+        "utilities": {
+          "low": 3200,
+          "medium": 4000,
+          "high": 5200
+        },
+        "misc": {
+          "low": 3000,
+          "medium": 5000,
+          "high": 9000
+        },
+        "other": {
+          "low": 1300,
+          "medium": 2100,
+          "high": 3800
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "pune",
+      "name": "Pune",
+      "state": "Maharashtra",
+      "tier": 1,
+      "aliases": [],
+      "image": "Pune",
+      "costs": {
+        "rent": {
+          "low": 14300,
+          "medium": 22000,
+          "high": 35200
+        },
+        "food": {
+          "low": 5400,
+          "medium": 7200,
+          "high": 10800
+        },
+        "transport": {
+          "low": 1900,
+          "medium": 2700,
+          "high": 4300
+        },
+        "utilities": {
+          "low": 3100,
+          "medium": 3900,
+          "high": 5100
+        },
+        "misc": {
+          "low": 2900,
+          "medium": 4800,
+          "high": 8600
+        },
+        "other": {
+          "low": 1100,
+          "medium": 1850,
+          "high": 3300
+        }
+      },
+      "sources": [
+        "UdyamPath 2025 city cost sheet (citydata.json)"
+      ],
+      "verified": true,
+      "updatedAt": null,
+      "asOf": "2025"
+    },
+    {
+      "id": "bhopal",
+      "name": "Bhopal",
+      "state": "Madhya Pradesh",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 6500,
+          "medium": 10000,
+          "high": 16000
+        },
+        "food": {
+          "low": 4400,
+          "medium": 5800,
+          "high": 8700
+        },
+        "transport": {
+          "low": 1300,
+          "medium": 1800,
+          "high": 2900
+        },
+        "utilities": {
+          "low": 2000,
+          "medium": 2500,
+          "high": 3300
+        },
+        "misc": {
+          "low": 1700,
+          "medium": 2800,
+          "high": 5000
+        },
+        "other": {
+          "low": 800,
+          "medium": 1400,
+          "high": 2500
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "bhubaneswar",
+      "name": "Bhubaneswar",
+      "state": "Odisha",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 6800,
+          "medium": 10500,
+          "high": 16800
+        },
+        "food": {
+          "low": 4400,
+          "medium": 5800,
+          "high": 8700
+        },
+        "transport": {
+          "low": 1300,
+          "medium": 1900,
+          "high": 3000
+        },
+        "utilities": {
+          "low": 2000,
+          "medium": 2500,
+          "high": 3300
+        },
+        "misc": {
+          "low": 1700,
+          "medium": 2900,
+          "high": 5200
+        },
+        "other": {
+          "low": 800,
+          "medium": 1400,
+          "high": 2500
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "chandigarh",
+      "name": "Chandigarh",
+      "state": "Chandigarh",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 9800,
+          "medium": 15000,
+          "high": 24000
+        },
+        "food": {
+          "low": 5300,
+          "medium": 7000,
+          "high": 10500
+        },
+        "transport": {
+          "low": 1800,
+          "medium": 2500,
+          "high": 4000
+        },
+        "utilities": {
+          "low": 2400,
+          "medium": 3000,
+          "high": 3900
+        },
+        "misc": {
+          "low": 2300,
+          "medium": 3800,
+          "high": 6800
+        },
+        "other": {
+          "low": 1100,
+          "medium": 1800,
+          "high": 3200
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore",
+      "state": "Tamil Nadu",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 7200,
+          "medium": 11000,
+          "high": 17600
+        },
+        "food": {
+          "low": 4500,
+          "medium": 6000,
+          "high": 9000
+        },
+        "transport": {
+          "low": 1400,
+          "medium": 2000,
+          "high": 3200
+        },
+        "utilities": {
+          "low": 2100,
+          "medium": 2600,
+          "high": 3400
+        },
+        "misc": {
+          "low": 1800,
+          "medium": 3000,
+          "high": 5400
+        },
+        "other": {
+          "low": 900,
+          "medium": 1500,
+          "high": 2700
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "dehradun",
+      "name": "Dehradun",
+      "state": "Uttarakhand",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 7200,
+          "medium": 11000,
+          "high": 17600
+        },
+        "food": {
+          "low": 4500,
+          "medium": 6000,
+          "high": 9000
+        },
+        "transport": {
+          "low": 1400,
+          "medium": 2000,
+          "high": 3200
+        },
+        "utilities": {
+          "low": 2100,
+          "medium": 2600,
+          "high": 3400
+        },
+        "misc": {
+          "low": 1800,
+          "medium": 3000,
+          "high": 5400
+        },
+        "other": {
+          "low": 900,
+          "medium": 1500,
+          "high": 2700
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "indore",
+      "name": "Indore",
+      "state": "Madhya Pradesh",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 7200,
+          "medium": 11000,
+          "high": 17600
+        },
+        "food": {
+          "low": 4500,
+          "medium": 6000,
+          "high": 9000
+        },
+        "transport": {
+          "low": 1400,
+          "medium": 2000,
+          "high": 3200
+        },
+        "utilities": {
+          "low": 2000,
+          "medium": 2500,
+          "high": 3300
+        },
+        "misc": {
+          "low": 1800,
+          "medium": 3000,
+          "high": 5400
+        },
+        "other": {
+          "low": 900,
+          "medium": 1500,
+          "high": 2700
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "state": "Rajasthan",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 7800,
+          "medium": 12000,
+          "high": 19200
+        },
+        "food": {
+          "low": 4900,
+          "medium": 6500,
+          "high": 9800
+        },
+        "transport": {
+          "low": 1500,
+          "medium": 2200,
+          "high": 3500
+        },
+        "utilities": {
+          "low": 2200,
+          "medium": 2800,
+          "high": 3600
+        },
+        "misc": {
+          "low": 1900,
+          "medium": 3200,
+          "high": 5800
+        },
+        "other": {
+          "low": 900,
+          "medium": 1500,
+          "high": 2700
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "kochi",
+      "name": "Kochi",
+      "state": "Kerala",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 8500,
+          "medium": 13000,
+          "high": 20800
+        },
+        "food": {
+          "low": 5100,
+          "medium": 6800,
+          "high": 10200
+        },
+        "transport": {
+          "low": 1600,
+          "medium": 2300,
+          "high": 3700
+        },
+        "utilities": {
+          "low": 2200,
+          "medium": 2800,
+          "high": 3600
+        },
+        "misc": {
+          "low": 2000,
+          "medium": 3300,
+          "high": 5900
+        },
+        "other": {
+          "low": 1000,
+          "medium": 1600,
+          "high": 2900
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "state": "Uttar Pradesh",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 7200,
+          "medium": 11000,
+          "high": 17600
+        },
+        "food": {
+          "low": 4500,
+          "medium": 6000,
+          "high": 9000
+        },
+        "transport": {
+          "low": 1400,
+          "medium": 2000,
+          "high": 3200
+        },
+        "utilities": {
+          "low": 2200,
+          "medium": 2700,
+          "high": 3500
+        },
+        "misc": {
+          "low": 1800,
+          "medium": 3000,
+          "high": 5400
+        },
+        "other": {
+          "low": 900,
+          "medium": 1500,
+          "high": 2700
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "nagpur",
+      "name": "Nagpur",
+      "state": "Maharashtra",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 6500,
+          "medium": 10000,
+          "high": 16000
+        },
+        "food": {
+          "low": 4400,
+          "medium": 5800,
+          "high": 8700
+        },
+        "transport": {
+          "low": 1300,
+          "medium": 1900,
+          "high": 3000
+        },
+        "utilities": {
+          "low": 2100,
+          "medium": 2600,
+          "high": 3400
+        },
+        "misc": {
+          "low": 1700,
+          "medium": 2900,
+          "high": 5200
+        },
+        "other": {
+          "low": 800,
+          "medium": 1400,
+          "high": 2500
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "state": "Bihar",
+      "tier": 2,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 5900,
+          "medium": 9000,
+          "high": 14400
+        },
+        "food": {
+          "low": 4100,
+          "medium": 5500,
+          "high": 8300
+        },
+        "transport": {
+          "low": 1200,
+          "medium": 1700,
+          "high": 2700
+        },
+        "utilities": {
+          "low": 1900,
+          "medium": 2400,
+          "high": 3100
+        },
+        "misc": {
+          "low": 1600,
+          "medium": 2600,
+          "high": 4700
+        },
+        "other": {
+          "low": 800,
+          "medium": 1300,
+          "high": 2300
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    },
+    {
+      "id": "roorkee",
+      "name": "Roorkee",
+      "state": "Uttarakhand",
+      "tier": 3,
+      "aliases": [],
+      "image": "",
+      "costs": {
+        "rent": {
+          "low": 4600,
+          "medium": 7000,
+          "high": 11200
+        },
+        "food": {
+          "low": 3800,
+          "medium": 5000,
+          "high": 7500
+        },
+        "transport": {
+          "low": 800,
+          "medium": 1200,
+          "high": 1900
+        },
+        "utilities": {
+          "low": 1600,
+          "medium": 2000,
+          "high": 2600
+        },
+        "misc": {
+          "low": 1300,
+          "medium": 2200,
+          "high": 4000
+        },
+        "other": {
+          "low": 600,
+          "medium": 1000,
+          "high": 1800
+        }
+      },
+      "sources": [
+        "UdyamPath estimate from public rent and price ranges"
+      ],
+      "verified": false,
+      "updatedAt": "2026-12-17",
+      "asOf": null
+    }
+  ]
+}

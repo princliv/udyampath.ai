@@ -4,6 +4,7 @@ import { auth } from "../firebase/firebase";
 import headerBg from "../assets/headerbg.png";
 import { signOut } from "firebase/auth";
 import RecruiterHome from "../components/recruiter/RecruiterHome";
+import ApplicantPipeline from "../features/recruiter/ApplicantPipeline";
 
 const logo = "/udyampath-logo-reverse.svg";
 
@@ -133,6 +134,7 @@ const Recruiter = () => {
 
         {/* Details Section Below */}
         <RecruiterHome/>
+        <ApplicantPipeline />
       </div>
     </div>
   );
