@@ -8,6 +8,50 @@ Format: **D-number · topic** → options → ✅ choice → reason.
 
 ## Session: 17 Dec 2026 (autonomous build, 2:30 PM – 5:00 PM)
 
+### Session summary
+
+All work is on branch **`feature/phase-4-hybrid-pathway`**, one commit per part. `main` is untouched.
+
+**What shipped**
+
+| Area | What you can open | Plan phase |
+|---|---|---|
+| Hybrid Pathway | Status panel on `/specializations/:slug`, wizard `/specializations/:slug/plan`, pre-assessment `/specializations/:slug/assess/:courseKey`, credential form `/specializations/:slug/credential/:courseKey` | 4 |
+| Admin | `/admin/credentials`, `/admin/recruiters`, `/admin/cities` | 4, 5, 8 |
+| Jobs with affordability | `/jobs`, `/jobs/:id`; header, dock and footer now point here | 5 |
+| Expense dashboard | `/cost-of-living`, `/cost-of-living/:city?compare=…` | 5 |
+| Job Simulator | `/simulator`, `/simulator/:trackId`, `/verify/badge/:id` | 6 |
+| Badge loop | Badge match on `/jobs`, badges on applications, profile and the recruiter pipeline on `/recruiter` | 6, 8 |
+| Notifications | Bell in the header; credential reviews and 24 h / 2 h simulator reminders | 4, 6 |
+| Learn section styling | Lavender hero bands, Courses / Specializations / My learning tabs, skeletons | 3 (V3) |
+| Interview practice | Honest checklist feedback and saved history on `/job-simulator` | 6 |
+| Docs and CI | README written; CI runs the two new end-to-end suites | 1, 9 |
+
+**How it was verified** (all passing at the end of the session)
+
+- `npm run lint`, `npm run typecheck`, `npm run build`
+- `npm test`: 91 unit tests. The affordability engine has 100% statement, branch, function and line coverage.
+- `npm run test:rules`: every new collection's allow/deny matrix
+- `npm run test:pathway`: 24 emulator checks (test pass, test fail and cooldown, credential approve and reject, certificate gating, recruiter approval)
+- `npm run test:simulator`: 16 emulator checks (locked, rework on a new variant, all tasks, badge, missed deadline)
+- Screenshots of the signed-in app against the emulators at 1280 px and 390 px. These caught three real bugs that tests had missed (D31, D39, and the 390 px layout fix in the dashboard).
+
+**Needs a human before launch**
+
+1. **Review the AI-drafted content:** `functions/data/preAssessments.json` (120 questions) and the simulator tasks in `scripts/build-simulator.mjs`.
+2. **Verify the 12 estimated Tier-2/3 cities** in `/admin/cities` against real listings, then tick "verified" (D23, D45).
+3. **Deploy rules, indexes and functions** (`firebase deploy --only firestore:rules,firestore:indexes,storage,functions`). Functions need the Blaze plan (PLAN §10 risk 1).
+4. **Pick the admins** (PLAN §10 risk 8) and run `scripts/admin.mjs bootstrap-admin` for them.
+
+**Known gaps, left on purpose**
+
+- Simulator `code` and `report` tasks need Judge0 and Claude keys (D33). AI feedback for interview practice likewise (D44).
+- First-route JS is 289 KB gzip against a 200 KB budget. The cause is measured and the Phase 9 fix is written down (D46).
+- The specialization page itself is still the old inline-styled layout; only the pathway panel is new (D13).
+- Recruiter résumé viewing needs a signed-URL function (D41).
+
+**Incident during the session.** While comparing bundle sizes I built `main` in a temporary git worktree that linked to the project's `node_modules` with a directory junction. Removing that worktree with `git worktree remove --force` followed the junction and deleted part of the real `node_modules`. No source files, commits or lockfiles were affected. I restored it with a clean `npm ci --ignore-scripts` from the lockfile and reran every check above; all pass. Lesson: never remove a worktree that contains a junction without unlinking the junction first.
+
 ### D1 · What to build this session
 - A. Finish the open V3 styling tasks from Phase 3 (lavender hero, tab bar, skeletons)
 - B. **Phase 4: Hybrid Pathway** (special feature 1)
